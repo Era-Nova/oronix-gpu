@@ -424,9 +424,13 @@ jobs:
               ln -sf "../$t" "$WORK/host-tools/bin/$(basename "$t")"
             done
             sh "$WORK/helper/scripts/build-android-deps.sh" --api "$ANDROID_API" --ndk "$NDK_HOME" --out "$WORK/android-deps"
-            sh "$WORK/helper/scripts/prepare-x11-headers.sh" "$WORK/android-deps-x11"
             EXTRA_PATH="$WORK/host-tools/bin:$NDK_BIN:$PATH"
-            PC_LIBDIR="['$WORK/android-deps/lib/pkgconfig', '$WORK/android-deps-x11/lib/pkgconfig']"
+            if [ "$PROFILE" = "panvk-kirin990" ]; then
+              PC_LIBDIR="['$WORK/android-deps/lib/pkgconfig']"
+            else
+              sh "$WORK/helper/scripts/prepare-x11-headers.sh" "$WORK/android-deps-x11"
+              PC_LIBDIR="['$WORK/android-deps/lib/pkgconfig', '$WORK/android-deps-x11/lib/pkgconfig']"
+            fi
           fi
 
           cat > "$WORK/android.cross.ini" <<EOF
@@ -452,9 +456,13 @@ jobs:
           EOF
 
           if [ "$FAMILY" = "panvk" ]; then
+            PANVK_HOST_PLATFORMS="android,x11"
+            if [ "$PROFILE" = "panvk-kirin990" ]; then
+              PANVK_HOST_PLATFORMS="android"
+            fi
             PATH="$EXTRA_PATH" meson setup "$WORK/build-host" "$WORK/mesa" \
               --cross-file "$WORK/android.cross.ini" \
-              -Dbuildtype=release -Dplatforms=android,x11 -Dandroid-stub=true -Dandroid-strict=false \
+              -Dbuildtype=release -Dplatforms="$PANVK_HOST_PLATFORMS" -Dandroid-stub=true -Dandroid-strict=false \
               -Dgallium-drivers= -Dvulkan-drivers=panfrost -Dpanfrost-kmds=kbase -Dpanfrost-rust=false \
               -Dmesa-clc=system -Dprecomp-compiler=system -Dllvm=disabled -Dspirv-tools=disabled \
               -Dxlib-lease=disabled -Degl=disabled -Dgles1=disabled -Dgles2=disabled -Dopengl=false \
