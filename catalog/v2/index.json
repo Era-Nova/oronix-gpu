@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "catalogSeq": 2,
-  "generatedAt": "2026-12-26T05:39:12Z",
+  "catalogSeq": 3,
+  "generatedAt": "2026-12-26T05:48:05Z",
   "minHostVersionCode": 27,
   "officialReleasePrefix": "https://github.com/Era-Nova/oronix-gpu/releases/download/",
   "families": {
@@ -278,8 +278,10 @@
       "quirks": [
         "kirin990-kbase"
       ],
-      "latestReleaseId": "",
-      "releaseIds": []
+      "latestReleaseId": "panvk/kirin990@panvk-kirin990-v1.0.004-oronix.1",
+      "releaseIds": [
+        "panvk/kirin990@panvk-kirin990-v1.0.004-oronix.1"
+      ]
     }
   },
   "quirks": {
@@ -568,6 +570,37 @@
     }
   ],
   "releases": {
+    "panvk/kirin990@panvk-kirin990-v1.0.004-oronix.1": {
+      "channel": "panvk/kirin990",
+      "tag": "panvk-kirin990-v1.0.004-oronix.1",
+      "date": "2026-12-26",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.370",
+      "provenance": {
+        "recipeId": "panvk-kirin990",
+        "kind": "build",
+        "upstreamRepo": "soulexit/panvk-kirin990",
+        "upstreamRef": "c754a04b12dbe1ba50f825192ed6a70746cd888f",
+        "mesaCommit": "a379b735aa859a628b6a88783d4eec07b22e061a",
+        "releaseTag": "panvk-kirin990-v1.0.004-oronix.1"
+      },
+      "host": {
+        "name": "panvk-kirin990-panvk-kirin990-v1.0.004-oronix.1-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/panvk-kirin990-v1.0.004-oronix.1/panvk-kirin990-panvk-kirin990-v1.0.004-oronix.1-host.zip",
+        "sha256": "e8c9ff69841a48526d3f7865300d6f7d5707a3515aa31cacd793afe3df74ad9f",
+        "size": 8168534,
+        "minApi": 28,
+        "needsLibHardware": false
+      },
+      "guest": {
+        "name": "panvk-kirin990-panvk-kirin990-v1.0.004-oronix.1-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/panvk-kirin990-v1.0.004-oronix.1/panvk-kirin990-panvk-kirin990-v1.0.004-oronix.1-guest.zip",
+        "sha256": "f1d169a4a91c26945fe4e68dc1738801ca0bf91815e0462fe5014d46f075d963",
+        "size": 8504127,
+        "minGlibc": "2.38"
+      }
+    },
     "panvk/universal@panvk-kbase-v27.0.0-oronix.1": {
       "channel": "panvk/universal",
       "tag": "panvk-kbase-v27.0.0-oronix.1",

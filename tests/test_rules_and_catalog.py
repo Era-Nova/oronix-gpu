@@ -71,8 +71,17 @@ class RulesAndCatalogTests(unittest.TestCase):
     def test_catalog_generation_and_register_release_immutability(self) -> None:
         with tempfile.TemporaryDirectory(prefix="oronix-cat-test-") as tmp:
             root = Path(tmp) / "repo"
-            for sub in ("rules", "recipes", "patches", "state"):
+            for sub in ("rules", "recipes", "patches"):
                 shutil.copytree(REPO_ROOT / sub, root / sub)
+            (root / "state").mkdir(parents=True)
+            (root / "state/releases.json").write_text(
+                '{"schemaVersion": 2, "catalogSeq": 0, "releases": {}}\n',
+                encoding="utf-8",
+            )
+            (root / "state/quarantine.json").write_text(
+                '{"schemaVersion": 2, "entries": {}}\n',
+                encoding="utf-8",
+            )
             (root / "LICENSE").write_bytes((REPO_ROOT / "LICENSE").read_bytes())
 
             h_so = write_valid_host_so(Path(tmp) / "h.so")
