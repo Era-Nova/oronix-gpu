@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "catalogSeq": 4,
-  "generatedAt": "2026-12-26T09:32:29Z",
+  "catalogSeq": 5,
+  "generatedAt": "2026-12-26T10:20:21Z",
   "minHostVersionCode": 27,
   "officialReleasePrefix": "https://github.com/Era-Nova/oronix-gpu/releases/download/",
   "families": {
@@ -61,6 +61,10 @@
         "en": "Adreno 6xx / 7xx (Snapdragon 8 Gen 3 & earlier)",
         "zh-CN": "Adreno 6xx / 7xx（骁龙 8 Gen 3 及更早）"
       },
+      "hostNote": {
+        "en": "Install on both Host and Guest; Host Auto mode uses Turnip with UBWC and async sync_fd.",
+        "zh-CN": "宿主与客体双侧均安装此频道；宿主自动模式优先使用 Turnip（支持 UBWC 与异步 sync_fd）。"
+      },
       "status": "recommended",
       "experimental": false,
       "targets": [
@@ -90,6 +94,10 @@
       "description": {
         "en": "Adreno 8xx (Snapdragon 8 Elite, experimental)",
         "zh-CN": "Adreno 8xx（骁龙 8 Elite 等，实验性）"
+      },
+      "hostNote": {
+        "en": "Install A8xx on both Host and Guest for Adreno 8xx; fall back to Banners-AIO if a release regresses.",
+        "zh-CN": "Adreno 8xx 请在宿主与客体双侧安装 A8xx；若个别版本异常可退回 Banners-AIO。"
       },
       "status": "available",
       "experimental": true,
@@ -121,6 +129,10 @@
         "en": "All-in-One Adreno bundle",
         "zh-CN": "全系 Adreno 合并版"
       },
+      "hostNote": {
+        "en": "General Adreno fallback bundle covering Adreno 6xx–8xx when a specialized channel is unavailable.",
+        "zh-CN": "覆盖 Adreno 6xx–8xx 的通用合并包，适合专用频道不可用时作为回退选项。"
+      },
       "status": "available",
       "experimental": false,
       "targets": [
@@ -150,6 +162,10 @@
       "description": {
         "en": "Snapdragon 8 Gen 2 One UI flicker fix",
         "zh-CN": "骁龙 8 Gen 2 One UI 闪烁修复"
+      },
+      "hostNote": {
+        "en": "Install on both Host and Guest on Samsung One UI Snapdragon 8 Gen 2 devices to avoid display flicker.",
+        "zh-CN": "三星 One UI 骁龙 8 Gen 2 机型请在宿主与客体双侧安装此频道以消除画面闪烁。"
       },
       "status": "recommended",
       "experimental": false,
@@ -182,6 +198,10 @@
         "en": "Adreno 710 / 720 / 722 (experimental)",
         "zh-CN": "Adreno 710 / 720 / 722（实验性）"
       },
+      "hostNote": {
+        "en": "Install on both Host and Guest (do not mix with Standard) to avoid rendering glitches on Adreno 710/720/722.",
+        "zh-CN": "Adreno 710/720/722 请在宿主与客体双侧均安装此频道，勿与 Standard 混用。"
+      },
       "status": "available",
       "experimental": true,
       "targets": [
@@ -212,6 +232,10 @@
         "en": "Community Adreno Host-only Turnip builds (experimental, Android Host only)",
         "zh-CN": "社区 MrPurple Turnip 驱动（实验性，仅 Android 宿主端）"
       },
+      "hostNote": {
+        "en": "Android Host only; pair with a Linux Guest channel such as turnip/standard.",
+        "zh-CN": "仅提供 Android 宿主端；客体端请搭配 turnip/standard 等频道。"
+      },
       "status": "available",
       "experimental": true,
       "targets": [
@@ -235,6 +259,10 @@
       "description": {
         "en": "ARM Mali / Immortalis v6–v14 (Dimensity / XRing O1 / Tensor G1–G4 / Exynos)",
         "zh-CN": "ARM Mali / Immortalis v6–v14（天玑 / 玄戒 O1 / Tensor G1–G4 / Exynos）"
+      },
+      "hostNote": {
+        "en": "Host Auto mode prefers Android System Vulkan (AFBC + async sync_fd, no Host .so needed); Host PanVK is optional fallback.",
+        "zh-CN": "宿主自动模式优先使用 Android 系统 Vulkan（支持 AFBC 与异步 sync_fd，免装宿主驱动）；宿主 PanVK 仅作备选回退。"
       },
       "status": "recommended",
       "experimental": false,
@@ -262,6 +290,10 @@
       "description": {
         "en": "Huawei Kirin 990 / Mali-G76 Bifrost v7 (HarmonyOS 4.2 / EMUI kbase 11.38, experimental)",
         "zh-CN": "华为麒麟 990 / Mali-G76 Bifrost v7（HarmonyOS 4.2 / EMUI kbase 11.38，实验性）"
+      },
+      "hostNote": {
+        "en": "Host Auto mode uses HarmonyOS 4.2 System Vulkan Mode 2A; Guest uses this Kirin 990 kbase 11.38 build.",
+        "zh-CN": "宿主自动模式优先使用 HarmonyOS 4.2 系统 Vulkan Mode 2A；客体端使用麒麟 990 kbase 11.38 专用构建。"
       },
       "status": "available",
       "experimental": true,
@@ -317,6 +349,10 @@
     {
       "id": "mali-v15-unsupported",
       "action": "unsupported",
+      "chips": {
+        "en": "ARM Mali-G2 (Arch v15, e.g. Xiaomi XRing O3)",
+        "zh-CN": "ARM Mali-G2（Arch v15，如小米玄戒 O3）"
+      },
       "when": {
         "rendererRegex": "(?:mali|immortalis)[^a-z0-9]*g2(?:[^0-9]|$)",
         "socPrefixes": [
@@ -332,6 +368,10 @@
     {
       "id": "mali-legacy-unsupported",
       "action": "unsupported",
+      "chips": {
+        "en": "Legacy ARM Mali Utgard / Midgard (Mali-400/450, T6xx–T8xx)",
+        "zh-CN": "早期 ARM Mali Utgard / Midgard（Mali-400/450、T6xx–T8xx）"
+      },
       "when": {
         "rendererRegex": "mali[^a-z0-9]*(?:t[678][0-9]{2}|[234][057]0)(?:[^0-9]|$)"
       },
@@ -343,6 +383,10 @@
     {
       "id": "powervr-unsupported",
       "action": "unsupported",
+      "chips": {
+        "en": "Imagination PowerVR (e.g. Pixel 10 Tensor G5, Dimensity 7020 / MT6855)",
+        "zh-CN": "Imagination PowerVR（如 Pixel 10 Tensor G5、天玑 7020 / MT6855）"
+      },
       "when": {
         "rendererRegex": "(?:powervr|img\\s*(?:dxt|bxm|bxs|cxt|ge|gm|rogue))",
         "socPrefixes": [
@@ -358,6 +402,10 @@
     {
       "id": "xclipse-unsupported",
       "action": "unsupported",
+      "chips": {
+        "en": "Samsung Xclipse RDNA (Exynos 2200 / 2400 / 2500 / 1480 / 1580)",
+        "zh-CN": "三星 Xclipse RDNA（Exynos 2200 / 2400 / 2500 / 1480 / 1580）"
+      },
       "when": {
         "rendererRegex": "xclipse",
         "socPrefixes": [
@@ -376,6 +424,10 @@
     {
       "id": "maleoon-unsupported",
       "action": "unsupported",
+      "chips": {
+        "en": "Huawei Maleoon (Kirin 9000S / 9010 / 9020)",
+        "zh-CN": "华为 Maleoon（麒麟 9000S / 9010 / 9020）"
+      },
       "when": {
         "rendererRegex": "maleoon",
         "socPrefixes": [
@@ -392,6 +444,10 @@
     {
       "id": "adreno-legacy-unsupported",
       "action": "unsupported",
+      "chips": {
+        "en": "Legacy Qualcomm Adreno 1xx–5xx",
+        "zh-CN": "早期高通 Adreno 1xx–5xx"
+      },
       "when": {
         "rendererRegex": "adreno[^0-9]*([1-5][0-9]{2})"
       },
@@ -403,6 +459,10 @@
     {
       "id": "software-unsupported",
       "action": "unsupported",
+      "chips": {
+        "en": "Software / Virtual / Vivante GPUs (SwiftShader, llvmpipe, softpipe)",
+        "zh-CN": "软件 / 虚拟 / Vivante GPU（SwiftShader、llvmpipe、softpipe）"
+      },
       "when": {
         "rendererRegex": "(?:swiftshader|llvmpipe|softpipe|vivante)"
       },
@@ -414,6 +474,10 @@
     {
       "id": "kirin990-mali-g76",
       "action": "recommend",
+      "chips": {
+        "en": "Huawei / Honor Mali-G76 (Kirin 990 / 980, HarmonyOS 4.2 / EMUI)",
+        "zh-CN": "华为 / 荣耀 Mali-G76（麒麟 990 / 980，HarmonyOS 4.2 / EMUI）"
+      },
       "when": {
         "allOf": true,
         "rendererRegex": "mali[^a-z0-9]*g76(?:[^0-9]|$)",
@@ -430,6 +494,10 @@
     {
       "id": "kirin990-soc",
       "action": "recommend",
+      "chips": {
+        "en": "Huawei Kirin 990 / 980 SoC (KIRIN990 / HI3690 / KIRIN980 / HI3680)",
+        "zh-CN": "华为麒麟 990 / 980 SoC（KIRIN990 / HI3690 / KIRIN980 / HI3680）"
+      },
       "when": {
         "socPrefixes": [
           "KIRIN990",
@@ -447,6 +515,10 @@
     {
       "id": "panvk-mali-universal",
       "action": "recommend",
+      "chips": {
+        "en": "ARM Mali / Immortalis v6–v14 (Dimensity 8300–9500, Xiaomi XRing O1 Mali-G925, Tensor G1–G4, Exynos Mali)",
+        "zh-CN": "ARM Mali / Immortalis v6–v14（联发科天玑 8300–9500、小米玄戒 O1 Mali-G925、Tensor G1–G4、Exynos Mali）"
+      },
       "when": {
         "rendererRegex": "(?:mali|immortalis)[^a-z0-9]*(?:g1[\\s-]*(?:ultra|premium|pro)|g[35679][0-9]{1,2})(?:[^0-9]|$)",
         "socPrefixes": [
@@ -482,6 +554,10 @@
     {
       "id": "adreno-8g2-oneui",
       "action": "recommend",
+      "chips": {
+        "en": "Samsung Galaxy Snapdragon 8 Gen 2 (Adreno 740 / SM8550, One UI)",
+        "zh-CN": "三星 Galaxy 骁龙 8 Gen 2（Adreno 740 / SM8550，One UI）"
+      },
       "when": {
         "adrenoExact": [
           740
@@ -502,6 +578,10 @@
     {
       "id": "adreno-8xx",
       "action": "recommend",
+      "chips": {
+        "en": "Qualcomm Adreno 8xx (Snapdragon 8 Elite / 8s Gen 4 / SM8750 / SM8850)",
+        "zh-CN": "高通 Adreno 8xx（骁龙 8 Elite / 第四代骁龙 8s / SM8750 / SM8850）"
+      },
       "when": {
         "adrenoRange": [
           800,
@@ -521,6 +601,10 @@
     {
       "id": "adreno-710-720",
       "action": "recommend",
+      "chips": {
+        "en": "Qualcomm Adreno 710 / 720 / 722 (Snapdragon 6 Gen 1 / 7s Gen 2 / 7s Gen 3)",
+        "zh-CN": "高通 Adreno 710 / 720 / 722（骁龙 6 Gen 1 / 7s Gen 2 / 7s Gen 3）"
+      },
       "when": {
         "adrenoExact": [
           710,
@@ -541,6 +625,10 @@
     {
       "id": "adreno-6xx-7xx-standard",
       "action": "recommend",
+      "chips": {
+        "en": "Qualcomm Adreno 6xx / 7xx (Snapdragon 855–8 Gen 3, 7+ Gen 2/3, 8s Gen 3)",
+        "zh-CN": "高通 Adreno 6xx / 7xx（骁龙 855–8 Gen 3、7+ Gen 2/3、8s Gen 3）"
+      },
       "when": {
         "adrenoRange": [
           600,
@@ -568,6 +656,130 @@
       },
       "channel": "turnip/standard",
       "quirks": []
+    }
+  ],
+  "faultRules": [
+    {
+      "id": "mali-csf-0x88",
+      "family": "panvk",
+      "channels": [
+        "panvk/universal"
+      ],
+      "status": "fixed",
+      "fixedInTag": "panvk-kbase-v27.0.0-oronix.2",
+      "match": {
+        "lineContainsAll": [
+          "kbase: CSF group",
+          "fatal error",
+          "exception 0x88"
+        ],
+        "lineContainsAny": [],
+        "contextContainsAny": [],
+        "signalHints": [
+          "coherency mode 31",
+          "zink: DEVICE LOST",
+          "Vulkan dmabuf"
+        ]
+      },
+      "title": {
+        "en": "Mali non-IO-coherent GPU_SHAREABILITY_FAULT (CSF exception 0x88)",
+        "zh-CN": "Mali 非 IO 一致性 GPU_SHAREABILITY_FAULT（CSF exception 0x88）"
+      },
+      "cause": {
+        "en": "Unpatched panvk-kbase (<= v27.0.0-oronix.1) passes BASE_MEM_COHERENT_SYSTEM (0x400) on KBASE_IOCTL_MEM_IMPORT; on non-IO-coherent Mali GPUs (coherency mode 31, e.g. Xiaomi XRing O1 Mali-G925, Tensor G3/G4 Mali-G715), the kernel strips 0x400 and leaves swapchain dma-buf PTEs Non-Shareable (SH=0b00), colliding in L2 with Host SysVk (SH=0b11).",
+        "zh-CN": "未修复的 panvk-kbase（<= v27.0.0-oronix.1）在 KBASE_IOCTL_MEM_IMPORT 中传入 BASE_MEM_COHERENT_SYSTEM（0x400），在非 IO 一致性 Mali GPU（coherency mode 31，如小米玄戒 O1 Mali-G925、Tensor G3/G4 Mali-G715）上会被内核静默剥离，导致交换链 dma-buf 页表落回 Non-Shareable（SH=0b00），与宿主 SysVk（SH=0b11）在共享 L2 中冲突。"
+      },
+      "fix": {
+        "en": "Update Guest (and Host if installed) PanVK driver to panvk-kbase-v27.0.0-oronix.2 or newer in Settings -> GPU Drivers.",
+        "zh-CN": "在「设置 → GPU 驱动」中将客体 PanVK（以及已安装的宿主 PanVK）升级至 panvk-kbase-v27.0.0-oronix.2 或更新版本。"
+      },
+      "workaround": {
+        "en": "On v27.0.0-oronix.1 only: add PANVK_KBASE_IMPORT_CLEAR=0x400 and PANVK_KBASE_IMPORT_SET=0x800 in Instance Settings -> Environment Variables (non-IO-coherent coherency mode 31 GPUs only), or switch Host GPU Mode to Custom ICD (Host PanVK).",
+        "zh-CN": "仅限 v27.0.0-oronix.1 临时规避：在「实例设置 → 环境变量」中添加 PANVK_KBASE_IMPORT_CLEAR=0x400 与 PANVK_KBASE_IMPORT_SET=0x800（仅限非 IO 一致 coherency mode 31 GPU），或将宿主 GPU 模式临时切换为自定义驱动（宿主 PanVK）。"
+      }
+    },
+    {
+      "id": "mali-csf-0xc1",
+      "family": "panvk",
+      "channels": [
+        "panvk/universal"
+      ],
+      "status": "open",
+      "fixedInTag": "",
+      "upstreamRef": "zenithblue-oss/panvk-kbase-android#73",
+      "match": {
+        "lineContainsAll": [
+          "kbase: CSF group",
+          "fatal error",
+          "exception 0xc1"
+        ],
+        "lineContainsAny": [],
+        "contextContainsAny": [],
+        "signalHints": [
+          "zink: DEVICE LOST"
+        ]
+      },
+      "title": {
+        "en": "Mali CSF queue fault (exception 0xc1)",
+        "zh-CN": "Mali CSF 队列异常（exception 0xc1）"
+      },
+      "cause": {
+        "en": "Open upstream panvk-kbase issue (zenithblue-oss/panvk-kbase-android#73, independent of exception 0x88) that can trigger Mali CSF queue faults under certain OpenGL/Zink workloads.",
+        "zh-CN": "上游 panvk-kbase 尚未修复的已知问题（zenithblue-oss/panvk-kbase-android#73，独立于 exception 0x88），部分 OpenGL / Zink 负载可能触发 Mali CSF 队列异常。"
+      },
+      "fix": {
+        "en": "Keep Guest PanVK updated to the latest panvk/universal release while upstream tracks zenithblue-oss/panvk-kbase-android#73.",
+        "zh-CN": "保持客体 PanVK 更新至最新 panvk/universal 发布，并关注上游 zenithblue-oss/panvk-kbase-android#73 进展。"
+      },
+      "workaround": {
+        "en": "Disable Zink in Instance Settings, or set LIBGL_ALWAYS_SOFTWARE=1, MESA_LOADER_DRIVER_OVERRIDE=swrast, GALLIUM_DRIVER=llvmpipe on affected OpenGL apps.",
+        "zh-CN": "在对应实例设置中关闭 Zink，或在受影响的 OpenGL 应用环境变量中设置 LIBGL_ALWAYS_SOFTWARE=1、MESA_LOADER_DRIVER_OVERRIDE=swrast、GALLIUM_DRIVER=llvmpipe。"
+      }
+    },
+    {
+      "id": "panvk-sync-file-fd-leak",
+      "family": "panvk",
+      "channels": [
+        "panvk/universal"
+      ],
+      "status": "fixed",
+      "fixedInTag": "panvk-kbase-v27.0.0-oronix.1",
+      "upstreamRef": "zenithblue-oss/panvk-kbase-android#66",
+      "match": {
+        "lineContainsAll": [
+          "vkAcquireNextImageKHR"
+        ],
+        "lineContainsAny": [
+          "ErrorOutOfHostMemory",
+          "VK_ERROR_OUT_OF_HOST_MEMORY"
+        ],
+        "contextContainsAny": [
+          "panvk",
+          "panfrost",
+          "kbase:",
+          "mali",
+          "immortalis"
+        ],
+        "signalHints": [
+          "kbase:"
+        ]
+      },
+      "title": {
+        "en": "PanVK sync_file FD leak (vkAcquireNextImageKHR OutOfHostMemory)",
+        "zh-CN": "PanVK sync_file FD 泄漏（vkAcquireNextImageKHR OutOfHostMemory）"
+      },
+      "cause": {
+        "en": "Unpatched upstream panvk-kbase (v26.3.1 / unpatched v27.0.0) leaks a sync_file FD on every wait in kbase_cpu_sync_wait_one on Linux >= 6.0 kernels, exhausting RLIMIT_NOFILE.",
+        "zh-CN": "上游未打 PR #66 补丁的 panvk-kbase（v26.3.1 / 未修 v27.0.0）在 Linux >= 6.0 内核的 kbase_cpu_sync_wait_one 中存在每次等待泄漏一个 sync_file FD 的缺陷，运行一段时间后会耗尽文件描述符。"
+      },
+      "fix": {
+        "en": "Update Guest PanVK to panvk-kbase-v27.0.0-oronix.1 or newer in Settings -> GPU Drivers and keep Host GPU Mode on Auto or System Vulkan.",
+        "zh-CN": "在「设置 → GPU 驱动」中将客体 PanVK 升级至 panvk-kbase-v27.0.0-oronix.1 或更新版本，并将宿主 GPU 模式保持为自动或系统 Vulkan。"
+      },
+      "workaround": {
+        "en": "Switch Host GPU Mode to Auto or System Vulkan so the Android host does not run an unpatched Host PanVK binary.",
+        "zh-CN": "将宿主 GPU 模式切换为自动或系统 Vulkan，避免宿主端运行未打补丁的 Host PanVK。"
+      }
     }
   ],
   "releases": {
