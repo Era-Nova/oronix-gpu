@@ -1,0 +1,41 @@
+{
+  "$schema": "../schema/recipe.schema.json",
+  "id": "panvk-kbase-hotfix",
+  "kind": "build",
+  "family": "panvk",
+  "lifecycle": "active",
+  "license": "MIT",
+  "description": "Oronix Mesa 27 PanVK kbase build with upstream PR #66 sync_file FD leak fix and dual Host (API 29, 16 KiB) + Guest Linux glibc targets.",
+  "channel": "panvk/universal",
+  "targets": [
+    "host",
+    "guest"
+  ],
+  "build": {
+    "profile": "panvk-mesa27-zenithblue",
+    "mesaRepo": "https://gitlab.freedesktop.org/mesa/mesa.git",
+    "mesaCommit": "3d8cf514edb55209111fbda3dbc6d6cb48717af0",
+    "upstreamRepo": "zenithblue-oss/panvk-kbase-android",
+    "upstreamRef": "aaf77dcc926f10330066ac81295b629aa2f79e02",
+    "upstreamPatchDir": "patches/mesa-27",
+    "androidApi": 29,
+    "localPatches": [
+      "patches/panvk-kbase-hotfix/0176-kbase-close-imported-sync-files-mesa27.patch"
+    ],
+    "trackingPr": 66,
+    "defaultReleaseTag": "panvk-kbase-v27.0.0-oronix.1"
+  },
+  "verify": {
+    "maxGlibcVersion": "2.38",
+    "hostMinPtLoadAlign": 16384,
+    "guestMinPtLoadAlign": 16384,
+    "hostMaxMinApi": 29,
+    "requiredRodata": [
+      "sync_file duplication failed: %m",
+      "PANVK_KBASE_DRI3"
+    ],
+    "forbiddenRodata": [
+      "dup() failed: %m"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Era-Nova/oronix-gpu/main/schema/rules.schema.json",
+  "title": "Oronix GPU Rules Bundle Schema (families, channels, devices, quirks)",
+  "type": "object",
+  "properties": {
+    "schemaVersion": { "const": 2 },
+    "families": { "type": "object" },
+    "channels": { "type": "object" },
+    "quirks": { "type": "object" },
+    "adrenoRegex": { "type": "string" },
+    "deviceRules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "action", "when"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,63}$" },
+          "action": { "enum": ["unsupported", "recommend"] },
+          "when": { "type": "object" },
+          "channel": { "type": "string" },
+          "quirks": { "type": "array", "items": { "type": "string" } },
+          "reason": { "type": "object" }
+        }
+      }
+    }
+  }
+}

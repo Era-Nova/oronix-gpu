@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Era-Nova/oronix-gpu/main/schema/catalog-v2.schema.json",
+  "title": "Oronix GPU Catalog v2 (catalog/v2/index.json)",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "catalogSeq",
+    "generatedAt",
+    "minHostVersionCode",
+    "officialReleasePrefix",
+    "families",
+    "channels",
+    "quirks",
+    "adrenoRegex",
+    "deviceRules",
+    "releases"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 2 },
+    "catalogSeq": { "type": "integer", "minimum": 0 },
+    "generatedAt": { "type": "string" },
+    "minHostVersionCode": { "type": "integer", "minimum": 1 },
+    "officialReleasePrefix": { "const": "https://github.com/Era-Nova/oronix-gpu/releases/download/" },
+    "families": { "type": "object" },
+    "channels": { "type": "object" },
+    "quirks": { "type": "object" },
+    "adrenoRegex": { "type": "string" },
+    "deviceRules": { "type": "array" },
+    "releases": { "type": "object" }
+  }
+}

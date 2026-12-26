@@ -1,0 +1,28 @@
+{
+  "$schema": "../schema/recipe.schema.json",
+  "id": "turnip-mrpurple",
+  "kind": "ingest",
+  "family": "turnip",
+  "lifecycle": "manual",
+  "license": "MIT",
+  "description": "Community MrPurple Turnip Host-only Android AdrenoTools builds (no Linux glibc guest build).",
+  "upstream": {
+    "repo": "MrPurple666/purple-turnip",
+    "excludePrerelease": false,
+    "tagIncludeRegex": "^[A-Za-z0-9._-]+$",
+    "tagExcludeRegex": "",
+    "maxMirroredReleases": 4
+  },
+  "classifier": "adrenotools-host-only",
+  "channelMap": {
+    "default": "turnip/mrpurple"
+  },
+  "targets": [
+    "host"
+  ],
+  "verify": {
+    "hostMinPtLoadAlign": 16384,
+    "requiredRodata": [],
+    "forbiddenRodata": []
+  }
+}

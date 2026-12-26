@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema/recipe.schema.json",
+  "id": "turnip-banner",
+  "kind": "ingest",
+  "family": "turnip",
+  "lifecycle": "active",
+  "license": "MIT",
+  "description": "Primary Turnip upstream publishing paired Android Bionic Host and Linux glibc Guest KGSL ZIPs.",
+  "upstream": {
+    "repo": "The412Banner/Banners-Turnip",
+    "excludePrerelease": true,
+    "tagIncludeRegex": "^v[0-9]+\\.[0-9]+\\.[0-9]+",
+    "tagExcludeRegex": "(?i)(alpha|beta|rc|test-only|broken)",
+    "maxMirroredReleases": 6
+  },
+  "classifier": "turnip-banner",
+  "channelMap": {
+    "Standard": "turnip/standard",
+    "A8xx": "turnip/a8xx",
+    "Banners-AIO": "turnip/banners-aio",
+    "8G2-OneUI": "turnip/8g2-oneui",
+    "710-720-Test": "turnip/710-720-test"
+  },
+  "targets": [
+    "host",
+    "guest"
+  ],
+  "verify": {
+    "maxGlibcVersion": "2.38",
+    "hostMinPtLoadAlign": 16384,
+    "guestMinPtLoadAlign": 16384,
+    "requiredRodata": [],
+    "forbiddenRodata": []
+  }
+}

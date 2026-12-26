@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "families": {
+    "turnip": {
+      "displayName": {
+        "en": "Turnip (Adreno)",
+        "zh-CN": "Turnip（Adreno）"
+      },
+      "hostBackend": "turnip",
+      "hostPolicy": {
+        "autoSysVkEligible": false,
+        "preferSysVkBeforeCustomHost": false
+      },
+      "hostLibPrefix": "libvulkan_freedreno",
+      "guestLibName": "libvulkan_freedreno.so",
+      "icdFileName": "freedreno_icd.aarch64.json",
+      "kernelDevices": [
+        "/dev/kgsl-3d0"
+      ],
+      "requiredHostCaps": [
+        "dmabuf",
+        "kgsl"
+      ],
+      "defaultGuestEnv": {}
+    },
+    "panvk": {
+      "displayName": {
+        "en": "PanVK (Mali)",
+        "zh-CN": "PanVK（Mali）"
+      },
+      "hostBackend": "panvk",
+      "hostPolicy": {
+        "autoSysVkEligible": true,
+        "preferSysVkBeforeCustomHost": true
+      },
+      "hostLibPrefix": "libvulkan_panfrost",
+      "guestLibName": "libvulkan_panfrost.so",
+      "icdFileName": "panfrost_icd.aarch64.json",
+      "kernelDevices": [
+        "/dev/mali0"
+      ],
+      "requiredHostCaps": [
+        "dmabuf",
+        "mali_kbase"
+      ],
+      "defaultGuestEnv": {
+        "PANVK_KBASE_DRI3": "1"
+      }
+    }
+  }
+}

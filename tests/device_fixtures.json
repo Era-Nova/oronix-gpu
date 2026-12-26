@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "name": "Snapdragon 8 Gen 2 on Samsung One UI",
+      "input": {
+        "renderer": "Adreno (TM) 740",
+        "soc": "SM8550",
+        "manufacturer": "samsung",
+        "isOneUi": true
+      },
+      "expect": {
+        "action": "recommend",
+        "ruleId": "adreno-8g2-oneui",
+        "channel": "turnip/8g2-oneui",
+        "quirks": []
+      }
+    },
+    {
+      "name": "Snapdragon 8 Gen 2 on Xiaomi (non-Samsung) -> Standard",
+      "input": {
+        "renderer": "Adreno (TM) 740",
+        "soc": "SM8550",
+        "manufacturer": "Xiaomi",
+        "isOneUi": false
+      },
+      "expect": {
+        "action": "recommend",
+        "ruleId": "adreno-6xx-7xx-standard",
+        "channel": "turnip/standard"
+      }
+    },
+    {
+      "name": "Snapdragon 8 Elite (Adreno 830) -> A8xx",
+      "input": {
+        "renderer": "Adreno (TM) 830",
+        "soc": "SM8750",
+        "manufacturer": "OnePlus"
+      },
+      "expect": {
+        "action": "recommend",
+        "ruleId": "adreno-8xx",
+        "channel": "turnip/a8xx"
+      }
+    },
+    {
+      "name": "Adreno 710 / Snapdragon 7s Gen 2 -> 710-720-Test",
+      "input": {
+        "renderer": "Adreno (TM) 710",
+        "soc": "SM7435",
+        "manufacturer": "Xiaomi"
+      },
+      "expect": {
+        "action": "recommend",
+        "ruleId": "adreno-710-720",
+        "channel": "turnip/710-720-test"
+      }
+    },
+    {
+      "name": "Snapdragon 8 Gen 3 (Adreno 750) -> Standard",
+      "input": {
+        "renderer": "Adreno (TM) 750",
+        "soc": "SM8650",
+        "manufacturer": "Xiaomi"
+      },
+      "expect": {
+        "action": "recommend",
+        "ruleId": "adreno-6xx-7xx-standard",
+        "channel": "turnip/standard"
+      }
+    },
+    {
+      "name": "Snapdragon 865 (Adreno 650) -> Standard",
+      "input": {
+        "renderer": "Adreno (TM) 650",
+        "soc": "SM8250",
+        "manufacturer": "Sony"
+      },
+      "expect": {
+        "action": "recommend",
+        "ruleId": "adreno-6xx-7xx-standard",
+        "channel": "turnip/standard"
+      }
+    },
+    {
+      "name": "Adreno 540 legacy -> unsupported",
+      "input": {
+        "renderer": "Adreno (TM) 540",
+        "soc": "MSM8998",
+        "manufacturer": "OnePlus"
+      },
+      "expect": {
+        "action": "unsupported",
+        "ruleId": "adreno-legacy-unsupported",
+        "channel": null
+      }
+    },
+    {
+      "name": "Huawei Mate 30 (Kirin 990, Mali-G76, HarmonyOS 4.2 API 31)",
+      "input": {
+        "renderer": "Mali-G76",
+        "soc": "KIRIN990",
+        "manufacturer": "HUAWEI",
+        "kernelDevices": ["/dev/mali0"]
+      },
+      "expect": {
+        "action": "recommend",
+        "ruleId": "kirin990-mali-g76",
+        "channel": "panvk/kirin990",
+        "quirks": ["kirin990-kbase"]
+      }
+    },
+    {
+      "name": "Huawei Mate 30 on API 29/30 with empty SOC_MODEL (renderer + manufacturer)",
+      "input": {
+        "renderer": "Mali-G76",
+        "soc": "",
+        "manufacturer": "HUAWEI"
+      },
+      "expect": {
+        "action": "recommend",
+        "ruleId": "kirin990-mali-g76",
+        "channel": "panvk/kirin990",
+        "quirks": ["kirin990-kbase"]
+      }
+    },
+    {
+      "name": "Honor Kirin 990 with hi3690 board platform fallback",
+      "input": {
+        "renderer": "",
+        "soc": "hi3690",
+        "manufacturer": "HONOR"
+      },
+      "expect": {
+        "action": "recommend",
+        "ruleId": "kirin990-soc",
+        "channel": "panvk/kirin990",
+        "quirks": ["kirin990-kbase"]
+      }
+    },
+    {
+      "name": "MediaTek Helio G90T Mali-G76 must NOT match Huawei Kirin 990 rule",
+      "input": {
+        "renderer": "Mali-G76 MC4",
+        "soc": "MT6785",
+        "manufacturer": "Xiaomi"
+      },
+      "expect": {
+        "action": "recommend",
+        "ruleId": "panvk-mali-universal",
+        "channel": "panvk/universal",
+        "quirks": []
+      }
+    },
+    {
+      "name": "Dimensity 9400 Immortalis-G925 -> PanVK-Universal",
+      "input": {
+        "renderer": "Immortalis-G925 MC12",
+        "soc": "MT6991",
+        "manufacturer": "vivo"
+      },
+      "expect": {
+        "action": "recommend",
+        "ruleId": "panvk-mali-universal",
+        "channel": "panvk/universal"
+      }
+    },
+    {
+      "name": "Xiaomi XRing O1 Immortalis-G925 -> PanVK-Universal",
+      "input": {
+        "renderer": "Immortalis-G925",
+        "soc": "XRING O1",
+        "manufacturer": "Xiaomi"
+      },
+      "expect": {
+        "action": "recommend",
+        "ruleId": "panvk-mali-universal",
+        "channel": "panvk/universal"
+      }
+    },
+    {
+      "name": "Xiaomi XRing O3 / Mali-G2 (v15) -> unsupported",
+      "input": {
+        "renderer": "Immortalis-G2",
+        "soc": "XRING O3",
+        "manufacturer": "Xiaomi"
+      },
+      "expect": {
+        "action": "unsupported",
+        "ruleId": "mali-v15-unsupported",
+        "channel": null
+      }
+    },
+    {
+      "name": "Mali-G1 Ultra (v14) must match PanVK-Universal, NOT G2 v15",
+      "input": {
+        "renderer": "Mali-G1 Ultra MC12",
+        "soc": "MT6993",
+        "manufacturer": "OPPO"
+      },
+      "expect": {
+        "action": "recommend",
+        "ruleId": "panvk-mali-universal",
+        "channel": "panvk/universal"
+      }
+    },
+    {
+      "name": "Google Pixel 9 Tensor G4 Mali-G715 -> PanVK-Universal",
+      "input": {
+        "renderer": "Mali-G715",
+        "soc": "Tensor G4",
+        "manufacturer": "Google"
+      },
+      "expect": {
+        "action": "recommend",
+        "ruleId": "panvk-mali-universal",
+        "channel": "panvk/universal"
+      }
+    },
+    {
+      "name": "Google Pixel 10 Tensor G5 PowerVR -> unsupported",
+      "input": {
+        "renderer": "PowerVR DXT-48-1536",
+        "soc": "Tensor G5",
+        "manufacturer": "Google"
+      },
+      "expect": {
+        "action": "unsupported",
+        "ruleId": "powervr-unsupported",
+        "channel": null
+      }
+    },
+    {
+      "name": "Huawei Mate 60 Pro Kirin 9000S Maleoon -> unsupported",
+      "input": {
+        "renderer": "Maleoon 910",
+        "soc": "KIRIN9000S",
+        "manufacturer": "HUAWEI"
+      },
+      "expect": {
+        "action": "unsupported",
+        "ruleId": "maleoon-unsupported",
+        "channel": null
+      }
+    },
+    {
+      "name": "Samsung Exynos 2400 Xclipse 940 -> unsupported",
+      "input": {
+        "renderer": "ANGLE (Samsung Xclipse 940)",
+        "soc": "S5E9945",
+        "manufacturer": "samsung"
+      },
+      "expect": {
+        "action": "unsupported",
+        "ruleId": "xclipse-unsupported",
+        "channel": null
+      }
+    },
+    {
+      "name": "Legacy Mali-T880 Midgard -> unsupported",
+      "input": {
+        "renderer": "Mali-T880",
+        "soc": "HI3650",
+        "manufacturer": "HUAWEI"
+      },
+      "expect": {
+        "action": "unsupported",
+        "ruleId": "mali-legacy-unsupported",
+        "channel": null
+      }
+    },
+    {
+      "name": "Software renderer SwiftShader -> unsupported",
+      "input": {
+        "renderer": "Android Emulator OpenGL ES Translator (SwiftShader)",
+        "soc": "",
+        "manufacturer": "Google"
+      },
+      "expect": {
+        "action": "unsupported",
+        "ruleId": "software-unsupported",
+        "channel": null
+      }
+    },
+    {
+      "name": "Completely unknown GPU -> unknown",
+      "input": {
+        "renderer": "FutureGPU 9000",
+        "soc": "FUTURE1",
+        "manufacturer": "Acme"
+      },
+      "expect": {
+        "action": "unknown",
+        "ruleId": null,
+        "channel": null
+      }
+    }
+  ]
+}

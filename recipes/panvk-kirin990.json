@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema/recipe.schema.json",
+  "id": "panvk-kirin990",
+  "kind": "build",
+  "family": "panvk",
+  "lifecycle": "active",
+  "license": "MIT",
+  "description": "Huawei Kirin 990 / Mali-G76 Bifrost v7 PanVK kbase dual build from soulexit/panvk-kirin990 MIT patchset (32B MEM_IMPORT, 72B HarmonyOS 4.2 JM atom fallback, glibc no-warmup).",
+  "channel": "panvk/kirin990",
+  "targets": [
+    "host",
+    "guest"
+  ],
+  "build": {
+    "profile": "panvk-kirin990",
+    "mesaRepo": "https://gitlab.freedesktop.org/mesa/mesa.git",
+    "mesaCommit": "a379b735aa859a628b6a88783d4eec07b22e061a",
+    "upstreamRepo": "soulexit/panvk-kirin990",
+    "upstreamRef": "c754a04b12dbe1ba50f825192ed6a70746cd888f",
+    "helperRepo": "zenithblue-oss/panvk-kbase-android",
+    "helperRef": "917b9b3b5ff62d7f17303c13fa9cc924c0f308a3",
+    "androidApi": 29,
+    "harmony42Compat": false,
+    "localPatches": [],
+    "defaultReleaseTag": "panvk-kirin990-v1.0.004-oronix.1"
+  },
+  "verify": {
+    "maxGlibcVersion": "2.38",
+    "hostMinPtLoadAlign": 16384,
+    "guestMinPtLoadAlign": 16384,
+    "hostMaxMinApi": 29,
+    "requiredRodata": [
+      "PANVK_KBASE_DRI3"
+    ],
+    "forbiddenRodata": []
+  }
+}

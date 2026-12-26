@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/recipe.schema.json",
+  "id": "turnip-mesa-fallback",
+  "kind": "build",
+  "family": "turnip",
+  "lifecycle": "manual",
+  "license": "MIT",
+  "description": "Upstream Mesa Turnip KGSL escape-hatch build (Host Android Bionic + Guest Linux glibc, zero LLVM, ~4 min ARM64 build).",
+  "channel": "turnip/standard",
+  "targets": [
+    "host",
+    "guest"
+  ],
+  "build": {
+    "profile": "turnip-kgsl",
+    "mesaRepo": "https://gitlab.freedesktop.org/mesa/mesa.git",
+    "mesaCommit": "31ffcd5c6056fe6c07d7fca86ecef1ba7fc49183",
+    "androidApi": 29,
+    "localPatches": [
+      "patches/turnip-mesa-fallback/0001-kgsl-drm-node.patch"
+    ],
+    "defaultReleaseTag": "turnip-mesa-v27.0.0-oronix.1"
+  },
+  "verify": {
+    "maxGlibcVersion": "2.38",
+    "hostMinPtLoadAlign": 16384,
+    "guestMinPtLoadAlign": 16384,
+    "hostMaxMinApi": 29,
+    "requiredRodata": [],
+    "forbiddenRodata": []
+  }
+}

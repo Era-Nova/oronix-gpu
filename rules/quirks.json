@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 2,
+  "quirks": {
+    "kirin990-kbase": {
+      "hostPolicyOverride": {
+        "autoSysVkEligible": true,
+        "preferSysVkBeforeCustomHost": true
+      },
+      "guestEnv": {
+        "PANVK_KBASE_DRI3": "1"
+      },
+      "compat": {
+        "minHostVersionCode": 27
+      },
+      "notice": {
+        "en": "Kirin 990 Mali-G76 (kbase uAPI 11.38) uses 32-byte MEM_IMPORT and 72-byte JM atoms. System Vulkan Mode 2A works on HarmonyOS 4.2 hosts; Guest uses the Kirin 990 Bifrost build.",
+        "zh-CN": "麒麟 990 Mali-G76（kbase uAPI 11.38）需要 32 字节 MEM_IMPORT 与 72 字节 JM atom 适配。HarmonyOS 4.2 宿主端支持系统 Vulkan Mode 2A，客体端请使用麒麟 990 Bifrost 专用构建。"
+      }
+    },
+    "host-only-turnip": {
+      "hostPolicyOverride": {},
+      "guestEnv": {},
+      "compat": {},
+      "notice": {
+        "en": "This channel provides Android Host binaries only; pair it with a Linux Guest channel such as turnip/standard.",
+        "zh-CN": "该频道仅提供 Android 宿主端驱动；客体端请搭配 turnip/standard 等支持 Linux glibc 的频道。"
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Era-Nova/oronix-gpu/main/schema/recipe.schema.json",
+  "title": "Oronix GPU Recipe (ingest or build)",
+  "type": "object",
+  "required": ["id", "kind", "family", "lifecycle", "license", "targets"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,47}$" },
+    "kind": { "enum": ["ingest", "build"] },
+    "family": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,23}$" },
+    "lifecycle": { "enum": ["active", "manual", "frozen", "deprecated"] },
+    "license": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "targets": {
+      "type": "array",
+      "items": { "enum": ["host", "guest"] },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "upstream": {
+      "type": "object",
+      "required": ["repo"],
+      "properties": {
+        "repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+        "excludePrerelease": { "type": "boolean" },
+        "tagIncludeRegex": { "type": "string" },
+        "tagExcludeRegex": { "type": "string" },
+        "maxMirroredReleases": { "type": "integer", "minimum": 1, "maximum": 20 }
+      }
+    },
+    "classifier": { "enum": ["turnip-banner", "panvk-zenithblue", "adrenotools-host-only"] },
+    "channelMap": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^[a-z0-9_-]+/[a-z0-9._-]+$" }
+    },
+    "channel": { "type": "string", "pattern": "^[a-z0-9_-]+/[a-z0-9._-]+$" },
+    "build": {
+      "type": "object",
+      "required": ["profile", "mesaRepo", "mesaCommit", "androidApi", "defaultReleaseTag"],
+      "properties": {
+        "profile": { "enum": ["panvk-mesa27-zenithblue", "panvk-kirin990", "turnip-kgsl"] },
+        "mesaRepo": { "type": "string", "pattern": "^https://" },
+        "mesaCommit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "upstreamRepo": { "type": "string" },
+        "upstreamRef": { "type": "string" },
+        "upstreamPatchDir": { "type": "string" },
+        "helperRepo": { "type": "string" },
+        "helperRef": { "type": "string" },
+        "androidApi": { "type": "integer", "minimum": 28, "maximum": 35 },
+        "harmony42Compat": { "type": "boolean" },
+        "localPatches": { "type": "array", "items": { "type": "string" } },
+        "trackingPr": { "type": "integer" },
+        "defaultReleaseTag": { "type": "string", "pattern": "^[A-Za-z0-9._-]{3,80}$" }
+      }
+    },
+    "verify": {
+      "type": "object",
+      "properties": {
+        "maxGlibcVersion": { "type": "string" },
+        "hostMinPtLoadAlign": { "type": "integer", "minimum": 16384 },
+        "guestMinPtLoadAlign": { "type": "integer", "minimum": 16384 },
+        "hostMaxMinApi": { "type": "integer", "minimum": 28, "maximum": 40 },
+        "requiredRodata": { "type": "array", "items": { "type": "string" } },
+        "forbiddenRodata": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

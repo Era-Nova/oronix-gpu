@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 2,
+  "channels": {
+    "turnip/standard": {
+      "family": "turnip",
+      "slug": "standard",
+      "displayName": "Standard",
+      "description": {
+        "en": "Adreno 6xx / 7xx (Snapdragon 8 Gen 3 & earlier)",
+        "zh-CN": "Adreno 6xx / 7xx（骁龙 8 Gen 3 及更早）"
+      },
+      "status": "recommended",
+      "experimental": false,
+      "targets": [
+        "host",
+        "guest"
+      ],
+      "activeRecipe": "turnip-banner",
+      "fallbackRecipes": [
+        "turnip-mesa-fallback"
+      ],
+      "fallbackChannels": [
+        "turnip/standard",
+        "turnip/banners-aio"
+      ],
+      "guestEnv": {},
+      "quirks": []
+    },
+    "turnip/a8xx": {
+      "family": "turnip",
+      "slug": "a8xx",
+      "displayName": "A8xx",
+      "description": {
+        "en": "Adreno 8xx (Snapdragon 8 Elite, experimental)",
+        "zh-CN": "Adreno 8xx（骁龙 8 Elite 等，实验性）"
+      },
+      "status": "available",
+      "experimental": true,
+      "targets": [
+        "host",
+        "guest"
+      ],
+      "activeRecipe": "turnip-banner",
+      "fallbackRecipes": [
+        "turnip-mesa-fallback"
+      ],
+      "fallbackChannels": [
+        "turnip/a8xx",
+        "turnip/banners-aio"
+      ],
+      "guestEnv": {},
+      "quirks": []
+    },
+    "turnip/banners-aio": {
+      "family": "turnip",
+      "slug": "banners-aio",
+      "displayName": "Banners-AIO",
+      "description": {
+        "en": "All-in-One Adreno bundle",
+        "zh-CN": "全系 Adreno 合并版"
+      },
+      "status": "available",
+      "experimental": false,
+      "targets": [
+        "host",
+        "guest"
+      ],
+      "activeRecipe": "turnip-banner",
+      "fallbackRecipes": [],
+      "fallbackChannels": [
+        "turnip/banners-aio",
+        "turnip/standard"
+      ],
+      "guestEnv": {},
+      "quirks": []
+    },
+    "turnip/8g2-oneui": {
+      "family": "turnip",
+      "slug": "8g2-oneui",
+      "displayName": "8G2-OneUI",
+      "description": {
+        "en": "Snapdragon 8 Gen 2 One UI flicker fix",
+        "zh-CN": "骁龙 8 Gen 2 One UI 闪烁修复"
+      },
+      "status": "recommended",
+      "experimental": false,
+      "targets": [
+        "host",
+        "guest"
+      ],
+      "activeRecipe": "turnip-banner",
+      "fallbackRecipes": [],
+      "fallbackChannels": [
+        "turnip/8g2-oneui",
+        "turnip/standard",
+        "turnip/banners-aio"
+      ],
+      "guestEnv": {},
+      "quirks": []
+    },
+    "turnip/710-720-test": {
+      "family": "turnip",
+      "slug": "710-720-test",
+      "displayName": "710-720-Test",
+      "description": {
+        "en": "Adreno 710 / 720 / 722 (experimental)",
+        "zh-CN": "Adreno 710 / 720 / 722（实验性）"
+      },
+      "status": "available",
+      "experimental": true,
+      "targets": [
+        "host",
+        "guest"
+      ],
+      "activeRecipe": "turnip-banner",
+      "fallbackRecipes": [],
+      "fallbackChannels": [
+        "turnip/710-720-test",
+        "turnip/standard"
+      ],
+      "guestEnv": {},
+      "quirks": []
+    },
+    "turnip/mrpurple": {
+      "family": "turnip",
+      "slug": "mrpurple",
+      "displayName": "MrPurple (Host-only)",
+      "description": {
+        "en": "Community Adreno Host-only Turnip builds (experimental, Android Host only)",
+        "zh-CN": "社区 MrPurple Turnip 驱动（实验性，仅 Android 宿主端）"
+      },
+      "status": "available",
+      "experimental": true,
+      "targets": [
+        "host"
+      ],
+      "activeRecipe": "turnip-mrpurple",
+      "fallbackRecipes": [],
+      "fallbackChannels": [
+        "turnip/mrpurple",
+        "turnip/standard"
+      ],
+      "guestEnv": {},
+      "quirks": [
+        "host-only-turnip"
+      ]
+    },
+    "panvk/universal": {
+      "family": "panvk",
+      "slug": "universal",
+      "displayName": "PanVK-Universal",
+      "description": {
+        "en": "ARM Mali / Immortalis v6–v14 (Dimensity / XRing O1 / Tensor G1–G4 / Exynos)",
+        "zh-CN": "ARM Mali / Immortalis v6–v14（天玑 / 玄戒 O1 / Tensor G1–G4 / Exynos）"
+      },
+      "status": "recommended",
+      "experimental": false,
+      "targets": [
+        "host",
+        "guest"
+      ],
+      "activeRecipe": "panvk-kbase-hotfix",
+      "fallbackRecipes": [
+        "panvk-zenithblue"
+      ],
+      "fallbackChannels": [
+        "panvk/universal"
+      ],
+      "guestEnv": {
+        "PANVK_KBASE_DRI3": "1"
+      },
+      "quirks": []
+    },
+    "panvk/kirin990": {
+      "family": "panvk",
+      "slug": "kirin990",
+      "displayName": "PanVK-Kirin990",
+      "description": {
+        "en": "Huawei Kirin 990 / Mali-G76 Bifrost v7 (HarmonyOS 4.2 / EMUI kbase 11.38, experimental)",
+        "zh-CN": "华为麒麟 990 / Mali-G76 Bifrost v7（HarmonyOS 4.2 / EMUI kbase 11.38，实验性）"
+      },
+      "status": "available",
+      "experimental": true,
+      "targets": [
+        "host",
+        "guest"
+      ],
+      "activeRecipe": "panvk-kirin990",
+      "fallbackRecipes": [
+        "panvk-kbase-hotfix"
+      ],
+      "fallbackChannels": [
+        "panvk/kirin990",
+        "panvk/universal"
+      ],
+      "guestEnv": {
+        "PANVK_KBASE_DRI3": "1"
+      },
+      "quirks": [
+        "kirin990-kbase"
+      ]
+    }
+  }
+}
