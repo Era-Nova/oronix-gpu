@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "catalogSeq": 1,
-  "generatedAt": "2026-12-26T05:28:07Z",
+  "catalogSeq": 2,
+  "generatedAt": "2026-12-26T05:39:12Z",
   "minHostVersionCode": 27,
   "officialReleasePrefix": "https://github.com/Era-Nova/oronix-gpu/releases/download/",
   "families": {
@@ -249,8 +249,10 @@
         "PANVK_KBASE_DRI3": "1"
       },
       "quirks": [],
-      "latestReleaseId": "",
-      "releaseIds": []
+      "latestReleaseId": "panvk/universal@panvk-kbase-v27.0.0-oronix.1",
+      "releaseIds": [
+        "panvk/universal@panvk-kbase-v27.0.0-oronix.1"
+      ]
     },
     "panvk/kirin990": {
       "family": "panvk",
@@ -566,6 +568,37 @@
     }
   ],
   "releases": {
+    "panvk/universal@panvk-kbase-v27.0.0-oronix.1": {
+      "channel": "panvk/universal",
+      "tag": "panvk-kbase-v27.0.0-oronix.1",
+      "date": "2026-12-26",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.370",
+      "provenance": {
+        "recipeId": "panvk-kbase-hotfix",
+        "kind": "build",
+        "upstreamRepo": "zenithblue-oss/panvk-kbase-android",
+        "upstreamRef": "aaf77dcc926f10330066ac81295b629aa2f79e02",
+        "mesaCommit": "3d8cf514edb55209111fbda3dbc6d6cb48717af0",
+        "releaseTag": "panvk-kbase-v27.0.0-oronix.1"
+      },
+      "host": {
+        "name": "panvk-universal-panvk-kbase-v27.0.0-oronix.1-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/panvk-kbase-v27.0.0-oronix.1/panvk-universal-panvk-kbase-v27.0.0-oronix.1-host.zip",
+        "sha256": "80105db580895dee4541ec31e4f5184f7a12509372a275ac71bbc5fe17d0438c",
+        "size": 10057898,
+        "minApi": 28,
+        "needsLibHardware": false
+      },
+      "guest": {
+        "name": "panvk-universal-panvk-kbase-v27.0.0-oronix.1-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/panvk-kbase-v27.0.0-oronix.1/panvk-universal-panvk-kbase-v27.0.0-oronix.1-guest.zip",
+        "sha256": "431ad040165ece64f6a74a40b6f97f1e085b5584702b2fd5067b8570d772e7c7",
+        "size": 10590943,
+        "minGlibc": "2.38"
+      }
+    },
     "turnip/710-720-test@v27.0.0-20261224-r2": {
       "channel": "turnip/710-720-test",
       "tag": "v27.0.0-20261224-r2",
