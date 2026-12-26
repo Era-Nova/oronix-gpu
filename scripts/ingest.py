@@ -219,7 +219,7 @@ def _publish_gh_release(
         nf.flush()
         if view.returncode == 0:
             subprocess.run(
-                ["gh", "release", "upload", gh_tag, "--repo", gh_repo, *[str(a) for a in assets]],
+                ["gh", "release", "upload", gh_tag, "--repo", gh_repo, "--clobber", *[str(a) for a in assets]],
                 check=True,
             )
         else:

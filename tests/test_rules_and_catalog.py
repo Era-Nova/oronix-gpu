@@ -103,6 +103,7 @@ class RulesAndCatalogTests(unittest.TestCase):
                 guest_lib_name="libvulkan_panfrost.so",
             )
 
+            prev_seq = int(load_repo_inputs(root)["releases_doc"].get("catalogSeq") or 0)
             register_built_release(
                 root,
                 recipe_id="panvk-kirin990",
@@ -115,7 +116,7 @@ class RulesAndCatalogTests(unittest.TestCase):
             inputs = load_repo_inputs(root)
             self.assertEqual(validate_all(root, inputs), [])
             idx, seed = build_catalog_documents(inputs)
-            self.assertEqual(idx["catalogSeq"], 1)
+            self.assertEqual(idx["catalogSeq"], prev_seq + 1)
             self.assertEqual(
                 idx["channels"]["panvk/kirin990"]["latestReleaseId"],
                 "panvk/kirin990@panvk-kirin990-v1.0.004-oronix.1",
