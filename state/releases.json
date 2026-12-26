@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "catalogSeq": 6,
+  "catalogSeq": 7,
   "releases": {
     "turnip/710-720-test@v27.0.0-20261225-r3": {
       "channel": "turnip/710-720-test",
@@ -994,7 +994,509 @@
         "size": 10590943,
         "minGlibc": "2.38"
       }
+    },
+    "panvk/fristonerr@v4.0.1": {
+      "channel": "panvk/fristonerr",
+      "tag": "v4.0.1",
+      "date": "2026-12-14",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.370",
+      "provenance": {
+        "recipeId": "panvk-fristonerr",
+        "kind": "ingest",
+        "upstreamRepo": "FristOneRR/FristOneRR-Panvk-Driver",
+        "upstreamTag": "v4.0.1",
+        "releaseTag": "panvk-fristonerr-v4.0.1"
+      },
+      "host": {
+        "name": "panvk-fristonerr-v4.0.1-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/panvk-fristonerr-v4.0.1/panvk-fristonerr-v4.0.1-host.zip",
+        "sha256": "52603b79d542a6f97acc888cbe49185f014266d21b5be92578ac32e4f96a9842",
+        "size": 8648157,
+        "minApi": 30,
+        "needsLibHardware": true
+      }
+    },
+    "panvk/fristonerr@v4.0.0": {
+      "channel": "panvk/fristonerr",
+      "tag": "v4.0.0",
+      "date": "2026-12-13",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.370",
+      "provenance": {
+        "recipeId": "panvk-fristonerr",
+        "kind": "ingest",
+        "upstreamRepo": "FristOneRR/FristOneRR-Panvk-Driver",
+        "upstreamTag": "v4.0.0",
+        "releaseTag": "panvk-fristonerr-v4.0.0"
+      },
+      "host": {
+        "name": "panvk-fristonerr-v4.0.0-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/panvk-fristonerr-v4.0.0/panvk-fristonerr-v4.0.0-host.zip",
+        "sha256": "eda74d2844c391845031a981aa47ee4befda2de801a390de04f527bc70f740be",
+        "size": 8648279,
+        "minApi": 30,
+        "needsLibHardware": true
+      }
+    },
+    "panvk/fristonerr@v3.7.0": {
+      "channel": "panvk/fristonerr",
+      "tag": "v3.7.0",
+      "date": "2026-11-02",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.370",
+      "provenance": {
+        "recipeId": "panvk-fristonerr",
+        "kind": "ingest",
+        "upstreamRepo": "FristOneRR/FristOneRR-Panvk-Driver",
+        "upstreamTag": "v3.7.0",
+        "releaseTag": "panvk-fristonerr-v3.7.0"
+      },
+      "host": {
+        "name": "panvk-fristonerr-v3.7.0-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/panvk-fristonerr-v3.7.0/panvk-fristonerr-v3.7.0-host.zip",
+        "sha256": "8a62641642fb506ba690e7327841f6ec7bb8222e5d230b91511253deef4f254a",
+        "size": 6257938,
+        "minApi": 30,
+        "needsLibHardware": true
+      }
+    },
+    "panvk/fristonerr@v3.6.0": {
+      "channel": "panvk/fristonerr",
+      "tag": "v3.6.0",
+      "date": "2026-11-01",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.370",
+      "provenance": {
+        "recipeId": "panvk-fristonerr",
+        "kind": "ingest",
+        "upstreamRepo": "FristOneRR/FristOneRR-Panvk-Driver",
+        "upstreamTag": "v3.6.0",
+        "releaseTag": "panvk-fristonerr-v3.6.0"
+      },
+      "host": {
+        "name": "panvk-fristonerr-v3.6.0-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/panvk-fristonerr-v3.6.0/panvk-fristonerr-v3.6.0-host.zip",
+        "sha256": "d1b83cc1434dffb749ba335ae61bb6afdf70684137e9e90e800c8e895e76cf87",
+        "size": 3932434,
+        "minApi": 30,
+        "needsLibHardware": true
+      }
+    },
+    "turnip/lfdevs@mesa-27.0.0-devel-20261129-r2": {
+      "channel": "turnip/lfdevs",
+      "tag": "mesa-27.0.0-devel-20261129-r2",
+      "date": "2026-12-23",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.368",
+      "provenance": {
+        "recipeId": "turnip-lfdevs",
+        "kind": "ingest",
+        "upstreamRepo": "lfdevs/mesa-for-android-container",
+        "upstreamTag": "mesa-27.0.0-devel-20261129-r2",
+        "releaseTag": "turnip-lfdevs-mesa-27.0.0-devel-20261129-r2"
+      },
+      "guest": {
+        "name": "turnip-lfdevs-mesa-27.0.0-devel-20261129-r2-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-lfdevs-mesa-27.0.0-devel-20261129-r2/turnip-lfdevs-mesa-27.0.0-devel-20261129-r2-guest.zip",
+        "sha256": "7879b024c3cd744dca55955e1ff95244d01835290c04307d691e8e87ed39b868",
+        "size": 3537110,
+        "minGlibc": "2.38"
+      }
+    },
+    "turnip/lfdevs@mesa-27.0.0-devel-20261129-r1": {
+      "channel": "turnip/lfdevs",
+      "tag": "mesa-27.0.0-devel-20261129-r1",
+      "date": "2026-12-05",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.368",
+      "provenance": {
+        "recipeId": "turnip-lfdevs",
+        "kind": "ingest",
+        "upstreamRepo": "lfdevs/mesa-for-android-container",
+        "upstreamTag": "mesa-27.0.0-devel-20261129-r1",
+        "releaseTag": "turnip-lfdevs-mesa-27.0.0-devel-20261129-r1"
+      },
+      "guest": {
+        "name": "turnip-lfdevs-mesa-27.0.0-devel-20261129-r1-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-lfdevs-mesa-27.0.0-devel-20261129-r1/turnip-lfdevs-mesa-27.0.0-devel-20261129-r1-guest.zip",
+        "sha256": "330105f116dabfcb3fc100a2ffc05aa59f8508ef28cd40905364674b38ac23c0",
+        "size": 3537117,
+        "minGlibc": "2.38"
+      }
+    },
+    "turnip/lfdevs@mesa-27.0.0-devel-20261129": {
+      "channel": "turnip/lfdevs",
+      "tag": "mesa-27.0.0-devel-20261129",
+      "date": "2026-11-30",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.368",
+      "provenance": {
+        "recipeId": "turnip-lfdevs",
+        "kind": "ingest",
+        "upstreamRepo": "lfdevs/mesa-for-android-container",
+        "upstreamTag": "mesa-27.0.0-devel-20261129",
+        "releaseTag": "turnip-lfdevs-mesa-27.0.0-devel-20261129"
+      },
+      "guest": {
+        "name": "turnip-lfdevs-mesa-27.0.0-devel-20261129-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-lfdevs-mesa-27.0.0-devel-20261129/turnip-lfdevs-mesa-27.0.0-devel-20261129-guest.zip",
+        "sha256": "8e0b4ecc259cc5a2c9ce31a8a012bcff22dc1af6b79abc2038ad3410ae6e414f",
+        "size": 3537111,
+        "minGlibc": "2.38"
+      }
+    },
+    "turnip/lfdevs@mesa-27.0.0-devel-20261025-r2": {
+      "channel": "turnip/lfdevs",
+      "tag": "mesa-27.0.0-devel-20261025-r2",
+      "date": "2026-11-08",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.363",
+      "provenance": {
+        "recipeId": "turnip-lfdevs",
+        "kind": "ingest",
+        "upstreamRepo": "lfdevs/mesa-for-android-container",
+        "upstreamTag": "mesa-27.0.0-devel-20261025-r2",
+        "releaseTag": "turnip-lfdevs-mesa-27.0.0-devel-20261025-r2"
+      },
+      "guest": {
+        "name": "turnip-lfdevs-mesa-27.0.0-devel-20261025-r2-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-lfdevs-mesa-27.0.0-devel-20261025-r2/turnip-lfdevs-mesa-27.0.0-devel-20261025-r2-guest.zip",
+        "sha256": "e227807221b9c61ef5118b2ab47843e30a32496d144092d6f683ba9c3c27bc3f",
+        "size": 3607304,
+        "minGlibc": "2.38"
+      }
+    },
+    "turnip/peanuts@P1-Fix": {
+      "channel": "turnip/peanuts",
+      "tag": "P1-Fix",
+      "date": "2026-12-18",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.367",
+      "provenance": {
+        "recipeId": "turnip-peanuts",
+        "kind": "ingest",
+        "upstreamRepo": "Alliance-Sky/turnip-peanuts-native",
+        "upstreamTag": "P1-Fix",
+        "releaseTag": "turnip-peanuts-P1-Fix"
+      },
+      "host": {
+        "name": "turnip-peanuts-p1-fix-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-peanuts-P1-Fix/turnip-peanuts-p1-fix-host.zip",
+        "sha256": "cb098a4d384b68cd9883c1279d429db1fb17f05d21142113be0918346e6960a9",
+        "size": 3047364,
+        "minApi": 30,
+        "needsLibHardware": true
+      }
+    },
+    "turnip/peanuts-a8xx@P1-Fix": {
+      "channel": "turnip/peanuts-a8xx",
+      "tag": "P1-Fix",
+      "date": "2026-12-18",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.370",
+      "provenance": {
+        "recipeId": "turnip-peanuts",
+        "kind": "ingest",
+        "upstreamRepo": "Alliance-Sky/turnip-peanuts-native",
+        "upstreamTag": "P1-Fix",
+        "releaseTag": "turnip-peanuts-P1-Fix"
+      },
+      "host": {
+        "name": "turnip-peanuts-a8xx-p1-fix-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-peanuts-P1-Fix/turnip-peanuts-a8xx-p1-fix-host.zip",
+        "sha256": "a1d1d18d7e8ee42522e6696049e9a42766325522fed34503eccea06074245c3f",
+        "size": 3069073,
+        "minApi": 30,
+        "needsLibHardware": true
+      }
+    },
+    "turnip/peanuts@turnip-peanuts-2648b2059f-r42": {
+      "channel": "turnip/peanuts",
+      "tag": "turnip-peanuts-2648b2059f-r42",
+      "date": "2026-12-13",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.367",
+      "provenance": {
+        "recipeId": "turnip-peanuts",
+        "kind": "ingest",
+        "upstreamRepo": "Alliance-Sky/turnip-peanuts-native",
+        "upstreamTag": "turnip-peanuts-2648b2059f-r42",
+        "releaseTag": "turnip-peanuts-turnip-peanuts-2648b2059f-r42"
+      },
+      "host": {
+        "name": "turnip-peanuts-turnip-peanuts-2648b2059f-r42-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-peanuts-turnip-peanuts-2648b2059f-r42/turnip-peanuts-turnip-peanuts-2648b2059f-r42-host.zip",
+        "sha256": "1f4ea6ee20e363522c145b2a902c3277e0255fd628e9b98853a3fd89b5d96251",
+        "size": 3043946,
+        "minApi": 30,
+        "needsLibHardware": true
+      }
+    },
+    "turnip/peanuts-a8xx@turnip-peanuts-2648b2059f-r42": {
+      "channel": "turnip/peanuts-a8xx",
+      "tag": "turnip-peanuts-2648b2059f-r42",
+      "date": "2026-12-13",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.370",
+      "provenance": {
+        "recipeId": "turnip-peanuts",
+        "kind": "ingest",
+        "upstreamRepo": "Alliance-Sky/turnip-peanuts-native",
+        "upstreamTag": "turnip-peanuts-2648b2059f-r42",
+        "releaseTag": "turnip-peanuts-turnip-peanuts-2648b2059f-r42"
+      },
+      "host": {
+        "name": "turnip-peanuts-a8xx-turnip-peanuts-2648b2059f-r42-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-peanuts-turnip-peanuts-2648b2059f-r42/turnip-peanuts-a8xx-turnip-peanuts-2648b2059f-r42-host.zip",
+        "sha256": "467435400a308424c23b801c597a7ad3a4cac389a62975cfd07af198093ec406",
+        "size": 3066964,
+        "minApi": 30,
+        "needsLibHardware": true
+      }
+    },
+    "turnip/stevenmxz@v27-r4": {
+      "channel": "turnip/stevenmxz",
+      "tag": "v27-r4",
+      "date": "2026-12-13",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.370",
+      "provenance": {
+        "recipeId": "turnip-stevenmxz",
+        "kind": "ingest",
+        "upstreamRepo": "StevenMXZ/Adreno-Tools-Drivers",
+        "upstreamTag": "v27-r4",
+        "releaseTag": "turnip-stevenmxz-v27-r4"
+      },
+      "host": {
+        "name": "turnip-stevenmxz-v27-r4-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-stevenmxz-v27-r4/turnip-stevenmxz-v27-r4-host.zip",
+        "sha256": "4e41adf660b8631256d123054b0ed120ef6a3c4276f321f5e0f7b287228b89c2",
+        "size": 2604344,
+        "minApi": 30,
+        "needsLibHardware": true
+      }
+    },
+    "turnip/stevenmxz-gen8@v27-r4": {
+      "channel": "turnip/stevenmxz-gen8",
+      "tag": "v27-r4",
+      "date": "2026-12-13",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.370",
+      "provenance": {
+        "recipeId": "turnip-stevenmxz",
+        "kind": "ingest",
+        "upstreamRepo": "StevenMXZ/Adreno-Tools-Drivers",
+        "upstreamTag": "v27-r4",
+        "releaseTag": "turnip-stevenmxz-v27-r4"
+      },
+      "host": {
+        "name": "turnip-stevenmxz-gen8-v27-r4-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-stevenmxz-v27-r4/turnip-stevenmxz-gen8-v27-r4-host.zip",
+        "sha256": "47078537c2ba2024cbcb8e4dcd6f11d0022eac8cf307ca7fa742ad32ea2c289b",
+        "size": 2605247,
+        "minApi": 30,
+        "needsLibHardware": true
+      }
+    },
+    "turnip/stevenmxz-oneui@v27-r4": {
+      "channel": "turnip/stevenmxz-oneui",
+      "tag": "v27-r4",
+      "date": "2026-12-13",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.370",
+      "provenance": {
+        "recipeId": "turnip-stevenmxz",
+        "kind": "ingest",
+        "upstreamRepo": "StevenMXZ/Adreno-Tools-Drivers",
+        "upstreamTag": "v27-r4",
+        "releaseTag": "turnip-stevenmxz-v27-r4"
+      },
+      "host": {
+        "name": "turnip-stevenmxz-oneui-v27-r4-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-stevenmxz-v27-r4/turnip-stevenmxz-oneui-v27-r4-host.zip",
+        "sha256": "cdd1e90f7d38510d4d52f3ca087414ad54de95fded1504fc0d6dbccab0d71d5d",
+        "size": 2604449,
+        "minApi": 30,
+        "needsLibHardware": true
+      }
+    },
+    "turnip/stevenmxz@v40": {
+      "channel": "turnip/stevenmxz",
+      "tag": "v40",
+      "date": "2026-11-23",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.368",
+      "provenance": {
+        "recipeId": "turnip-stevenmxz",
+        "kind": "ingest",
+        "upstreamRepo": "StevenMXZ/Adreno-Tools-Drivers",
+        "upstreamTag": "v40",
+        "releaseTag": "turnip-stevenmxz-v40"
+      },
+      "host": {
+        "name": "turnip-stevenmxz-v40-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-stevenmxz-v40/turnip-stevenmxz-v40-host.zip",
+        "sha256": "db891fb95390c66fb7ba87493c399b4503fdc137fc0bfb96adc5389460dc623a",
+        "size": 2608268,
+        "minApi": 30,
+        "needsLibHardware": true
+      }
+    },
+    "turnip/stevenmxz@v39": {
+      "channel": "turnip/stevenmxz",
+      "tag": "v39",
+      "date": "2026-11-07",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.367",
+      "provenance": {
+        "recipeId": "turnip-stevenmxz",
+        "kind": "ingest",
+        "upstreamRepo": "StevenMXZ/Adreno-Tools-Drivers",
+        "upstreamTag": "v39",
+        "releaseTag": "turnip-stevenmxz-v39"
+      },
+      "host": {
+        "name": "turnip-stevenmxz-v39-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-stevenmxz-v39/turnip-stevenmxz-v39-host.zip",
+        "sha256": "886b02c8996642b2ce3494be09a69402d8481e097bf07599008904dcb95f2ca9",
+        "size": 2564392,
+        "minApi": 30,
+        "needsLibHardware": true
+      }
+    },
+    "turnip/stevenmxz-gen8@v39": {
+      "channel": "turnip/stevenmxz-gen8",
+      "tag": "v39",
+      "date": "2026-11-07",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.367",
+      "provenance": {
+        "recipeId": "turnip-stevenmxz",
+        "kind": "ingest",
+        "upstreamRepo": "StevenMXZ/Adreno-Tools-Drivers",
+        "upstreamTag": "v39",
+        "releaseTag": "turnip-stevenmxz-v39"
+      },
+      "host": {
+        "name": "turnip-stevenmxz-gen8-v39-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-stevenmxz-v39/turnip-stevenmxz-gen8-v39-host.zip",
+        "sha256": "f3970339539a3e84c075a9319c48f5ec3abd71e57490ee878607aa8ebac15fdc",
+        "size": 2567639,
+        "minApi": 30,
+        "needsLibHardware": true
+      }
+    },
+    "turnip/stevenmxz-oneui@v39": {
+      "channel": "turnip/stevenmxz-oneui",
+      "tag": "v39",
+      "date": "2026-11-07",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.367",
+      "provenance": {
+        "recipeId": "turnip-stevenmxz",
+        "kind": "ingest",
+        "upstreamRepo": "StevenMXZ/Adreno-Tools-Drivers",
+        "upstreamTag": "v39",
+        "releaseTag": "turnip-stevenmxz-v39"
+      },
+      "host": {
+        "name": "turnip-stevenmxz-oneui-v39-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-stevenmxz-v39/turnip-stevenmxz-oneui-v39-host.zip",
+        "sha256": "6f310b9ceb2e669642332216acee98b1e7d48f7e11f3eeed5b89d77fafb91bf1",
+        "size": 2564405,
+        "minApi": 30,
+        "needsLibHardware": true
+      }
+    },
+    "turnip/stevenmxz@v27.0.0-R1": {
+      "channel": "turnip/stevenmxz",
+      "tag": "v27.0.0-R1",
+      "date": "2026-10-19",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.363",
+      "provenance": {
+        "recipeId": "turnip-stevenmxz",
+        "kind": "ingest",
+        "upstreamRepo": "StevenMXZ/Adreno-Tools-Drivers",
+        "upstreamTag": "v27.0.0-R1",
+        "releaseTag": "turnip-stevenmxz-v27.0.0-R1"
+      },
+      "host": {
+        "name": "turnip-stevenmxz-v27.0.0-r1-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-stevenmxz-v27.0.0-R1/turnip-stevenmxz-v27.0.0-r1-host.zip",
+        "sha256": "722f03caa4e34a16bf605b3bcca2ac6c32ec2624e7efab18aaaa0de856dac4b8",
+        "size": 2637744,
+        "minApi": 30,
+        "needsLibHardware": true
+      }
+    },
+    "turnip/stevenmxz-gen8@v27.0.0-R1": {
+      "channel": "turnip/stevenmxz-gen8",
+      "tag": "v27.0.0-R1",
+      "date": "2026-10-19",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.363",
+      "provenance": {
+        "recipeId": "turnip-stevenmxz",
+        "kind": "ingest",
+        "upstreamRepo": "StevenMXZ/Adreno-Tools-Drivers",
+        "upstreamTag": "v27.0.0-R1",
+        "releaseTag": "turnip-stevenmxz-v27.0.0-R1"
+      },
+      "host": {
+        "name": "turnip-stevenmxz-gen8-v27.0.0-r1-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-stevenmxz-v27.0.0-R1/turnip-stevenmxz-gen8-v27.0.0-r1-host.zip",
+        "sha256": "5af28fc5d1895b655c93caf75a33095f57824d18103a9932789cdd69599b94be",
+        "size": 2637802,
+        "minApi": 30,
+        "needsLibHardware": true
+      }
+    },
+    "turnip/stevenmxz-oneui@v27.0.0-R1": {
+      "channel": "turnip/stevenmxz-oneui",
+      "tag": "v27.0.0-R1",
+      "date": "2026-10-19",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.363",
+      "provenance": {
+        "recipeId": "turnip-stevenmxz",
+        "kind": "ingest",
+        "upstreamRepo": "StevenMXZ/Adreno-Tools-Drivers",
+        "upstreamTag": "v27.0.0-R1",
+        "releaseTag": "turnip-stevenmxz-v27.0.0-R1"
+      },
+      "host": {
+        "name": "turnip-stevenmxz-oneui-v27.0.0-r1-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-stevenmxz-v27.0.0-R1/turnip-stevenmxz-oneui-v27.0.0-r1-host.zip",
+        "sha256": "6e5e30a9bac23a0ac8e3936f76dbdac9014ba0f2ead566346f4f6fc49a3c7f76",
+        "size": 2637045,
+        "minApi": 30,
+        "needsLibHardware": true
+      }
     }
   },
-  "lastUpdatedAt": "2026-12-26T11:12:19Z"
+  "lastUpdatedAt": "2026-12-26T11:38:26Z"
 }
