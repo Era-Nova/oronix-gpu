@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 2,
+  "faultRules": [
+    {
+      "id": "mali-csf-0x88",
+      "family": "panvk",
+      "channels": [
+        "panvk/universal"
+      ],
+      "status": "fixed",
+      "fixedInTag": "panvk-kbase-v27.0.0-oronix.2",
+      "match": {
+        "lineContainsAll": [
+          "kbase: CSF group",
+          "fatal error",
+          "exception 0x88"
+        ],
+        "lineContainsAny": [],
+        "contextContainsAny": [],
+        "signalHints": [
+          "coherency mode 31",
+          "zink: DEVICE LOST",
+          "Vulkan dmabuf"
+        ]
+      },
+      "title": {
+        "en": "Mali non-IO-coherent GPU_SHAREABILITY_FAULT (CSF exception 0x88)",
+        "zh-CN": "Mali 非 IO 一致性 GPU_SHAREABILITY_FAULT（CSF exception 0x88）"
+      },
+      "cause": {
+        "en": "Unpatched panvk-kbase (<= v27.0.0-oronix.1) passes BASE_MEM_COHERENT_SYSTEM (0x400) on KBASE_IOCTL_MEM_IMPORT; on non-IO-coherent Mali GPUs (coherency mode 31, e.g. Xiaomi XRing O1 Mali-G925, Tensor G3/G4 Mali-G715), the kernel strips 0x400 and leaves swapchain dma-buf PTEs Non-Shareable (SH=0b00), colliding in L2 with Host SysVk (SH=0b11).",
+        "zh-CN": "未修复的 panvk-kbase（<= v27.0.0-oronix.1）在 KBASE_IOCTL_MEM_IMPORT 中传入 BASE_MEM_COHERENT_SYSTEM（0x400），在非 IO 一致性 Mali GPU（coherency mode 31，如小米玄戒 O1 Mali-G925、Tensor G3/G4 Mali-G715）上会被内核静默剥离，导致交换链 dma-buf 页表落回 Non-Shareable（SH=0b00），与宿主 SysVk（SH=0b11）在共享 L2 中冲突。"
+      },
+      "fix": {
+        "en": "Update Guest (and Host if installed) PanVK driver to panvk-kbase-v27.0.0-oronix.2 or newer in Settings -> GPU Drivers.",
+        "zh-CN": "在「设置 → GPU 驱动」中将客体 PanVK（以及已安装的宿主 PanVK）升级至 panvk-kbase-v27.0.0-oronix.2 或更新版本。"
+      },
+      "workaround": {
+        "en": "On v27.0.0-oronix.1 only: add PANVK_KBASE_IMPORT_CLEAR=0x400 and PANVK_KBASE_IMPORT_SET=0x800 in Instance Settings -> Environment Variables (non-IO-coherent coherency mode 31 GPUs only), or switch Host GPU Mode to Custom ICD (Host PanVK).",
+        "zh-CN": "仅限 v27.0.0-oronix.1 临时规避：在「实例设置 → 环境变量」中添加 PANVK_KBASE_IMPORT_CLEAR=0x400 与 PANVK_KBASE_IMPORT_SET=0x800（仅限非 IO 一致 coherency mode 31 GPU），或将宿主 GPU 模式临时切换为自定义驱动（宿主 PanVK）。"
+      }
+    },
+    {
+      "id": "mali-csf-0xc1",
+      "family": "panvk",
+      "channels": [
+        "panvk/universal"
+      ],
+      "status": "open",
+      "fixedInTag": "",
+      "upstreamRef": "zenithblue-oss/panvk-kbase-android#73",
+      "match": {
+        "lineContainsAll": [
+          "kbase: CSF group",
+          "fatal error",
+          "exception 0xc1"
+        ],
+        "lineContainsAny": [],
+        "contextContainsAny": [],
+        "signalHints": [
+          "zink: DEVICE LOST"
+        ]
+      },
+      "title": {
+        "en": "Mali CSF queue fault (exception 0xc1)",
+        "zh-CN": "Mali CSF 队列异常（exception 0xc1）"
+      },
+      "cause": {
+        "en": "Open upstream panvk-kbase issue (zenithblue-oss/panvk-kbase-android#73, independent of exception 0x88) that can trigger Mali CSF queue faults under certain OpenGL/Zink workloads.",
+        "zh-CN": "上游 panvk-kbase 尚未修复的已知问题（zenithblue-oss/panvk-kbase-android#73，独立于 exception 0x88），部分 OpenGL / Zink 负载可能触发 Mali CSF 队列异常。"
+      },
+      "fix": {
+        "en": "Keep Guest PanVK updated to the latest panvk/universal release while upstream tracks zenithblue-oss/panvk-kbase-android#73.",
+        "zh-CN": "保持客体 PanVK 更新至最新 panvk/universal 发布，并关注上游 zenithblue-oss/panvk-kbase-android#73 进展。"
+      },
+      "workaround": {
+        "en": "Disable Zink in Instance Settings, or set LIBGL_ALWAYS_SOFTWARE=1, MESA_LOADER_DRIVER_OVERRIDE=swrast, GALLIUM_DRIVER=llvmpipe on affected OpenGL apps.",
+        "zh-CN": "在对应实例设置中关闭 Zink，或在受影响的 OpenGL 应用环境变量中设置 LIBGL_ALWAYS_SOFTWARE=1、MESA_LOADER_DRIVER_OVERRIDE=swrast、GALLIUM_DRIVER=llvmpipe。"
+      }
+    },
+    {
+      "id": "panvk-sync-file-fd-leak",
+      "family": "panvk",
+      "channels": [
+        "panvk/universal"
+      ],
+      "status": "fixed",
+      "fixedInTag": "panvk-kbase-v27.0.0-oronix.1",
+      "upstreamRef": "zenithblue-oss/panvk-kbase-android#66",
+      "match": {
+        "lineContainsAll": [
+          "vkAcquireNextImageKHR"
+        ],
+        "lineContainsAny": [
+          "ErrorOutOfHostMemory",
+          "VK_ERROR_OUT_OF_HOST_MEMORY"
+        ],
+        "contextContainsAny": [
+          "panvk",
+          "panfrost",
+          "kbase:",
+          "mali",
+          "immortalis"
+        ],
+        "signalHints": [
+          "kbase:"
+        ]
+      },
+      "title": {
+        "en": "PanVK sync_file FD leak (vkAcquireNextImageKHR OutOfHostMemory)",
+        "zh-CN": "PanVK sync_file FD 泄漏（vkAcquireNextImageKHR OutOfHostMemory）"
+      },
+      "cause": {
+        "en": "Unpatched upstream panvk-kbase (v26.3.1 / unpatched v27.0.0) leaks a sync_file FD on every wait in kbase_cpu_sync_wait_one on Linux >= 6.0 kernels, exhausting RLIMIT_NOFILE.",
+        "zh-CN": "上游未打 PR #66 补丁的 panvk-kbase（v26.3.1 / 未修 v27.0.0）在 Linux >= 6.0 内核的 kbase_cpu_sync_wait_one 中存在每次等待泄漏一个 sync_file FD 的缺陷，运行一段时间后会耗尽文件描述符。"
+      },
+      "fix": {
+        "en": "Update Guest PanVK to panvk-kbase-v27.0.0-oronix.1 or newer in Settings -> GPU Drivers and keep Host GPU Mode on Auto or System Vulkan.",
+        "zh-CN": "在「设置 → GPU 驱动」中将客体 PanVK 升级至 panvk-kbase-v27.0.0-oronix.1 或更新版本，并将宿主 GPU 模式保持为自动或系统 Vulkan。"
+      },
+      "workaround": {
+        "en": "Switch Host GPU Mode to Auto or System Vulkan so the Android host does not run an unpatched Host PanVK binary.",
+        "zh-CN": "将宿主 GPU 模式切换为自动或系统 Vulkan，避免宿主端运行未打补丁的 Host PanVK。"
+      }
+    }
+  ]
+}

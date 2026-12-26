@@ -53,6 +53,20 @@ Rules in `deviceRules[]` are evaluated strictly **in order** (first match wins);
 
 ---
 
-## 4. Offline Rules Seed (`catalog/v2/rules-seed.json`)
+## 4. Known Driver Fault Rules (`rules/faults.json`)
 
-`build_catalog.py` also emits a compact (~5 KB) `catalog/v2/rules-seed.json` containing `families`, `channels` (metadata only), `quirks`, `adrenoRegex`, and `deviceRules` with zero release history. Oronix bundles this file in `app/assets/gpu/rules-seed.json` as its offline fallback, eliminating hardcoded device-matching tables in Java.
+Optional top-level `faultRules[]` embeds data-driven, **zero-regex** diagnostic rules into online `catalog/v2/index.json` (and auto-generated compatibility docs) so server-side triage (`oronix-doctor`) and online tooling reuse the same definitions without bloating the Oronix APK:
+
+- Each rule declares `id`, `family`, `channels`, `status` (`open` | `fixed` | `mitigated`), optional `fixedInTag` / `upstreamRef`, localized `title` / `cause` / `fix` / optional `workaround`, and a restricted `match` object:
+  - `lineContainsAll` (1–8 non-empty strings): at least one ANSI-stripped log line must match all tokens (case-insensitive, alphanumeric word-boundary guarded so e.g. `exception 0x88` never matches `exception 0x880`).
+  - `lineContainsAny` (0–8 strings): when non-empty, that same matching line must also contain at least one token.
+  - `contextContainsAny` (0–8 strings): when non-empty, at least one token must appear in the combined log lines or GPU/host metadata context.
+  - `signalHints` (0–8 strings): optional corroborating tokens reported under `Signals:` when observed (never gate matching).
+
+---
+
+## 5. Offline Rules Seed & Auto-Generated Compatibility Docs
+
+- `build_catalog.py` emits a compact `catalog/v2/rules-seed.json` containing only the minimal fields required for offline device classification (`families`, `channels` without `hostNote`, `quirks`, `adrenoRegex`, `deviceRules` without `chips`, and zero `releases` / `faultRules`).
+- `scripts/gen_compat_docs.py` deterministically renders [docs/COMPATIBILITY.md](../docs/COMPATIBILITY.md) and [docs/COMPATIBILITY_zh.md](../docs/COMPATIBILITY_zh.md) directly from `rules/*.json`.
+- `catalog/v2/index.json` + `catalog/v2/index.json.sig` are updated atomically by CI (`publish-catalog.yml`, `ingest-daily.yml`, `build-mesa-driver.yml`) so contributors editing `rules/*.json` run `make seed docs` locally without invalidating the signed `index.json.sig`.

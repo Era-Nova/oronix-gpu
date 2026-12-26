@@ -25,7 +25,8 @@ The standalone, **100% non-Nix** GPU driver registry, verification pipeline, and
 | [spec/driver-spec-v1.md](spec/driver-spec-v1.md) | Frozen **Oronix Driver Spec v1** (archive layouts, ELF64/ABI gates, `DT_RUNPATH` contract, local import rules) |
 | [spec/catalog-v2.md](spec/catalog-v2.md) | **Catalog v2** specification (ECDSA P-256 signing, logical channels, device matching, closed GPU env allowlist) |
 | [schema/](schema/) | JSON Schemas for `oronix-driver.json`, `recipes/*.json`, `rules/*.json`, and `catalog/v2/index.json` |
-| [rules/](rules/) | Data-driven `families.json`, `channels.json`, `devices.json`, and `quirks.json` |
+| [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) | Auto-generated **GPU Compatibility Matrix, Channel Guide & Known Faults** ([简体中文](docs/COMPATIBILITY_zh.md)) |
+| [rules/](rules/) | Data-driven `families.json`, `channels.json`, `devices.json`, `quirks.json`, and `faults.json` |
 | [recipes/](recipes/) | Declarative `ingest` and `build` driver recipes (Turnip Banner, Turnip Mesa Fallback, MrPurple Host-only, PanVK Zenithblue, PanVK kbase Hotfix, PanVK Kirin 990) |
 | [patches/](patches/) | Scoped Mesa patchsets for `build` recipes (`panvk-kbase-hotfix`, `turnip-mesa-fallback`) |
 | [state/](state/) | Append-only mirrored `releases.json` ledger and failed-tag `quarantine.json` |
@@ -46,7 +47,7 @@ The standalone, **100% non-Nix** GPU driver registry, verification pipeline, and
 | `turnip/8g2-oneui` | `turnip` | Host + Guest | `turnip-banner` | `ingest` | Snapdragon 8 Gen 2 Samsung One UI fix |
 | `turnip/710-720-test` | `turnip` | Host + Guest | `turnip-banner` | `ingest` | Adreno 710 / 720 / 722 (experimental) |
 | `turnip/mrpurple` | `turnip` | Host only | `turnip-mrpurple` | `ingest` | Community Adreno Host-only (experimental) |
-| `panvk/universal` | `panvk` | Host + Guest | `panvk-kbase-hotfix` (fallback: `panvk-zenithblue`) | `build` / `ingest` | Mali / Immortalis v6–v14 (with PR #66 sync_file FD fix) |
+| `panvk/universal` | `panvk` | Host + Guest | `panvk-kbase-hotfix` (fallback: `panvk-zenithblue`) | `build` / `ingest` | Mali / Immortalis v6–v14 (with PR #66 `sync_file` & `0x88` `COHERENT_LOCAL` fixes) |
 | `panvk/kirin990` | `panvk` | Host + Guest | `panvk-kirin990` | `build` | Huawei Kirin 990 / Mali-G76 Bifrost v7 (`soulexit/panvk-kirin990` MIT patches) |
 
 ---
@@ -62,19 +63,22 @@ make test
 # Validate rules/, recipes/, patches/, closed GPU env allowlist & golden device fixtures
 make validate
 
-# Regenerate catalog/v2/index.json and catalog/v2/rules-seed.json
+# Regenerate offline rules-seed.json and auto-generated compatibility docs (for rules/ PRs)
+make seed docs
+
+# Regenerate full catalog/v2/index.json and catalog/v2/rules-seed.json
 make catalog
 
-# Check for catalog drift (CI gate)
-make check-catalog
+# Check for rules-seed / docs / catalog drift
+make check-seed check-docs
 ```
 
-### Adding a New Driver or Device Rule
+### Adding a New Driver, Device Rule, or Fault Rule
 
 1. Add a declarative recipe under `recipes/<id>.json` (and optional patches under `patches/<id>/`).
-2. Wire the channel/device rule/quirk under `rules/{channels,devices,quirks}.json`.
+2. Wire the channel/device rule/quirk/fault under `rules/{channels,devices,quirks,faults}.json`.
 3. Add golden test cases in `tests/device_fixtures.json`.
-4. Run `make catalog && make validate && make test` and open a Pull Request.
+4. Run `make seed docs && make validate && make test` and open a Pull Request (CI automatically bumps `catalogSeq` and re-signs `catalog/v2/index.json` on merge to `main`).
 
 ---
 

@@ -27,6 +27,7 @@
     "quirks": { "type": "object" },
     "adrenoRegex": { "type": "string" },
     "deviceRules": { "type": "array" },
+    "faultRules": { "type": "array" },
     "releases": { "type": "object" }
   }
 }

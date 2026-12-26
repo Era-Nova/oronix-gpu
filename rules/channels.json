@@ -9,6 +9,10 @@
         "en": "Adreno 6xx / 7xx (Snapdragon 8 Gen 3 & earlier)",
         "zh-CN": "Adreno 6xx / 7xx（骁龙 8 Gen 3 及更早）"
       },
+      "hostNote": {
+        "en": "Install on both Host and Guest; Host Auto mode uses Turnip with UBWC and async sync_fd.",
+        "zh-CN": "宿主与客体双侧均安装此频道；宿主自动模式优先使用 Turnip（支持 UBWC 与异步 sync_fd）。"
+      },
       "status": "recommended",
       "experimental": false,
       "targets": [
@@ -33,6 +37,10 @@
       "description": {
         "en": "Adreno 8xx (Snapdragon 8 Elite, experimental)",
         "zh-CN": "Adreno 8xx（骁龙 8 Elite 等，实验性）"
+      },
+      "hostNote": {
+        "en": "Install A8xx on both Host and Guest for Adreno 8xx; fall back to Banners-AIO if a release regresses.",
+        "zh-CN": "Adreno 8xx 请在宿主与客体双侧安装 A8xx；若个别版本异常可退回 Banners-AIO。"
       },
       "status": "available",
       "experimental": true,
@@ -59,6 +67,10 @@
         "en": "All-in-One Adreno bundle",
         "zh-CN": "全系 Adreno 合并版"
       },
+      "hostNote": {
+        "en": "General Adreno fallback bundle covering Adreno 6xx–8xx when a specialized channel is unavailable.",
+        "zh-CN": "覆盖 Adreno 6xx–8xx 的通用合并包，适合专用频道不可用时作为回退选项。"
+      },
       "status": "available",
       "experimental": false,
       "targets": [
@@ -81,6 +93,10 @@
       "description": {
         "en": "Snapdragon 8 Gen 2 One UI flicker fix",
         "zh-CN": "骁龙 8 Gen 2 One UI 闪烁修复"
+      },
+      "hostNote": {
+        "en": "Install on both Host and Guest on Samsung One UI Snapdragon 8 Gen 2 devices to avoid display flicker.",
+        "zh-CN": "三星 One UI 骁龙 8 Gen 2 机型请在宿主与客体双侧安装此频道以消除画面闪烁。"
       },
       "status": "recommended",
       "experimental": false,
@@ -106,6 +122,10 @@
         "en": "Adreno 710 / 720 / 722 (experimental)",
         "zh-CN": "Adreno 710 / 720 / 722（实验性）"
       },
+      "hostNote": {
+        "en": "Install on both Host and Guest (do not mix with Standard) to avoid rendering glitches on Adreno 710/720/722.",
+        "zh-CN": "Adreno 710/720/722 请在宿主与客体双侧均安装此频道，勿与 Standard 混用。"
+      },
       "status": "available",
       "experimental": true,
       "targets": [
@@ -128,6 +148,10 @@
       "description": {
         "en": "Community Adreno Host-only Turnip builds (experimental, Android Host only)",
         "zh-CN": "社区 MrPurple Turnip 驱动（实验性，仅 Android 宿主端）"
+      },
+      "hostNote": {
+        "en": "Android Host only; pair with a Linux Guest channel such as turnip/standard.",
+        "zh-CN": "仅提供 Android 宿主端；客体端请搭配 turnip/standard 等频道。"
       },
       "status": "available",
       "experimental": true,
@@ -152,6 +176,10 @@
       "description": {
         "en": "ARM Mali / Immortalis v6–v14 (Dimensity / XRing O1 / Tensor G1–G4 / Exynos)",
         "zh-CN": "ARM Mali / Immortalis v6–v14（天玑 / 玄戒 O1 / Tensor G1–G4 / Exynos）"
+      },
+      "hostNote": {
+        "en": "Host Auto mode prefers Android System Vulkan (AFBC + async sync_fd, no Host .so needed); Host PanVK is optional fallback.",
+        "zh-CN": "宿主自动模式优先使用 Android 系统 Vulkan（支持 AFBC 与异步 sync_fd，免装宿主驱动）；宿主 PanVK 仅作备选回退。"
       },
       "status": "recommended",
       "experimental": false,
@@ -178,6 +206,10 @@
       "description": {
         "en": "Huawei Kirin 990 / Mali-G76 Bifrost v7 (HarmonyOS 4.2 / EMUI kbase 11.38, experimental)",
         "zh-CN": "华为麒麟 990 / Mali-G76 Bifrost v7（HarmonyOS 4.2 / EMUI kbase 11.38，实验性）"
+      },
+      "hostNote": {
+        "en": "Host Auto mode uses HarmonyOS 4.2 System Vulkan Mode 2A; Guest uses this Kirin 990 kbase 11.38 build.",
+        "zh-CN": "宿主自动模式优先使用 HarmonyOS 4.2 系统 Vulkan Mode 2A；客体端使用麒麟 990 kbase 11.38 专用构建。"
       },
       "status": "available",
       "experimental": true,

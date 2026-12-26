@@ -25,7 +25,8 @@
 | [spec/driver-spec-v1.md](spec/driver-spec-v1.md) | 冻结的 **Oronix Driver Spec v1**（包结构、ELF64/ABI 门禁、`DT_RUNPATH` 契约、本地导入规则） |
 | [spec/catalog-v2.md](spec/catalog-v2.md) | **Catalog v2** 规范（ECDSA P-256 签名、逻辑频道、设备匹配规则、闭合 GPU 环境变量白名单） |
 | [schema/](schema/) | `oronix-driver.json`、`recipes/*.json`、`rules/*.json`、`catalog/v2/index.json` 的 JSON Schema |
-| [rules/](rules/) | 数据驱动的 `families.json`、`channels.json`、`devices.json`、`quirks.json` |
+| [docs/COMPATIBILITY_zh.md](docs/COMPATIBILITY_zh.md) | 自动生成的 **GPU 驱动选型、兼容性矩阵与已知故障**（[English](docs/COMPATIBILITY.md)） |
+| [rules/](rules/) | 数据驱动的 `families.json`、`channels.json`、`devices.json`、`quirks.json` 与 `faults.json` |
 | [recipes/](recipes/) | 声明式 `ingest` / `build` 驱动配方（含 Turnip 主力/逃生舱、PanVK 通用热修、华为麒麟 990 `soulexit/panvk-kirin990`） |
 | [patches/](patches/) | 各自建配方对应的精简补丁集（`panvk-kbase-hotfix`、`turnip-mesa-fallback`） |
 | [state/](state/) | 仅追加的 `releases.json` 镜像账本与失败 tag `quarantine.json` 隔离表 |
@@ -42,10 +43,14 @@
 
 ```bash
 make test           # 运行全部单元测试（含合成 ELF64 校验与真实 OpenSSL ECDSA 验签）
-make validate       # 校验 rules/、recipes/、安全环境变量白名单与全部黄金机型用例
+make validate       # 校验 rules/、recipes/、安全环境变量白名单、兼容文档与黄金机型用例
+make seed docs      # 仅更新 rules-seed.json 与自动生成的 docs/COMPATIBILITY*.md（不破坏签名）
 make catalog        # 重新生成 catalog/v2/index.json 与 catalog/v2/rules-seed.json
-make check-catalog  # 检查 catalog/v2 是否存在未同步漂移（CI 门禁）
+make check-seed     # 检查 rules-seed.json 是否存在漂移
+make check-docs     # 检查 docs/COMPATIBILITY*.md 是否存在漂移
 ```
+
+完整的芯片推荐、频道说明、不支持列表与已知故障请参阅自动生成的 [GPU 兼容性与选型文档](docs/COMPATIBILITY_zh.md)。
 
 ### 后续接入上线步骤（维护者一次性配置）
 

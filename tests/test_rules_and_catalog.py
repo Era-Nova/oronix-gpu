@@ -11,6 +11,7 @@ from pathlib import Path
 
 from scripts.build_catalog import build_catalog_documents, load_repo_inputs, validate_all
 from scripts.common import OFFICIAL_RELEASE_PREFIX, REPO_ROOT, validate_safe_gpu_env
+from scripts.gen_compat_docs import generate_docs, render_compatibility_md
 from scripts.match_device import run_fixtures
 from scripts.register_release import register_built_release
 from scripts.repack_driver import repack_to_spec_v1
@@ -156,6 +157,64 @@ class RulesAndCatalogTests(unittest.TestCase):
                     guest_zip=g_zip,
                 )
             self.assertIn("Immutable release collision", str(ctx.exception))
+
+    def test_fault_rules_validation_and_seed_emission(self) -> None:
+        inputs = load_repo_inputs(REPO_ROOT)
+        idx, seed = build_catalog_documents(inputs)
+        self.assertIn("faultRules", idx)
+        self.assertNotIn("faultRules", seed)
+        fault_ids = [r["id"] for r in idx["faultRules"]]
+        self.assertIn("mali-csf-0x88", fault_ids)
+        self.assertIn("mali-csf-0xc1", fault_ids)
+        self.assertIn("panvk-sync-file-fd-leak", fault_ids)
+        self.assertIn("hostNote", idx["channels"]["panvk/universal"])
+        self.assertNotIn("hostNote", seed["channels"]["panvk/universal"])
+        self.assertIn("chips", idx["deviceRules"][0])
+        self.assertNotIn("chips", seed["deviceRules"][0])
+
+        # Reject empty lineContainsAll
+        bad = copy.deepcopy(inputs)
+        bad["faults_doc"]["faultRules"][0]["match"]["lineContainsAll"] = []
+        errs = validate_all(REPO_ROOT, bad)
+        self.assertTrue(any("lineContainsAll" in e for e in errs), errs)
+
+        # Reject control characters in pattern
+        bad2 = copy.deepcopy(inputs)
+        bad2["faults_doc"]["faultRules"][0]["match"]["lineContainsAll"] = ["bad\npattern"]
+        errs2 = validate_all(REPO_ROOT, bad2)
+        self.assertTrue(any("control characters" in e for e in errs2), errs2)
+
+        # Reject unknown channel
+        bad3 = copy.deepcopy(inputs)
+        bad3["faults_doc"]["faultRules"][0]["channels"] = ["panvk/does-not-exist"]
+        errs3 = validate_all(REPO_ROOT, bad3)
+        self.assertTrue(any("unknown channel" in e for e in errs3), errs3)
+
+    def test_compat_docs_generation_and_drift_check(self) -> None:
+        inputs = load_repo_inputs(REPO_ROOT)
+        en_md = render_compatibility_md(inputs, lang="en")
+        zh_md = render_compatibility_md(inputs, lang="zh-CN")
+        self.assertIn("panvk/universal", en_md)
+        self.assertIn("mali-csf-0x88", en_md)
+        self.assertIn("mali-v15-unsupported", en_md)
+        self.assertIn("panvk-kbase-v27.0.0-oronix.2", zh_md)
+        self.assertIn("玄戒 O1", zh_md)
+
+        with tempfile.TemporaryDirectory(prefix="oronix-docs-test-") as tmp:
+            root = Path(tmp) / "repo"
+            for sub in ("rules", "recipes", "patches", "state"):
+                shutil.copytree(REPO_ROOT / sub, root / sub)
+            ok_before, drift_before = generate_docs(root, check=True)
+            self.assertFalse(ok_before)
+            self.assertEqual(len(drift_before), 2)
+
+            ok_write, written = generate_docs(root, check=False)
+            self.assertTrue(ok_write)
+            self.assertEqual(written, ["docs/COMPATIBILITY.md", "docs/COMPATIBILITY_zh.md"])
+
+            ok_after, drift_after = generate_docs(root, check=True)
+            self.assertTrue(ok_after)
+            self.assertEqual(drift_after, [])
 
 
 if __name__ == "__main__":

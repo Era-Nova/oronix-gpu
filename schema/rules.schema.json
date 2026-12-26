@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/Era-Nova/oronix-gpu/main/schema/rules.schema.json",
-  "title": "Oronix GPU Rules Bundle Schema (families, channels, devices, quirks)",
+  "title": "Oronix GPU Rules Bundle Schema (families, channels, devices, quirks, faults)",
   "type": "object",
   "properties": {
     "schemaVersion": { "const": 2 },
@@ -17,10 +17,40 @@
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,63}$" },
           "action": { "enum": ["unsupported", "recommend"] },
+          "chips": { "type": "object" },
           "when": { "type": "object" },
           "channel": { "type": "string" },
           "quirks": { "type": "array", "items": { "type": "string" } },
           "reason": { "type": "object" }
+        }
+      }
+    },
+    "faultRules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "match", "title", "cause", "fix"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,63}$" },
+          "family": { "type": "string" },
+          "channels": { "type": "array", "items": { "type": "string" } },
+          "status": { "enum": ["open", "fixed", "mitigated"] },
+          "fixedInTag": { "type": "string" },
+          "upstreamRef": { "type": "string" },
+          "match": {
+            "type": "object",
+            "required": ["lineContainsAll"],
+            "properties": {
+              "lineContainsAll": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "type": "string" } },
+              "lineContainsAny": { "type": "array", "maxItems": 8, "items": { "type": "string" } },
+              "contextContainsAny": { "type": "array", "maxItems": 8, "items": { "type": "string" } },
+              "signalHints": { "type": "array", "maxItems": 8, "items": { "type": "string" } }
+            }
+          },
+          "title": { "type": "object" },
+          "cause": { "type": "object" },
+          "fix": { "type": "object" },
+          "workaround": { "type": "object" }
         }
       }
     }

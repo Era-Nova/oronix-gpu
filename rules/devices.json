@@ -5,6 +5,10 @@
     {
       "id": "mali-v15-unsupported",
       "action": "unsupported",
+      "chips": {
+        "en": "ARM Mali-G2 (Arch v15, e.g. Xiaomi XRing O3)",
+        "zh-CN": "ARM Mali-G2（Arch v15，如小米玄戒 O3）"
+      },
       "when": {
         "rendererRegex": "(?:mali|immortalis)[^a-z0-9]*g2(?:[^0-9]|$)",
         "socPrefixes": [
@@ -20,6 +24,10 @@
     {
       "id": "mali-legacy-unsupported",
       "action": "unsupported",
+      "chips": {
+        "en": "Legacy ARM Mali Utgard / Midgard (Mali-400/450, T6xx–T8xx)",
+        "zh-CN": "早期 ARM Mali Utgard / Midgard（Mali-400/450、T6xx–T8xx）"
+      },
       "when": {
         "rendererRegex": "mali[^a-z0-9]*(?:t[678][0-9]{2}|[234][057]0)(?:[^0-9]|$)"
       },
@@ -31,6 +39,10 @@
     {
       "id": "powervr-unsupported",
       "action": "unsupported",
+      "chips": {
+        "en": "Imagination PowerVR (e.g. Pixel 10 Tensor G5, Dimensity 7020 / MT6855)",
+        "zh-CN": "Imagination PowerVR（如 Pixel 10 Tensor G5、天玑 7020 / MT6855）"
+      },
       "when": {
         "rendererRegex": "(?:powervr|img\\s*(?:dxt|bxm|bxs|cxt|ge|gm|rogue))",
         "socPrefixes": [
@@ -46,6 +58,10 @@
     {
       "id": "xclipse-unsupported",
       "action": "unsupported",
+      "chips": {
+        "en": "Samsung Xclipse RDNA (Exynos 2200 / 2400 / 2500 / 1480 / 1580)",
+        "zh-CN": "三星 Xclipse RDNA（Exynos 2200 / 2400 / 2500 / 1480 / 1580）"
+      },
       "when": {
         "rendererRegex": "xclipse",
         "socPrefixes": [
@@ -64,6 +80,10 @@
     {
       "id": "maleoon-unsupported",
       "action": "unsupported",
+      "chips": {
+        "en": "Huawei Maleoon (Kirin 9000S / 9010 / 9020)",
+        "zh-CN": "华为 Maleoon（麒麟 9000S / 9010 / 9020）"
+      },
       "when": {
         "rendererRegex": "maleoon",
         "socPrefixes": [
@@ -80,6 +100,10 @@
     {
       "id": "adreno-legacy-unsupported",
       "action": "unsupported",
+      "chips": {
+        "en": "Legacy Qualcomm Adreno 1xx–5xx",
+        "zh-CN": "早期高通 Adreno 1xx–5xx"
+      },
       "when": {
         "rendererRegex": "adreno[^0-9]*([1-5][0-9]{2})"
       },
@@ -91,6 +115,10 @@
     {
       "id": "software-unsupported",
       "action": "unsupported",
+      "chips": {
+        "en": "Software / Virtual / Vivante GPUs (SwiftShader, llvmpipe, softpipe)",
+        "zh-CN": "软件 / 虚拟 / Vivante GPU（SwiftShader、llvmpipe、softpipe）"
+      },
       "when": {
         "rendererRegex": "(?:swiftshader|llvmpipe|softpipe|vivante)"
       },
@@ -102,6 +130,10 @@
     {
       "id": "kirin990-mali-g76",
       "action": "recommend",
+      "chips": {
+        "en": "Huawei / Honor Mali-G76 (Kirin 990 / 980, HarmonyOS 4.2 / EMUI)",
+        "zh-CN": "华为 / 荣耀 Mali-G76（麒麟 990 / 980，HarmonyOS 4.2 / EMUI）"
+      },
       "when": {
         "allOf": true,
         "rendererRegex": "mali[^a-z0-9]*g76(?:[^0-9]|$)",
@@ -118,6 +150,10 @@
     {
       "id": "kirin990-soc",
       "action": "recommend",
+      "chips": {
+        "en": "Huawei Kirin 990 / 980 SoC (KIRIN990 / HI3690 / KIRIN980 / HI3680)",
+        "zh-CN": "华为麒麟 990 / 980 SoC（KIRIN990 / HI3690 / KIRIN980 / HI3680）"
+      },
       "when": {
         "socPrefixes": [
           "KIRIN990",
@@ -135,6 +171,10 @@
     {
       "id": "panvk-mali-universal",
       "action": "recommend",
+      "chips": {
+        "en": "ARM Mali / Immortalis v6–v14 (Dimensity 8300–9500, Xiaomi XRing O1 Mali-G925, Tensor G1–G4, Exynos Mali)",
+        "zh-CN": "ARM Mali / Immortalis v6–v14（联发科天玑 8300–9500、小米玄戒 O1 Mali-G925、Tensor G1–G4、Exynos Mali）"
+      },
       "when": {
         "rendererRegex": "(?:mali|immortalis)[^a-z0-9]*(?:g1[\\s-]*(?:ultra|premium|pro)|g[35679][0-9]{1,2})(?:[^0-9]|$)",
         "socPrefixes": [
@@ -170,6 +210,10 @@
     {
       "id": "adreno-8g2-oneui",
       "action": "recommend",
+      "chips": {
+        "en": "Samsung Galaxy Snapdragon 8 Gen 2 (Adreno 740 / SM8550, One UI)",
+        "zh-CN": "三星 Galaxy 骁龙 8 Gen 2（Adreno 740 / SM8550，One UI）"
+      },
       "when": {
         "adrenoExact": [
           740
@@ -190,6 +234,10 @@
     {
       "id": "adreno-8xx",
       "action": "recommend",
+      "chips": {
+        "en": "Qualcomm Adreno 8xx (Snapdragon 8 Elite / 8s Gen 4 / SM8750 / SM8850)",
+        "zh-CN": "高通 Adreno 8xx（骁龙 8 Elite / 第四代骁龙 8s / SM8750 / SM8850）"
+      },
       "when": {
         "adrenoRange": [
           800,
@@ -209,6 +257,10 @@
     {
       "id": "adreno-710-720",
       "action": "recommend",
+      "chips": {
+        "en": "Qualcomm Adreno 710 / 720 / 722 (Snapdragon 6 Gen 1 / 7s Gen 2 / 7s Gen 3)",
+        "zh-CN": "高通 Adreno 710 / 720 / 722（骁龙 6 Gen 1 / 7s Gen 2 / 7s Gen 3）"
+      },
       "when": {
         "adrenoExact": [
           710,
@@ -229,6 +281,10 @@
     {
       "id": "adreno-6xx-7xx-standard",
       "action": "recommend",
+      "chips": {
+        "en": "Qualcomm Adreno 6xx / 7xx (Snapdragon 855–8 Gen 3, 7+ Gen 2/3, 8s Gen 3)",
+        "zh-CN": "高通 Adreno 6xx / 7xx（骁龙 855–8 Gen 3、7+ Gen 2/3、8s Gen 3）"
+      },
       "when": {
         "adrenoRange": [
           600,

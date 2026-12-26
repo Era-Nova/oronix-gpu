@@ -31,8 +31,10 @@ jobs:
       - name: Run golden device matching fixtures
         run: python3 scripts/match_device.py --fixtures tests/device_fixtures.json
 
-      - name: Verify catalog/v2/ has no uncommitted drift
-        run: python3 scripts/build_catalog.py --check
+      - name: Verify rules-seed.json and compatibility docs have no uncommitted drift
+        run: |
+          python3 scripts/build_catalog.py --check-seed
+          python3 scripts/gen_compat_docs.py --check
 
       - name: Verify catalog signature if keys/catalog-k1.pub.pem and index.json.sig exist
         run: |
