@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema/recipe.schema.json",
+  "id": "turnip-stevenmxz",
+  "kind": "ingest",
+  "family": "turnip",
+  "lifecycle": "active",
+  "license": "MIT",
+  "description": "Community StevenMXZ/Adreno-Tools-Drivers open-source Mesa Turnip Android Host-only builds (Standard, OneUI, and Gen8/A8xx; proprietary Qualcomm tags and game-specific patches strictly excluded).",
+  "upstream": {
+    "repo": "StevenMXZ/Adreno-Tools-Drivers",
+    "excludePrerelease": true,
+    "tagIncludeRegex": "^v[0-9]+",
+    "tagExcludeRegex": "(?i)(^v[5-9][0-9]{2}|patch|alpha|beta|rc|wip|test|broken)",
+    "maxMirroredReleases": 4
+  },
+  "classifier": "turnip-stevenmxz",
+  "channelMap": {
+    "Standard": "turnip/stevenmxz",
+    "OneUI": "turnip/stevenmxz-oneui",
+    "Gen8": "turnip/stevenmxz-gen8"
+  },
+  "targets": [
+    "host"
+  ],
+  "verify": {
+    "hostMinPtLoadAlign": 16384,
+    "requiredRodata": [
+      "Turnip Adreno",
+      "/dev/kgsl-3d0"
+    ],
+    "forbiddenRodata": []
+  }
+}

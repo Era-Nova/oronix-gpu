@@ -11,7 +11,7 @@ The standalone, **100% non-Nix** GPU driver registry, verification pipeline, and
 ## Design Principles
 
 1. **Zero On-Device Nix**: Stock Mesa (Zink / EGL / DRI / Lavapipe) stays permanently in `/run/opengl-driver`. Guest Vulkan ICDs are distributed as pre-patched **Oronix Driver Spec v1** ZIP bundles (`DT_RUNPATH=/run/current-system/sw/share/nix-ld/lib:$ORIGIN/lib`) mounted at `/run/oronix/gpu`.
-2. **Upstream Repos Are Ingest Inputs Only**: Community repositories (`The412Banner/Banners-Turnip`, `zenithblue-oss/panvk-kbase-android`, `soulexit/panvk-kirin990`, `MrPurple666/purple-turnip`, etc.) are never hardwired into Oronix. Every verified release is normalized and mirrored into immutable `Era-Nova/oronix-gpu` GitHub Releases, and Oronix tracks installs by logical `channel` ID (e.g., `turnip/standard`, `panvk/universal`, `panvk/kirin990`).
+2. **Upstream Repos Are Ingest Inputs Only**: Community repositories (`The412Banner/Banners-Turnip`, `lfdevs/mesa-for-android-container`, `Alliance-Sky/turnip-peanuts-native`, `StevenMXZ/Adreno-Tools-Drivers`, `MrPurple666/purple-turnip`, `zenithblue-oss/panvk-kbase-android`, `FristOneRR/FristOneRR-Panvk-Driver`, `soulexit/panvk-kirin990`, etc.) are never hardwired into Oronix. Every verified release is normalized and mirrored into immutable `Era-Nova/oronix-gpu` GitHub Releases, and Oronix tracks installs by logical `channel` ID (e.g., `turnip/standard`, `panvk/universal`, `panvk/kirin990`).
 3. **Self-Contained Escape Hatch**: Includes parameterized GitHub Actions Mesa build recipes for both **PanVK kbase** (`panvk-kbase-hotfix`, `panvk-kirin990`) and **Turnip KGSL** (`turnip-mesa-fallback`, ~4 min native ARM64 build, zero LLVM) so Oronix never depends on a single external volunteer repository.
 4. **Hard Automated ELF64/ABI Gates**: Every bundle passes pure-stdlib ELF64 verification (`scripts/verify_driver.py`): 16 KiB `PT_LOAD` alignment & congruence, `!PF_X` `PT_GNU_STACK`, zero `DT_TEXTREL`/`DT_RPATH`, closed `DT_NEEDED` allowlists, `.gnu.version_r` (`DT_VERNEED`) true Android `minApi` & `GLIBC <= 2.38` ceilings, exported ICD entry points, `.rodata` markers, and ARM64 `RTLD_NOW` smoke testing.
 5. **Zero-Trust China Mirror Security**: `catalog/v2/index.json` is signed over its exact UTF-8 bytes with **ECDSA P-256 (`index.json.sig`)**, and every download URL is locked to `https://github.com/Era-Nova/oronix-gpu/releases/download/`.
@@ -27,7 +27,7 @@ The standalone, **100% non-Nix** GPU driver registry, verification pipeline, and
 | [schema/](schema/) | JSON Schemas for `oronix-driver.json`, `recipes/*.json`, `rules/*.json`, and `catalog/v2/index.json` |
 | [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) | Auto-generated **GPU Compatibility Matrix, Channel Guide & Known Faults** ([简体中文](docs/COMPATIBILITY_zh.md)) |
 | [rules/](rules/) | Data-driven `families.json`, `channels.json`, `devices.json`, `quirks.json`, and `faults.json` |
-| [recipes/](recipes/) | Declarative `ingest` and `build` driver recipes (Turnip Banner, Turnip Mesa Fallback, MrPurple Host-only, PanVK Zenithblue, PanVK kbase Hotfix, PanVK Kirin 990) |
+| [recipes/](recipes/) | Declarative `ingest` and `build` driver recipes (Turnip Banner, LFDevs Guest, Peanuts, StevenMXZ, MrPurple, Mesa Fallback; PanVK kbase Hotfix, Zenithblue, FristOneRR, Kirin 990) |
 | [patches/](patches/) | Scoped Mesa patchsets for `build` recipes (`panvk-kbase-hotfix`, `turnip-mesa-fallback`) |
 | [state/](state/) | Append-only mirrored `releases.json` ledger and failed-tag `quarantine.json` |
 | [catalog/v2/](catalog/v2/) | Generated `index.json` (+ detached `index.json.sig` in CI) and compact offline `rules-seed.json` |
@@ -47,8 +47,15 @@ The standalone, **100% non-Nix** GPU driver registry, verification pipeline, and
 | `turnip/8g2-oneui` | `turnip` | Host + Guest | `turnip-banner` | `ingest` | Snapdragon 8 Gen 2 Samsung One UI fix |
 | `turnip/710-720-test` | `turnip` | Host + Guest | `turnip-banner` | `ingest` | Adreno 710 / 720 / 722 (experimental) |
 | `turnip/mrpurple` | `turnip` | Host only | `turnip-mrpurple` | `ingest` | Community Adreno Host-only (experimental) |
+| `turnip/lfdevs` | `turnip` | Guest only | `turnip-lfdevs` | `ingest` | Redundant Linux glibc Turnip Guest source (`lfdevs/mesa-for-android-container`, experimental) |
+| `turnip/peanuts` | `turnip` | Host only | `turnip-peanuts` | `ingest` | Alliance-Sky MIT Turnip Peanuts for Adreno 6xx / 7xx (experimental) |
+| `turnip/peanuts-a8xx` | `turnip` | Host only | `turnip-peanuts` | `ingest` | Alliance-Sky MIT Turnip Peanuts for Adreno 8xx / Gen8 (experimental) |
+| `turnip/stevenmxz` | `turnip` | Host only | `turnip-stevenmxz` | `ingest` | StevenMXZ Mesa Turnip Standard for Adreno 6xx / 7xx (experimental) |
+| `turnip/stevenmxz-oneui` | `turnip` | Host only | `turnip-stevenmxz` | `ingest` | StevenMXZ Mesa Turnip One UI for Samsung Snapdragon 8 Gen 2 (experimental) |
+| `turnip/stevenmxz-gen8` | `turnip` | Host only | `turnip-stevenmxz` | `ingest` | StevenMXZ Mesa Turnip Gen8 for Adreno 8xx (experimental) |
 | `panvk/universal` | `panvk` | Host + Guest | `panvk-kbase-hotfix` (fallback: `panvk-zenithblue`) | `build` / `ingest` | Mali / Immortalis v6–v14 (with PR #66 `sync_file` & `0x88` `COHERENT_LOCAL` fixes) |
 | `panvk/kirin990` | `panvk` | Host + Guest | `panvk-kirin990` | `build` | Huawei Kirin 990 / Mali-G76 Bifrost v7 (`soulexit/panvk-kirin990` MIT patches) |
+| `panvk/fristonerr` | `panvk` | Host only | `panvk-fristonerr` | `ingest` | FristOneRR MIT PanVK Host-only fallback for Mali Bifrost / Valhall (experimental) |
 
 ---
 

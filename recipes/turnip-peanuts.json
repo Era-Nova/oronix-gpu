@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/recipe.schema.json",
+  "id": "turnip-peanuts",
+  "kind": "ingest",
+  "family": "turnip",
+  "lifecycle": "active",
+  "license": "MIT",
+  "description": "Community Alliance-Sky/turnip-peanuts-native MIT Android Host-only Turnip builds (split A6xx/A7xx and A8xx/Gen8).",
+  "upstream": {
+    "repo": "Alliance-Sky/turnip-peanuts-native",
+    "excludePrerelease": true,
+    "tagIncludeRegex": "^[A-Za-z0-9._-]+$",
+    "tagExcludeRegex": "(?i)(alpha|beta|rc|wip|test|broken)",
+    "maxMirroredReleases": 4
+  },
+  "classifier": "turnip-peanuts",
+  "channelMap": {
+    "A6xx-A7xx": "turnip/peanuts",
+    "A8xx": "turnip/peanuts-a8xx"
+  },
+  "targets": [
+    "host"
+  ],
+  "verify": {
+    "hostMinPtLoadAlign": 16384,
+    "requiredRodata": [
+      "Turnip Adreno",
+      "/dev/kgsl-3d0"
+    ],
+    "forbiddenRodata": []
+  }
+}

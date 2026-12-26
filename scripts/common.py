@@ -11,6 +11,7 @@ import hashlib
 import json
 import re
 import stat
+import tarfile
 import zipfile
 from pathlib import Path, PurePosixPath
 from typing import Any
@@ -31,6 +32,8 @@ FORBIDDEN_PATH_FRAGMENTS: tuple[str, ...] = (
 MAX_BUNDLE_UNCOMPRESSED_BYTES = 128 * 1024 * 1024  # 128 MiB
 MAX_BUNDLE_ENTRIES = 32
 MAX_DOWNLOAD_BYTES = 64 * 1024 * 1024  # 64 MiB
+MAX_UPSTREAM_TAR_ENTRIES = 4096
+MAX_UPSTREAM_TAR_UNCOMPRESSED_BYTES = 256 * 1024 * 1024  # 256 MiB
 
 MIN_PT_LOAD_ALIGN = 16384  # 16 KiB (Android 15/16+ page alignment)
 DEFAULT_MAX_GLIBC = (2, 38)
@@ -235,6 +238,57 @@ def check_zip_containment(
     if total_size > max_uncompressed:
         errors.append(
             f"ZIP uncompressed size {total_size} exceeds limit {max_uncompressed}"
+        )
+    return errors, members
+
+
+def check_tar_containment(
+    tf: tarfile.TarFile,
+    *,
+    max_entries: int = MAX_UPSTREAM_TAR_ENTRIES,
+    max_uncompressed: int = MAX_UPSTREAM_TAR_UNCOMPRESSED_BYTES,
+) -> tuple[list[str], dict[str, tarfile.TarInfo]]:
+    """Inspect a TarFile for path traversal, duplicates, and decompression bombs.
+
+    Only regular files (``info.isreg()``) are returned in ``members``; directories,
+    symlinks, hardlinks, and special nodes are never extracted or followed.
+    """
+    errors: list[str] = []
+    members: dict[str, tarfile.TarInfo] = {}
+    infos = tf.getmembers()
+    if len(infos) > max_entries:
+        errors.append(f"TAR has {len(infos)} entries (max {max_entries})")
+
+    total_size = 0
+    for info in infos:
+        raw_name = info.name
+        if not raw_name or raw_name in (".", "./"):
+            continue
+        if "\\" in raw_name or raw_name.startswith("/"):
+            errors.append(f"Unsafe TAR entry path (backslash or absolute): {raw_name!r}")
+            continue
+        if any(part == ".." for part in raw_name.split("/")):
+            errors.append(f"TAR entry contains path traversal: {raw_name!r}")
+            continue
+        if not info.isreg():
+            continue
+        posix = PurePosixPath(raw_name)
+        if not posix.parts or any(part in ("..", "") for part in posix.parts):
+            errors.append(f"TAR entry contains unsafe normalized path: {raw_name!r}")
+            continue
+        norm = posix.as_posix()
+        if norm in members:
+            errors.append(f"Duplicate normalized TAR entry: {norm!r}")
+            continue
+        if info.size < 0:
+            errors.append(f"Negative TAR entry size: {norm!r}")
+            continue
+        total_size += info.size
+        members[norm] = info
+
+    if total_size > max_uncompressed:
+        errors.append(
+            f"TAR uncompressed size {total_size} exceeds limit {max_uncompressed}"
         )
     return errors, members
 

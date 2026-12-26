@@ -3,7 +3,9 @@
 
 from __future__ import annotations
 
+import io
 import json
+import tarfile
 import tempfile
 import unittest
 import zipfile
@@ -156,6 +158,153 @@ class RepackDriverTests(unittest.TestCase):
             self.assertTrue(report.ok, report.errors)
             self.assertEqual(mocked.call_count, 1)
             self.assertEqual(manifest["host"]["minApi"], 28)
+
+    def test_repack_guest_from_tar_gz_skips_symlinks_and_selects_matching_icd(self) -> None:
+        guest_so = write_valid_guest_so(self.tmp / "g.so")
+        tar_path = self.tmp / "mesa-for-android-container_27.0.0_debian_trixie_arm64.tar.gz"
+
+        def _add_bytes(tf: tarfile.TarFile, name: str, data: bytes) -> None:
+            ti = tarfile.TarInfo(name)
+            ti.size = len(data)
+            tf.addfile(ti, io.BytesIO(data))
+
+        with tarfile.open(tar_path, "w:gz") as tf:
+            # Benign Mesa DRI symlink pointing to sibling library must be skipped safely
+            sym = tarfile.TarInfo("./usr/lib/aarch64-linux-gnu/dri/zink_dri.so")
+            sym.type = tarfile.SYMTYPE
+            sym.linkname = "../libgallium-27.0.0-devel.so"
+            tf.addfile(sym)
+
+            _add_bytes(tf, "./usr/lib/aarch64-linux-gnu/libgallium-27.0.0-devel.so", b"not-vulkan")
+            _add_bytes(tf, "./usr/lib/aarch64-linux-gnu/libvulkan_freedreno.so", guest_so.read_bytes())
+            _add_bytes(
+                tf,
+                "./usr/share/vulkan/icd.d/lvp_icd.aarch64.json",
+                dump_json(
+                    {
+                        "file_format_version": "1.0.0",
+                        "ICD": {
+                            "library_path": "/usr/lib/aarch64-linux-gnu/libvulkan_lvp.so",
+                            "api_version": "1.3.200",
+                        },
+                    }
+                ).encode("utf-8"),
+            )
+            _add_bytes(
+                tf,
+                "./usr/share/vulkan/icd.d/freedreno_icd.aarch64.json",
+                dump_json(
+                    {
+                        "file_format_version": "1.0.1",
+                        "ICD": {
+                            "library_path": "/usr/lib/aarch64-linux-gnu/libvulkan_freedreno.so",
+                            "api_version": "1.4.368",
+                        },
+                    }
+                ).encode("utf-8"),
+            )
+            _add_bytes(
+                tf,
+                "./usr/share/glvnd/egl_vendor.d/50_mesa.json",
+                dump_json({"file_format_version": "1.0.0", "ICD": {"library_path": "libEGL_mesa.so.0"}}).encode(
+                    "utf-8"
+                ),
+            )
+
+        out_zip = self.tmp / "lfdevs-guest.zip"
+        manifest, report = repack_to_spec_v1(
+            out_zip=out_zip,
+            pack_id="turnip-lfdevs-mesa-27.0.0-guest",
+            family="turnip",
+            channel="turnip/lfdevs",
+            version="mesa-27.0.0",
+            upstream_repo="lfdevs/mesa-for-android-container",
+            upstream_tag="mesa-27.0.0",
+            guest_input=tar_path,
+            guest_lib_name="libvulkan_freedreno.so",
+        )
+        self.assertTrue(report.ok, report.errors)
+        self.assertEqual(manifest["target"], "guest")
+        self.assertEqual(manifest["vulkanApiVersion"], "1.4.368")
+        with zipfile.ZipFile(out_zip, "r") as zf:
+            icd = json.loads(zf.read("guest/icd.json").decode("utf-8"))
+            self.assertEqual(icd["ICD"]["library_path"], "./lib/libvulkan_freedreno.so")
+            self.assertEqual(icd["ICD"]["api_version"], "1.4.368")
+
+    def test_tar_traversal_and_symlink_only_so_rejected(self) -> None:
+        bad_tar = self.tmp / "traversal.tar.gz"
+        with tarfile.open(bad_tar, "w:gz") as tf:
+            ti = tarfile.TarInfo("../escape.so")
+            ti.size = 4
+            tf.addfile(ti, io.BytesIO(b"evil"))
+
+        with self.assertRaises(ValueError) as ctx:
+            repack_to_spec_v1(
+                out_zip=self.tmp / "out1.zip",
+                pack_id="turnip-lfdevs-bad-guest",
+                family="turnip",
+                channel="turnip/lfdevs",
+                version="mesa-27.0.0",
+                upstream_repo="lfdevs/mesa-for-android-container",
+                upstream_tag="mesa-27.0.0",
+                guest_input=bad_tar,
+                guest_lib_name="libvulkan_freedreno.so",
+            )
+        self.assertIn("path traversal", str(ctx.exception))
+
+        sym_tar = self.tmp / "symlink-only.tar.gz"
+        with tarfile.open(sym_tar, "w:gz") as tf:
+            sym = tarfile.TarInfo("./usr/lib/libvulkan_freedreno.so")
+            sym.type = tarfile.SYMTYPE
+            sym.linkname = "/etc/passwd"
+            tf.addfile(sym)
+
+        with self.assertRaises(ValueError) as ctx2:
+            repack_to_spec_v1(
+                out_zip=self.tmp / "out2.zip",
+                pack_id="turnip-lfdevs-sym-guest",
+                family="turnip",
+                channel="turnip/lfdevs",
+                version="mesa-27.0.0",
+                upstream_repo="lfdevs/mesa-for-android-container",
+                upstream_tag="mesa-27.0.0",
+                guest_input=sym_tar,
+                guest_lib_name="libvulkan_freedreno.so",
+            )
+        self.assertIn("No .so shared library", str(ctx2.exception))
+
+    def test_repack_host_ignores_non_vulkan_driver_version_semver(self) -> None:
+        host_so = write_valid_host_so(self.tmp / "libvulkan_panfrost.so")
+        raw_zip = self.tmp / "PanVK-FristOneRR-v4.0.1.zip"
+        write_deterministic_zip(
+            raw_zip,
+            {
+                "libvulkan_panfrost.so": host_so.read_bytes(),
+                "meta.json": dump_json(
+                    {
+                        "schemaVersion": 1,
+                        "name": "FristOneRR v4.0.1 (Mesa 27.0.0)",
+                        "driverVersion": "FristOneRR v4.0.1 (Mesa 27.0.0)",
+                        "minApi": 28,
+                        "libraryName": "libvulkan_panfrost.so",
+                    }
+                ).encode("utf-8"),
+            },
+        )
+        out_zip = self.tmp / "frist-host.zip"
+        manifest, report = repack_to_spec_v1(
+            out_zip=out_zip,
+            pack_id="panvk-fristonerr-v4.0.1-host",
+            family="panvk",
+            channel="panvk/fristonerr",
+            version="v4.0.1",
+            upstream_repo="FristOneRR/FristOneRR-Panvk-Driver",
+            upstream_tag="v4.0.1",
+            host_input=raw_zip,
+            host_lib_name="libvulkan_panfrost.so",
+        )
+        self.assertTrue(report.ok, report.errors)
+        self.assertEqual(manifest["vulkanApiVersion"], "1.4.370")
 
 
 if __name__ == "__main__":

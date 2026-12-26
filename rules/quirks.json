@@ -25,6 +25,24 @@
         "en": "This channel provides Android Host binaries only; pair it with a Linux Guest channel such as turnip/standard.",
         "zh-CN": "该频道仅提供 Android 宿主端驱动；客体端请搭配 turnip/standard 等支持 Linux glibc 的频道。"
       }
+    },
+    "guest-only-turnip": {
+      "hostPolicyOverride": {},
+      "guestEnv": {},
+      "compat": {},
+      "notice": {
+        "en": "This channel provides Linux glibc Guest binaries only; pair it with an Android Host channel such as turnip/standard or turnip/a8xx.",
+        "zh-CN": "该频道仅提供 Linux glibc 客体端驱动；宿主端请搭配 turnip/standard 或 turnip/a8xx 等频道。"
+      }
+    },
+    "host-only-panvk": {
+      "hostPolicyOverride": {},
+      "guestEnv": {},
+      "compat": {},
+      "notice": {
+        "en": "This channel provides Android Host PanVK binaries only (Auto mode still prefers Android System Vulkan); pair it with panvk/universal on Linux Guest.",
+        "zh-CN": "该频道仅提供 Android 宿主端 PanVK 驱动（自动模式仍优先使用系统 Vulkan）；客体端请搭配 panvk/universal。"
+      }
     }
   }
 }

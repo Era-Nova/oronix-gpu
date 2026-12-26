@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Repack raw upstream or freshly built Host/Guest .so/.zip drivers into Oronix Driver Spec v1 ZIPs.
+"""Repack raw upstream or freshly built Host/Guest .so/.zip/.tar.gz drivers into Oronix Driver Spec v1 ZIPs.
 
 Guarantees:
   - Guest Linux glibc .so gets patchelf (--page-size 65536 --set-rpath '/run/current-system/sw/share/nix-ld/lib:$ORIGIN/lib')
@@ -18,10 +18,11 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import zipfile
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable, Iterable
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -29,9 +30,11 @@ if __package__ in (None, ""):
 from scripts.common import (
     DEFAULT_MAX_GLIBC,
     GUEST_CANONICAL_RUNPATH,
+    MAX_BUNDLE_UNCOMPRESSED_BYTES,
     MIN_PT_LOAD_ALIGN,
     REPO_ROOT,
     SEMVER_RE,
+    check_tar_containment,
     check_zip_containment,
     dump_json,
     parse_version_tuple,
@@ -46,7 +49,8 @@ from scripts.verify_driver import (
 
 MIN_PATCHELF_VERSION = (0, 18, 0)
 _PATCHELF_VER_RE = re.compile(r"([0-9]+\.[0-9]+(?:\.[0-9]+)?)")
-_VK_VER_RE = re.compile(r"([0-9]+\.[0-9]+\.[0-9]+)")
+_VK_VER_RE = re.compile(r"\b(1\.[0-9]+\.[0-9]+)\b")
+_TAR_SUFFIXES = (".tar.gz", ".tgz", ".tar.xz", ".tar.bz2", ".tar")
 
 
 def detect_patchelf_version(patchelf_bin: str = "patchelf") -> tuple[int, ...]:
@@ -60,61 +64,115 @@ def detect_patchelf_version(patchelf_bin: str = "patchelf") -> tuple[int, ...]:
     return parts + (0,) * max(0, 3 - len(parts))
 
 
+def _select_archive_payload(
+    src: Path,
+    member_names: Iterable[str],
+    read_member: Callable[[str], bytes],
+    preferred_lib_name: str = "",
+) -> tuple[bytes, str, dict[str, Any], dict[str, Any]]:
+    names = sorted(member_names)
+    meta_doc: dict[str, Any] = {}
+    icd_candidates: list[dict[str, Any]] = []
+    for mpath in names:
+        base = Path(mpath).name.lower()
+        if base == "meta.json" and not meta_doc:
+            try:
+                cand = json.loads(read_member(mpath).decode("utf-8"))
+                if isinstance(cand, dict):
+                    meta_doc = cand
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                meta_doc = {}
+        elif base.endswith(".json") and "icd" in base:
+            try:
+                cand = json.loads(read_member(mpath).decode("utf-8"))
+                if isinstance(cand, dict) and isinstance(cand.get("ICD"), dict):
+                    icd_candidates.append(cand)
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                pass
+
+    icd_doc: dict[str, Any] = {}
+    if icd_candidates:
+        if preferred_lib_name:
+            for cand in icd_candidates:
+                lib_path = str((cand.get("ICD") or {}).get("library_path") or "")
+                if Path(lib_path).name == preferred_lib_name:
+                    icd_doc = cand
+                    break
+        if not icd_doc:
+            icd_doc = icd_candidates[0]
+
+    so_entries = [m for m in names if m.lower().endswith(".so")]
+    if not so_entries:
+        raise ValueError(f"No .so shared library found inside {src}")
+
+    chosen = ""
+    meta_lib = str(meta_doc.get("libraryName") or "").strip()
+    for candidate_name in (preferred_lib_name, meta_lib):
+        if candidate_name:
+            matches = [m for m in so_entries if Path(m).name == candidate_name]
+            if matches:
+                chosen = matches[0]
+                break
+    if not chosen:
+        vk_matches = [m for m in so_entries if Path(m).name.startswith("libvulkan_")]
+        if vk_matches:
+            chosen = vk_matches[0]
+        elif len(so_entries) == 1:
+            chosen = so_entries[0]
+        else:
+            raise ValueError(f"Ambiguous .so entries in {src}: {so_entries}")
+
+    lib_name = preferred_lib_name or Path(chosen).name
+    return read_member(chosen), lib_name, meta_doc, icd_doc
+
+
 def extract_so_and_metadata(src: Path, preferred_lib_name: str = "") -> tuple[bytes, str, dict[str, Any], dict[str, Any]]:
-    """Extract primary .so bytes, filename, meta.json (if any), and icd.json (if any) from .so or .zip."""
+    """Extract primary .so bytes, filename, meta.json (if any), and icd.json (if any) from .so, .zip, or .tar.*."""
     if not src.is_file():
         raise FileNotFoundError(f"Input driver not found: {src}")
 
-    raw_head = src.read_bytes()[:4]
+    with src.open("rb") as fp:
+        raw_head = fp.read(4)
     if raw_head == b"\x7fELF":
         name = preferred_lib_name or src.name
         return src.read_bytes(), name, {}, {}
 
-    with zipfile.ZipFile(src, "r") as zf:
-        errs, members = check_zip_containment(zf)
-        if errs:
-            raise ValueError(f"Unsafe input ZIP {src}: {'; '.join(errs)}")
+    if zipfile.is_zipfile(src):
+        with zipfile.ZipFile(src, "r") as zf:
+            errs, members = check_zip_containment(zf)
+            if errs:
+                raise ValueError(f"Unsafe input ZIP {src}: {'; '.join(errs)}")
+            return _select_archive_payload(
+                src,
+                members.keys(),
+                lambda m: zf.read(members[m]),
+                preferred_lib_name,
+            )
 
-        meta_doc: dict[str, Any] = {}
-        icd_doc: dict[str, Any] = {}
-        for mpath, minfo in members.items():
-            base = Path(mpath).name.lower()
-            if base == "meta.json" and not meta_doc:
-                try:
-                    meta_doc = json.loads(zf.read(minfo).decode("utf-8"))
-                except (UnicodeDecodeError, json.JSONDecodeError):
-                    meta_doc = {}
-            elif base.endswith(".json") and "icd" in base and not icd_doc:
-                try:
-                    cand = json.loads(zf.read(minfo).decode("utf-8"))
-                    if isinstance(cand, dict) and isinstance(cand.get("ICD"), dict):
-                        icd_doc = cand
-                except (UnicodeDecodeError, json.JSONDecodeError):
-                    pass
+    lower_name = src.name.lower()
+    if lower_name.endswith(_TAR_SUFFIXES) or raw_head[:2] == b"\x1f\x8b" or tarfile.is_tarfile(src):
+        with tarfile.open(src, "r:*") as tf:
+            errs, members = check_tar_containment(tf)
+            if errs:
+                raise ValueError(f"Unsafe input TAR {src}: {'; '.join(errs)}")
 
-        so_entries = [m for m in sorted(members) if m.lower().endswith(".so")]
-        if not so_entries:
-            raise ValueError(f"No .so shared library found inside {src}")
+            def _read_tar_member(m: str) -> bytes:
+                info = members[m]
+                if info.size > MAX_BUNDLE_UNCOMPRESSED_BYTES:
+                    raise ValueError(
+                        f"TAR member {m!r} size {info.size} exceeds cap {MAX_BUNDLE_UNCOMPRESSED_BYTES}"
+                    )
+                fh = tf.extractfile(info)
+                if fh is None:
+                    raise ValueError(f"Cannot extract TAR member {m!r} from {src}")
+                data = fh.read(MAX_BUNDLE_UNCOMPRESSED_BYTES + 1)
+                if len(data) > MAX_BUNDLE_UNCOMPRESSED_BYTES:
+                    raise ValueError(f"TAR member {m!r} exceeded cap {MAX_BUNDLE_UNCOMPRESSED_BYTES} while reading")
+                return data
 
-        chosen = ""
-        meta_lib = str(meta_doc.get("libraryName") or "").strip()
-        for candidate_name in (preferred_lib_name, meta_lib):
-            if candidate_name:
-                matches = [m for m in so_entries if Path(m).name == candidate_name]
-                if matches:
-                    chosen = matches[0]
-                    break
-        if not chosen:
-            vk_matches = [m for m in so_entries if Path(m).name.startswith("libvulkan_")]
-            if vk_matches:
-                chosen = vk_matches[0]
-            elif len(so_entries) == 1:
-                chosen = so_entries[0]
-            else:
-                raise ValueError(f"Ambiguous .so entries in {src}: {so_entries}")
+            return _select_archive_payload(src, members.keys(), _read_tar_member, preferred_lib_name)
 
-        lib_name = preferred_lib_name or Path(chosen).name
-        return zf.read(members[chosen]), lib_name, meta_doc, icd_doc
+    raise ValueError(f"Unsupported input driver archive format: {src}")
 
 
 def _guess_vulkan_api_version(
@@ -376,7 +434,7 @@ def repack_to_spec_v1(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Repack raw driver .so/.zip into Oronix Driver Spec v1 ZIP.")
+    parser = argparse.ArgumentParser(description="Repack raw driver .so/.zip/.tar.gz into Oronix Driver Spec v1 ZIP.")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--id", required=True)
     parser.add_argument("--family", required=True)

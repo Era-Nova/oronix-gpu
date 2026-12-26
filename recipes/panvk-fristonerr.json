@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/recipe.schema.json",
+  "id": "panvk-fristonerr",
+  "kind": "ingest",
+  "family": "panvk",
+  "lifecycle": "active",
+  "license": "MIT",
+  "description": "Community FristOneRR/FristOneRR-Panvk-Driver MIT Android Host-only PanVK kbase builds for Mali Bifrost / Valhall GPUs (dirty build RUNPATH stripped on repack).",
+  "upstream": {
+    "repo": "FristOneRR/FristOneRR-Panvk-Driver",
+    "excludePrerelease": true,
+    "tagIncludeRegex": "^v[0-9]+\\.[0-9]+",
+    "tagExcludeRegex": "(?i)(alpha|beta|rc|wip|test|broken)",
+    "maxMirroredReleases": 4
+  },
+  "classifier": "adrenotools-host-only",
+  "channelMap": {
+    "default": "panvk/fristonerr"
+  },
+  "targets": [
+    "host"
+  ],
+  "verify": {
+    "hostMinPtLoadAlign": 16384,
+    "requiredRodata": [
+      "PANVK_KBASE_DRI3"
+    ],
+    "forbiddenRodata": []
+  }
+}

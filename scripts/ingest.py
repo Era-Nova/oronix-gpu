@@ -104,7 +104,40 @@ def classify_asset(classifier: str, asset_name: str, tag_name: str) -> tuple[str
     if classifier == "adrenotools-host-only":
         if not lower.endswith(".zip"):
             return None
+        if lower.endswith(("-linux.zip", "-wayland.zip")) or any(
+            tok in lower for tok in ("magisk", "ksu", ".adpkg.")
+        ):
+            return None
         return "host", "default"
+
+    if classifier == "mesa-android-container-guest":
+        if not lower.startswith("mesa-for-android-container_"):
+            return None
+        if not lower.endswith("_debian_trixie_arm64.tar.gz"):
+            return None
+        return "guest", "Standard"
+
+    if classifier == "turnip-peanuts":
+        if not lower.endswith(".zip") or "turnip" not in lower:
+            return None
+        if any(tok in lower for tok in ("-linux", "-wayland", "magisk", "ksu")):
+            return None
+        if "a8xx" in lower or "gen8" in lower:
+            return "host", "A8xx"
+        if "a6xx" in lower or "a7xx" in lower:
+            return "host", "A6xx-A7xx"
+        return None
+
+    if classifier == "turnip-stevenmxz":
+        if not lower.startswith("turnip") or not lower.endswith(".zip"):
+            return None
+        if any(tok in lower for tok in ("patch", "unified", "wayland", "linux", "magisk", "ksu")):
+            return None
+        if "gen8" in lower or "a8xx" in lower:
+            return "host", "Gen8"
+        if "oneui" in lower:
+            return "host", "OneUI"
+        return "host", "Standard"
 
     raise ValueError(f"Unknown classifier: {classifier!r}")
 
@@ -272,7 +305,7 @@ def ingest_recipe(
     max_glibc = parse_version_tuple(str(verify_cfg.get("maxGlibcVersion") or "2.38"))
     host_max_min_api = verify_cfg.get("hostMaxMinApi")
 
-    api_url = f"https://api.github.com/repos/{repo}/releases?per_page=20"
+    api_url = f"https://api.github.com/repos/{repo}/releases?per_page=30"
     gh_releases = _github_api_json(api_url, token=token)
     if not isinstance(gh_releases, list):
         raise RuntimeError(f"Unexpected GitHub releases payload for {repo}")
@@ -296,12 +329,7 @@ def ingest_recipe(
         if exc_re and exc_re.search(tag):
             continue
 
-        processed_tags += 1
-        q_key = f"{recipe_id}@{tag}"
-        if q_key in (quarantine_doc.get("entries") or {}):
-            continue
-
-        # Group classified assets by channel
+        # Group classified assets by channel before consuming a maxMirroredReleases slot
         grouped: dict[str, dict[str, dict[str, Any]]] = {}
         for asset in gh_rel.get("assets") or []:
             classified = classify_asset(classifier, str(asset.get("name") or ""), tag)
@@ -314,6 +342,11 @@ def ingest_recipe(
             grouped.setdefault(ch_id, {})[side] = asset
 
         if not grouped:
+            continue
+
+        processed_tags += 1
+        q_key = f"{recipe_id}@{tag}"
+        if q_key in (quarantine_doc.get("entries") or {}):
             continue
 
         rel_date = str(gh_rel.get("published_at") or gh_rel.get("created_at") or "")[:10]

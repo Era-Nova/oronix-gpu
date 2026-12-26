@@ -33,8 +33,15 @@
 | `turnip/8g2-oneui` | 8G2-OneUI | 骁龙 8 Gen 2 One UI 闪烁修复 | Host + Guest | recommended | 三星 One UI 骁龙 8 Gen 2 机型请在宿主与客体双侧安装此频道以消除画面闪烁。 |
 | `turnip/710-720-test` | 710-720-Test | Adreno 710 / 720 / 722（实验性） | Host + Guest | available（实验性） | Adreno 710/720/722 请在宿主与客体双侧均安装此频道，勿与 Standard 混用。 |
 | `turnip/mrpurple` | MrPurple (Host-only) | 社区 MrPurple Turnip 驱动（实验性，仅 Android 宿主端） | Host | available（实验性） | 仅提供 Android 宿主端；客体端请搭配 turnip/standard 等频道。 |
+| `turnip/lfdevs` | LFDevs (Guest-only) | 社区 lfdevs Turnip Linux 客体驱动（Adreno 6xx–8xx，实验性，仅 Linux 客体端） | Guest | available（实验性） | 仅提供 Linux 客体端（客体 Turnip 备用源）；宿主端请搭配 turnip/standard 或 turnip/a8xx 等频道。 |
+| `turnip/peanuts` | Peanuts A6xx/A7xx (Host-only) | Alliance-Sky Turnip Peanuts 社区版，适用 Adreno 6xx / 7xx（MIT，实验性，仅 Android 宿主端） | Host | available（实验性） | 仅提供 Android 宿主端；客体端请搭配 turnip/standard 或 turnip/lfdevs 等频道。 |
+| `turnip/peanuts-a8xx` | Peanuts A8xx (Host-only) | Alliance-Sky Turnip Peanuts 社区版，适用 Adreno 8xx / Gen8（MIT，实验性，仅 Android 宿主端） | Host | available（实验性） | 仅提供 Adreno 8xx Android 宿主端；客体端请搭配 turnip/a8xx 或 turnip/lfdevs 等频道。 |
+| `turnip/stevenmxz` | StevenMXZ Standard (Host-only) | 社区 StevenMXZ Mesa Turnip 标准版，适用 Adreno 6xx / 7xx（实验性，仅 Android 宿主端） | Host | available（实验性） | 仅提供 Android 宿主端；客体端请搭配 turnip/standard 或 turnip/lfdevs 等频道。 |
+| `turnip/stevenmxz-oneui` | StevenMXZ OneUI (Host-only) | 社区 StevenMXZ Mesa Turnip One UI 版，适用三星骁龙 8 Gen 2（实验性，仅 Android 宿主端） | Host | available（实验性） | 仅提供三星 One UI Android 宿主端；客体端请搭配 turnip/8g2-oneui 或 turnip/standard。 |
+| `turnip/stevenmxz-gen8` | StevenMXZ Gen8 (Host-only) | 社区 StevenMXZ Mesa Turnip Gen8 版，适用 Adreno 8xx（实验性，仅 Android 宿主端） | Host | available（实验性） | 仅提供 Adreno 8xx Android 宿主端；客体端请搭配 turnip/a8xx 或 turnip/lfdevs。 |
 | `panvk/universal` | PanVK-Universal | ARM Mali / Immortalis v6–v14（天玑 / 玄戒 O1 / Tensor G1–G4 / Exynos） | Host + Guest | recommended | 宿主自动模式优先使用 Android 系统 Vulkan（支持 AFBC 与异步 sync_fd，免装宿主驱动）；宿主 PanVK 仅作备选回退。 |
 | `panvk/kirin990` | PanVK-Kirin990 | 华为麒麟 990 / Mali-G76 Bifrost v7（HarmonyOS 4.2 / EMUI kbase 11.38，实验性） | Host + Guest | available（实验性） | 宿主自动模式优先使用 HarmonyOS 4.2 系统 Vulkan Mode 2A；客体端使用麒麟 990 kbase 11.38 专用构建。 |
+| `panvk/fristonerr` | FristOneRR (Host-only) | 社区 FristOneRR PanVK 驱动，适用 Mali Bifrost / Valhall（MIT，实验性，仅 Android 宿主端） | Host | available（实验性） | 仅提供 Android 宿主端备选（自动模式仍优先系统 Vulkan）；客体端请搭配 panvk/universal。 |
 
 ---
 

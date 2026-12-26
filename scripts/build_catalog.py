@@ -47,7 +47,16 @@ VALID_CHANNEL_STATUSES = frozenset({"recommended", "available", "yanked"})
 VALID_FAULT_STATUSES = frozenset({"open", "fixed", "mitigated"})
 VALID_RECIPE_KINDS = frozenset({"ingest", "build"})
 VALID_RECIPE_LIFECYCLES = frozenset({"active", "manual", "frozen", "deprecated"})
-VALID_CLASSIFIERS = frozenset({"turnip-banner", "panvk-zenithblue", "adrenotools-host-only"})
+VALID_CLASSIFIERS = frozenset(
+    {
+        "turnip-banner",
+        "panvk-zenithblue",
+        "adrenotools-host-only",
+        "mesa-android-container-guest",
+        "turnip-peanuts",
+        "turnip-stevenmxz",
+    }
+)
 VALID_BUILD_PROFILES = frozenset({"panvk-mesa27-zenithblue", "panvk-kirin990", "turnip-kgsl"})
 
 

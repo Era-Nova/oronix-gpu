@@ -169,6 +169,180 @@
         "host-only-turnip"
       ]
     },
+    "turnip/lfdevs": {
+      "family": "turnip",
+      "slug": "lfdevs",
+      "displayName": "LFDevs (Guest-only)",
+      "description": {
+        "en": "Community lfdevs Linux glibc Turnip builds (Adreno 6xx–8xx, experimental, Linux Guest only)",
+        "zh-CN": "社区 lfdevs Turnip Linux 客体驱动（Adreno 6xx–8xx，实验性，仅 Linux 客体端）"
+      },
+      "hostNote": {
+        "en": "Linux Guest only (redundant Guest Turnip source); pair with an Android Host channel such as turnip/standard or turnip/a8xx.",
+        "zh-CN": "仅提供 Linux 客体端（客体 Turnip 备用源）；宿主端请搭配 turnip/standard 或 turnip/a8xx 等频道。"
+      },
+      "status": "available",
+      "experimental": true,
+      "targets": [
+        "guest"
+      ],
+      "activeRecipe": "turnip-lfdevs",
+      "fallbackRecipes": [
+        "turnip-banner",
+        "turnip-mesa-fallback"
+      ],
+      "fallbackChannels": [
+        "turnip/lfdevs",
+        "turnip/standard"
+      ],
+      "guestEnv": {},
+      "quirks": [
+        "guest-only-turnip"
+      ]
+    },
+    "turnip/peanuts": {
+      "family": "turnip",
+      "slug": "peanuts",
+      "displayName": "Peanuts A6xx/A7xx (Host-only)",
+      "description": {
+        "en": "Alliance-Sky Turnip Peanuts Native for Adreno 6xx / 7xx (MIT, experimental, Android Host only)",
+        "zh-CN": "Alliance-Sky Turnip Peanuts 社区版，适用 Adreno 6xx / 7xx（MIT，实验性，仅 Android 宿主端）"
+      },
+      "hostNote": {
+        "en": "Android Host only; pair with a Linux Guest channel such as turnip/standard or turnip/lfdevs.",
+        "zh-CN": "仅提供 Android 宿主端；客体端请搭配 turnip/standard 或 turnip/lfdevs 等频道。"
+      },
+      "status": "available",
+      "experimental": true,
+      "targets": [
+        "host"
+      ],
+      "activeRecipe": "turnip-peanuts",
+      "fallbackRecipes": [],
+      "fallbackChannels": [
+        "turnip/peanuts",
+        "turnip/standard"
+      ],
+      "guestEnv": {},
+      "quirks": [
+        "host-only-turnip"
+      ]
+    },
+    "turnip/peanuts-a8xx": {
+      "family": "turnip",
+      "slug": "peanuts-a8xx",
+      "displayName": "Peanuts A8xx (Host-only)",
+      "description": {
+        "en": "Alliance-Sky Turnip Peanuts Native for Adreno 8xx / Gen8 (MIT, experimental, Android Host only)",
+        "zh-CN": "Alliance-Sky Turnip Peanuts 社区版，适用 Adreno 8xx / Gen8（MIT，实验性，仅 Android 宿主端）"
+      },
+      "hostNote": {
+        "en": "Android Host only for Adreno 8xx; pair with a Linux Guest channel such as turnip/a8xx or turnip/lfdevs.",
+        "zh-CN": "仅提供 Adreno 8xx Android 宿主端；客体端请搭配 turnip/a8xx 或 turnip/lfdevs 等频道。"
+      },
+      "status": "available",
+      "experimental": true,
+      "targets": [
+        "host"
+      ],
+      "activeRecipe": "turnip-peanuts",
+      "fallbackRecipes": [],
+      "fallbackChannels": [
+        "turnip/peanuts-a8xx",
+        "turnip/a8xx",
+        "turnip/banners-aio"
+      ],
+      "guestEnv": {},
+      "quirks": [
+        "host-only-turnip"
+      ]
+    },
+    "turnip/stevenmxz": {
+      "family": "turnip",
+      "slug": "stevenmxz",
+      "displayName": "StevenMXZ Standard (Host-only)",
+      "description": {
+        "en": "Community StevenMXZ Mesa Turnip Standard builds for Adreno 6xx / 7xx (experimental, Android Host only)",
+        "zh-CN": "社区 StevenMXZ Mesa Turnip 标准版，适用 Adreno 6xx / 7xx（实验性，仅 Android 宿主端）"
+      },
+      "hostNote": {
+        "en": "Android Host only; pair with a Linux Guest channel such as turnip/standard or turnip/lfdevs.",
+        "zh-CN": "仅提供 Android 宿主端；客体端请搭配 turnip/standard 或 turnip/lfdevs 等频道。"
+      },
+      "status": "available",
+      "experimental": true,
+      "targets": [
+        "host"
+      ],
+      "activeRecipe": "turnip-stevenmxz",
+      "fallbackRecipes": [],
+      "fallbackChannels": [
+        "turnip/stevenmxz",
+        "turnip/standard"
+      ],
+      "guestEnv": {},
+      "quirks": [
+        "host-only-turnip"
+      ]
+    },
+    "turnip/stevenmxz-oneui": {
+      "family": "turnip",
+      "slug": "stevenmxz-oneui",
+      "displayName": "StevenMXZ OneUI (Host-only)",
+      "description": {
+        "en": "Community StevenMXZ Mesa Turnip One UI builds for Samsung Snapdragon 8 Gen 2 (experimental, Android Host only)",
+        "zh-CN": "社区 StevenMXZ Mesa Turnip One UI 版，适用三星骁龙 8 Gen 2（实验性，仅 Android 宿主端）"
+      },
+      "hostNote": {
+        "en": "Android Host only for Samsung One UI; pair with turnip/8g2-oneui or turnip/standard on Linux Guest.",
+        "zh-CN": "仅提供三星 One UI Android 宿主端；客体端请搭配 turnip/8g2-oneui 或 turnip/standard。"
+      },
+      "status": "available",
+      "experimental": true,
+      "targets": [
+        "host"
+      ],
+      "activeRecipe": "turnip-stevenmxz",
+      "fallbackRecipes": [],
+      "fallbackChannels": [
+        "turnip/stevenmxz-oneui",
+        "turnip/8g2-oneui",
+        "turnip/standard"
+      ],
+      "guestEnv": {},
+      "quirks": [
+        "host-only-turnip"
+      ]
+    },
+    "turnip/stevenmxz-gen8": {
+      "family": "turnip",
+      "slug": "stevenmxz-gen8",
+      "displayName": "StevenMXZ Gen8 (Host-only)",
+      "description": {
+        "en": "Community StevenMXZ Mesa Turnip Gen8 builds for Adreno 8xx (experimental, Android Host only)",
+        "zh-CN": "社区 StevenMXZ Mesa Turnip Gen8 版，适用 Adreno 8xx（实验性，仅 Android 宿主端）"
+      },
+      "hostNote": {
+        "en": "Android Host only for Adreno 8xx; pair with turnip/a8xx or turnip/lfdevs on Linux Guest.",
+        "zh-CN": "仅提供 Adreno 8xx Android 宿主端；客体端请搭配 turnip/a8xx 或 turnip/lfdevs。"
+      },
+      "status": "available",
+      "experimental": true,
+      "targets": [
+        "host"
+      ],
+      "activeRecipe": "turnip-stevenmxz",
+      "fallbackRecipes": [],
+      "fallbackChannels": [
+        "turnip/stevenmxz-gen8",
+        "turnip/a8xx",
+        "turnip/banners-aio"
+      ],
+      "guestEnv": {},
+      "quirks": [
+        "host-only-turnip"
+      ]
+    },
     "panvk/universal": {
       "family": "panvk",
       "slug": "universal",
@@ -230,6 +404,34 @@
       },
       "quirks": [
         "kirin990-kbase"
+      ]
+    },
+    "panvk/fristonerr": {
+      "family": "panvk",
+      "slug": "fristonerr",
+      "displayName": "FristOneRR (Host-only)",
+      "description": {
+        "en": "Community FristOneRR PanVK Host-only builds for Mali Bifrost / Valhall (MIT, experimental, Android Host only)",
+        "zh-CN": "社区 FristOneRR PanVK 驱动，适用 Mali Bifrost / Valhall（MIT，实验性，仅 Android 宿主端）"
+      },
+      "hostNote": {
+        "en": "Android Host fallback only (Auto mode still prefers System Vulkan); pair with panvk/universal on Linux Guest.",
+        "zh-CN": "仅提供 Android 宿主端备选（自动模式仍优先系统 Vulkan）；客体端请搭配 panvk/universal。"
+      },
+      "status": "available",
+      "experimental": true,
+      "targets": [
+        "host"
+      ],
+      "activeRecipe": "panvk-fristonerr",
+      "fallbackRecipes": [],
+      "fallbackChannels": [
+        "panvk/fristonerr",
+        "panvk/universal"
+      ],
+      "guestEnv": {},
+      "quirks": [
+        "host-only-panvk"
       ]
     }
   }

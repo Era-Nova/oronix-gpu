@@ -28,7 +28,16 @@
         "maxMirroredReleases": { "type": "integer", "minimum": 1, "maximum": 20 }
       }
     },
-    "classifier": { "enum": ["turnip-banner", "panvk-zenithblue", "adrenotools-host-only"] },
+    "classifier": {
+      "enum": [
+        "turnip-banner",
+        "panvk-zenithblue",
+        "adrenotools-host-only",
+        "mesa-android-container-guest",
+        "turnip-peanuts",
+        "turnip-stevenmxz"
+      ]
+    },
     "channelMap": {
       "type": "object",
       "additionalProperties": { "type": "string", "pattern": "^[a-z0-9_-]+/[a-z0-9._-]+$" }
