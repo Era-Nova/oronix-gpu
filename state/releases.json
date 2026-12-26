@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "catalogSeq": 5,
+  "catalogSeq": 6,
   "releases": {
     "turnip/710-720-test@v27.0.0-20261225-r3": {
       "channel": "turnip/710-720-test",
@@ -996,5 +996,5 @@
       }
     }
   },
-  "lastUpdatedAt": "2026-12-26T10:20:21Z"
+  "lastUpdatedAt": "2026-12-26T11:12:19Z"
 }
