@@ -5,7 +5,7 @@
   "family": "panvk",
   "lifecycle": "active",
   "license": "MIT",
-  "description": "Oronix Mesa 27 PanVK kbase build with upstream PR #66 sync_file FD leak fix and dual Host (API 29, 16 KiB) + Guest Linux glibc targets.",
+  "description": "Oronix Mesa 27 PanVK kbase build with upstream PR #66 sync_file FD leak fix, non-IO-coherent dma-buf BASE_MEM_COHERENT_LOCAL shareability fix (GPU_SHAREABILITY_FAULT 0x88), and dual Host (API 29, 16 KiB) + Guest Linux glibc targets.",
   "channel": "panvk/universal",
   "targets": [
     "host",
@@ -20,10 +20,11 @@
     "upstreamPatchDir": "patches/mesa-27",
     "androidApi": 29,
     "localPatches": [
-      "patches/panvk-kbase-hotfix/0176-kbase-close-imported-sync-files-mesa27.patch"
+      "patches/panvk-kbase-hotfix/0176-kbase-close-imported-sync-files-mesa27.patch",
+      "patches/panvk-kbase-hotfix/0177-kbase-import-coherent-local-non-coherent-mesa27.patch"
     ],
     "trackingPr": 66,
-    "defaultReleaseTag": "panvk-kbase-v27.0.0-oronix.1"
+    "defaultReleaseTag": "panvk-kbase-v27.0.0-oronix.2"
   },
   "verify": {
     "maxGlibcVersion": "2.38",
@@ -32,7 +33,8 @@
     "hostMaxMinApi": 29,
     "requiredRodata": [
       "sync_file duplication failed: %m",
-      "PANVK_KBASE_DRI3"
+      "PANVK_KBASE_DRI3",
+      "kbase: non-IO-coherent GPU: dma-buf imports use BASE_MEM_COHERENT_LOCAL"
     ],
     "forbiddenRodata": [
       "dup() failed: %m"

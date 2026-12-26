@@ -1,0 +1,121 @@
+From: Era-Nova Oronix <oronix@era-nova.dev>
+Subject: [PATCH] pan/kmod/kbase: use BASE_MEM_COHERENT_LOCAL for dma-buf imports on non-IO-coherent GPUs
+
+On Mali GPUs without CPU-GPU IO coherency (coherency_mode == 31 /
+DRM_PANTHOR_GPU_COHERENCY_NONE, e.g. Xring O1 Mali-G925, Tensor G3/G4
+Mali-G715, and non-IO-coherent JM GPUs), kbase_mem_import() silently
+strips BASE_MEM_COHERENT_SYSTEM (0x400). Because kbase_kmod_import_dmabuf()
+never sets BASE_MEM_COHERENT_LOCAL (0x800), kbase_update_region_flags()
+sets neither KBASE_REG_SHARE_BOTH nor KBASE_REG_SHARE_IN, programming
+the GPU page table entry with SH = 0b00 (Non-Shareable) on a Write-Back
+GPU-cacheable page.
+
+When another context (such as Android SysVk or SurfaceFlinger) imports
+the same dma-buf with BASE_MEM_COHERENT_LOCAL (SH = 0b11), conflicting
+shareability attributes on the same physical cache lines in the Mali L2
+cache trigger GPU_SHAREABILITY_FAULT (CSF exception 0x88) and kill the
+active queue groups.
+
+Select BASE_MEM_COHERENT_LOCAL instead of BASE_MEM_COHERENT_SYSTEM when
+coherency_mode == DRM_PANTHOR_GPU_COHERENCY_NONE (both CSF and JM), and
+add a one-shot KBASE_IOCTL_MEM_FLAGS_CHANGE fallback + device latch if a
+kernel with unreported coherency mode silently strips
+BASE_MEM_COHERENT_SYSTEM on import. Preserve PANVK_KBASE_IMPORT_CLEAR/SET
+overrides and skip the fallback for GPU-uncached imports.
+
+Generated cleanly (zero offset / zero fuzz) onto Mesa 27.0.0-devel base
+3d8cf514edb55209111fbda3dbc6d6cb48717af0 + zenithblue-oss/panvk-kbase-android
+patches/mesa-27/0001..0039 (commit aaf77dcc926f10330066ac81295b629aa2f79e02)
++ 0176-kbase-close-imported-sync-files-mesa27.patch.
+
+Refs: https://github.com/Era-Nova/oronix/issues/12
+---
+diff --git a/src/panfrost/lib/kmod/kbase_kmod.c b/src/panfrost/lib/kmod/kbase_kmod.c
+index ccbcad0..9161e13 100644
+--- a/src/panfrost/lib/kmod/kbase_kmod.c
++++ b/src/panfrost/lib/kmod/kbase_kmod.c
+@@ -172,6 +172,11 @@ struct kbase_kmod_dev {
+     * kernel drops the flag or fails such an allocation. */
+    bool coherent_pools;
+ 
++   /* Latched when kbase drops BASE_MEM_COHERENT_SYSTEM on a dma-buf import:
++    * subsequent imports request BASE_MEM_COHERENT_LOCAL directly instead of
++    * leaving GPU PTEs Non-Shareable (SH = 0b00). */
++   bool import_coherent_local;
++
+    /* CSF interface information (CSF only), queried from
+     * KBASE_IOCTL_CS_GET_GLB_IFACE and stored in the panthor uAPI layout
+     * so CSF-generic code can consume either backend. */
+@@ -2762,10 +2767,20 @@ kbase_kmod_import_dmabuf(struct pan_kmod_dev *dev,
+       goto err_free_bo;
+    }
+ 
++   /* On a GPU without IO coherency (coherency_mode == NONE), kbase silently
++    * strips BASE_MEM_COHERENT_SYSTEM on import; without BASE_MEM_COHERENT_LOCAL
++    * the GPU PTE ends up Non-Shareable (SH = 0b00), which breaks intra-GPU
++    * multi-core coherency and triggers GPU_SHAREABILITY_FAULT (0x88) when the
++    * same dma-buf is imported by another context (e.g. Android SysVk or
++    * SurfaceFlinger) with Inner Shareable (SH = 0b11). */
++   const bool use_local_coherency =
++      kbase_dev->coherency_mode == DRM_PANTHOR_GPU_COHERENCY_NONE ||
++      p_atomic_read(&kbase_dev->import_coherent_local);
+    uint64_t import_flags =
+       BASE_MEM_PROT_CPU_RD | BASE_MEM_PROT_CPU_WR |
+       BASE_MEM_PROT_GPU_RD | BASE_MEM_PROT_GPU_WR |
+-      BASE_MEM_IMPORT_SHARED | BASE_MEM_COHERENT_SYSTEM;
++      BASE_MEM_IMPORT_SHARED |
++      (use_local_coherency ? BASE_MEM_COHERENT_LOCAL : BASE_MEM_COHERENT_SYSTEM);
+ 
+    if (kmod_flags & PAN_KMOD_BO_FLAG_GPU_UNCACHED)
+       import_flags |= BASE_MEM_UNCACHED_GPU;
+@@ -2777,11 +2792,18 @@ kbase_kmod_import_dmabuf(struct pan_kmod_dev *dev,
+     * behavior without rebuilding. */
+    const char *clear_env = getenv("PANVK_KBASE_IMPORT_CLEAR");
+    const char *set_env = getenv("PANVK_KBASE_IMPORT_SET");
++   const bool user_override =
++      (clear_env && clear_env[0]) || (set_env && set_env[0]);
+    if (clear_env && clear_env[0])
+       import_flags &= ~strtoull(clear_env, NULL, 0);
+    if (set_env && set_env[0])
+       import_flags |= strtoull(set_env, NULL, 0);
+ 
++   if (use_local_coherency && !user_override) {
++      mesa_logi_once("kbase: non-IO-coherent GPU: dma-buf imports use "
++                     "BASE_MEM_COHERENT_LOCAL");
++   }
++
+    int import_fd = kbase_bo->dmabuf_fd;
+    union kbase_ioctl_mem_import req = {
+       .in = {
+@@ -2890,6 +2912,31 @@ kbase_kmod_import_dmabuf(struct pan_kmod_dev *dev,
+    }
+ 
+    kbase_bo->gpu_va = (uintptr_t)kbase_bo->gpu_mapping;
++
++   /* Safety net for kernels that omit KBASE_GPUPROP_RAW_COHERENCY_MODE
++    * (KBASE_COHERENCY_UNREPORTED) or silently strip BASE_MEM_COHERENT_SYSTEM:
++    * upgrade this freshly mapped BO in place via MEM_FLAGS_CHANGE (before any
++    * GPU use) and latch BASE_MEM_COHERENT_LOCAL for all subsequent imports. */
++   if (!user_override && !(import_flags & BASE_MEM_UNCACHED_GPU) &&
++       (import_flags & BASE_MEM_COHERENT_SYSTEM) &&
++       !(req.out.flags & (BASE_MEM_COHERENT_SYSTEM | BASE_MEM_COHERENT_LOCAL))) {
++      p_atomic_set(&kbase_dev->import_coherent_local, true);
++      struct kbase_ioctl_mem_flags_change fc = {
++         .gpu_va = kbase_bo->gpu_va,
++         .flags = BASE_MEM_COHERENT_LOCAL,
++         .mask = BASE_MEM_COHERENT_LOCAL,
++      };
++      int fc_ret = ioctl(dev->fd, KBASE_IOCTL_MEM_FLAGS_CHANGE, &fc);
++      const int fc_err = fc_ret ? errno : 0;
++      if (fc_ret == 0)
++         req.out.flags |= BASE_MEM_COHERENT_LOCAL;
++      mesa_logw_once("kbase: kernel dropped BASE_MEM_COHERENT_SYSTEM on "
++                     "dma-buf import (coherency mode %u); switching imports "
++                     "to BASE_MEM_COHERENT_LOCAL (flags_change=%s)",
++                     kbase_dev->coherency_mode,
++                     fc_ret == 0 ? "ok" : strerror(fc_err));
++   }
++
+    uint32_t handle = p_atomic_inc_return(&kbase_dev->next_handle);
+    uint32_t flags = kmod_flags;
+    if (external_import)

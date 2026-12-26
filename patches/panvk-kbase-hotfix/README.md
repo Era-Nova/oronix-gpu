@@ -16,4 +16,15 @@ Fixes the `kbase_cpu_sync_wait_one` imported `sync_file` FD leak (~2 FDs/frame o
 
 - **Required `.rodata` markers**: `sync_file duplication failed: %m`, `PANVK_KBASE_DRI3`
 - **Forbidden `.rodata` markers**: `dup() failed: %m`
-- **Retirement criteria**: Switch `rules/channels.json` `panvk/universal.activeRecipe` back to `panvk-zenithblue` once upstream merges PR #66 into `patches/mesa-27/` and publishes verified dual Host (16 KiB) + Guest glibc artifacts.
+
+## `0177-kbase-import-coherent-local-non-coherent-mesa27.patch`
+
+Fixes Mali `GPU_SHAREABILITY_FAULT` (CSF `exception 0x88` → `zink: DEVICE LOST!`, refs `Era-Nova/oronix#12`) on non-IO-coherent Mali GPUs (`coherency_mode == 31 / DRM_PANTHOR_GPU_COHERENCY_NONE`, e.g. Xring O1 Mali-G925, Tensor G3/G4 Mali-G715, and non-IO-coherent JM GPUs).
+
+- **Root cause**: `kbase_kmod_import_dmabuf()` unconditionally passes `BASE_MEM_COHERENT_SYSTEM` (`0x400`) without `BASE_MEM_COHERENT_LOCAL` (`0x800`). On non-IO-coherent GPUs, `mali_kbase` silently strips `0x400`, programming GPU PTEs as Non-Shareable (`SH = 0b00`), which collides in the shared Mali L2 cache with Android `SysVk` / `SurfaceFlinger`'s Inner-Shareable (`SH = 0b11`) mapping of the same `dma-buf`.
+- **Fix**: Requests `BASE_MEM_COHERENT_LOCAL` (`0x800`) directly when `coherency_mode == DRM_PANTHOR_GPU_COHERENCY_NONE` (both CSF and JM), adds a one-shot `KBASE_IOCTL_MEM_FLAGS_CHANGE` upgrade + device latch if a kernel with unreported coherency silently drops `BASE_MEM_COHERENT_SYSTEM`, preserves `PANVK_KBASE_IMPORT_CLEAR`/`SET` overrides, and leaves IO-coherent (`ACE`/`ACE-Lite`) GPUs untouched.
+- **Required `.rodata` marker**: `kbase: non-IO-coherent GPU: dma-buf imports use BASE_MEM_COHERENT_LOCAL`
+
+## Retirement Criteria
+
+Switch `rules/channels.json` `panvk/universal.activeRecipe` back to `panvk-zenithblue` only after upstream merges **both** PR #66 (`sync_file` FD leak) **and** the non-IO-coherent `kbase_kmod_import_dmabuf()` `BASE_MEM_COHERENT_LOCAL` fix into `patches/mesa-27/` and publishes verified dual Host (16 KiB) + Guest glibc artifacts.
