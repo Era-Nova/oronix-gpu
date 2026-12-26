@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "catalogSeq": 3,
+  "catalogSeq": 4,
   "releases": {
     "turnip/710-720-test@v27.0.0-20261225-r3": {
       "channel": "turnip/710-720-test",
@@ -963,7 +963,38 @@
         "size": 8504127,
         "minGlibc": "2.38"
       }
+    },
+    "panvk/universal@panvk-kbase-v27.0.0-oronix.2": {
+      "channel": "panvk/universal",
+      "tag": "panvk-kbase-v27.0.0-oronix.2",
+      "date": "2026-12-26",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.370",
+      "provenance": {
+        "recipeId": "panvk-kbase-hotfix",
+        "kind": "build",
+        "upstreamRepo": "zenithblue-oss/panvk-kbase-android",
+        "upstreamRef": "aaf77dcc926f10330066ac81295b629aa2f79e02",
+        "mesaCommit": "3d8cf514edb55209111fbda3dbc6d6cb48717af0",
+        "releaseTag": "panvk-kbase-v27.0.0-oronix.2"
+      },
+      "host": {
+        "name": "panvk-universal-panvk-kbase-v27.0.0-oronix.2-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/panvk-kbase-v27.0.0-oronix.2/panvk-universal-panvk-kbase-v27.0.0-oronix.2-host.zip",
+        "sha256": "8d40266492446d3d660e0ecc7b1c39563fe4d5804786c76e5b7c59edd19c3cf6",
+        "size": 10057897,
+        "minApi": 28,
+        "needsLibHardware": false
+      },
+      "guest": {
+        "name": "panvk-universal-panvk-kbase-v27.0.0-oronix.2-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/panvk-kbase-v27.0.0-oronix.2/panvk-universal-panvk-kbase-v27.0.0-oronix.2-guest.zip",
+        "sha256": "e2d9b7d7d17ce784e5e600c69e05f042e3969e5f19b8d68859e85062a0369e65",
+        "size": 10590943,
+        "minGlibc": "2.38"
+      }
     }
   },
-  "lastUpdatedAt": "2026-12-26T05:48:05Z"
+  "lastUpdatedAt": "2026-12-26T09:32:29Z"
 }
