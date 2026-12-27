@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "catalogSeq": 7,
-  "generatedAt": "2026-12-26T11:38:26Z",
+  "catalogSeq": 8,
+  "generatedAt": "2026-12-27T09:35:35Z",
   "minHostVersionCode": 27,
   "officialReleasePrefix": "https://github.com/Era-Nova/oronix-gpu/releases/download/",
   "families": {
@@ -472,8 +472,9 @@
         "PANVK_KBASE_DRI3": "1"
       },
       "quirks": [],
-      "latestReleaseId": "panvk/universal@panvk-kbase-v27.0.0-oronix.2",
+      "latestReleaseId": "panvk/universal@panvk-kbase-v27.0.0-oronix.3",
       "releaseIds": [
+        "panvk/universal@panvk-kbase-v27.0.0-oronix.3",
         "panvk/universal@panvk-kbase-v27.0.0-oronix.2",
         "panvk/universal@panvk-kbase-v27.0.0-oronix.1"
       ]
@@ -1211,6 +1212,37 @@
         "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/panvk-kbase-v27.0.0-oronix.2/panvk-universal-panvk-kbase-v27.0.0-oronix.2-guest.zip",
         "sha256": "e2d9b7d7d17ce784e5e600c69e05f042e3969e5f19b8d68859e85062a0369e65",
         "size": 10590943,
+        "minGlibc": "2.38"
+      }
+    },
+    "panvk/universal@panvk-kbase-v27.0.0-oronix.3": {
+      "channel": "panvk/universal",
+      "tag": "panvk-kbase-v27.0.0-oronix.3",
+      "date": "2026-12-27",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.370",
+      "provenance": {
+        "recipeId": "panvk-kbase-hotfix",
+        "kind": "build",
+        "upstreamRepo": "zenithblue-oss/panvk-kbase-android",
+        "upstreamRef": "d0de63ca18d462d42944ab7d0cccc6fb4c5551ac",
+        "mesaCommit": "3d8cf514edb55209111fbda3dbc6d6cb48717af0",
+        "releaseTag": "panvk-kbase-v27.0.0-oronix.3"
+      },
+      "host": {
+        "name": "panvk-universal-panvk-kbase-v27.0.0-oronix.3-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/panvk-kbase-v27.0.0-oronix.3/panvk-universal-panvk-kbase-v27.0.0-oronix.3-host.zip",
+        "sha256": "176c6be9e7f07583d22a7c14372f104f003cf4f17b9da42b52db20aeefa67969",
+        "size": 10137022,
+        "minApi": 28,
+        "needsLibHardware": false
+      },
+      "guest": {
+        "name": "panvk-universal-panvk-kbase-v27.0.0-oronix.3-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/panvk-kbase-v27.0.0-oronix.3/panvk-universal-panvk-kbase-v27.0.0-oronix.3-guest.zip",
+        "sha256": "62d123e428589edfd574bf88cec19f3ec849834fec11ac7edb5fad0163e44a50",
+        "size": 10670916,
         "minGlibc": "2.38"
       }
     },
