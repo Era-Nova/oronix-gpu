@@ -21,13 +21,15 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   ingest:
     name: Ingest, Repack (Spec v1), Verify & Sign Catalog
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -111,3 +113,118 @@ jobs:
           SEQ="$(python3 -c 'import json; print(json.load(open("catalog/v2/index.json"))["catalogSeq"])')"
           git commit -m "chore(catalog): ingest verified GPU drivers (seq=${SEQ})"
           git push
+
+  watch-build-recipes:
+    name: Watch Active Build Recipes for Upstream Updates
+    if: ${{ inputs.dry_run != true && inputs.recipe == '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check upstream releases and tracking PRs for active build recipes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 scripts/watch_build_recipes.py --output-json /tmp/build-watch.json
+
+      - name: Open or update upstream-watch tracking issues
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+
+          doc = json.loads(Path("/tmp/build-watch.json").read_text(encoding="utf-8"))
+          attention = [r for r in doc.get("recipes") or [] if r.get("needs_attention")]
+          if not attention:
+              print("All active build recipes are up to date; no issues to open or update.")
+              raise SystemExit(0)
+
+          subprocess.run(
+              [
+                  "gh",
+                  "label",
+                  "create",
+                  "upstream-watch",
+                  "--color",
+                  "0E8A16",
+                  "--description",
+                  "Upstream release or PR update for active build recipes",
+                  "--force",
+              ],
+              check=False,
+          )
+
+          open_issues = json.loads(
+              subprocess.check_output(
+                  [
+                      "gh",
+                      "issue",
+                      "list",
+                      "--label",
+                      "upstream-watch",
+                      "--state",
+                      "open",
+                      "--json",
+                      "number,title,body,comments",
+                      "--limit",
+                      "30",
+                  ],
+                  text=True,
+              )
+          )
+
+          for rec in attention:
+              recipe_id = rec["recipe_id"]
+              recipe_marker = rec["recipe_marker"]
+              event_marker = rec["event_marker"]
+              title = rec["issue_title"]
+              body = rec["issue_body"]
+
+              body_path = Path(f"/tmp/build-watch-{recipe_id}.md")
+              body_path.write_text(body, encoding="utf-8")
+
+              matched = [
+                  iss
+                  for iss in open_issues
+                  if recipe_marker in str(iss.get("body") or "")
+                  or str(iss.get("title") or "").startswith(f"[Upstream Watch] {recipe_id}:")
+              ]
+              if not matched:
+                  subprocess.run(
+                      [
+                          "gh",
+                          "issue",
+                          "create",
+                          "--label",
+                          "upstream-watch",
+                          "--title",
+                          title,
+                          "--body-file",
+                          str(body_path),
+                      ],
+                      check=True,
+                  )
+              else:
+                  issue = matched[0]
+                  num = str(issue["number"])
+                  seen = [str(issue.get("body") or "")] + [
+                      str(c.get("body") or "") for c in (issue.get("comments") or [])
+                  ]
+                  if any(event_marker in text for text in seen):
+                      print(f"Issue #{num} already records {event_marker}; skipping duplicate comment.")
+                  else:
+                      subprocess.run(["gh", "issue", "edit", num, "--title", title], check=True)
+                      subprocess.run(
+                          ["gh", "issue", "comment", num, "--body-file", str(body_path)],
+                          check=True,
+                      )
+          PY

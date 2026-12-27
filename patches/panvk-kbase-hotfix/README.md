@@ -7,7 +7,7 @@ Local hotfix patches applied by [`.github/workflows/build-mesa-driver.yml`](../.
 | Component | Repository / Ref | Commit SHA |
 | :--- | :--- | :--- |
 | Mesa base | `https://gitlab.freedesktop.org/mesa/mesa.git` (`27.0.0-devel`) | `3d8cf514edb55209111fbda3dbc6d6cb48717af0` |
-| Upstream PanVK repo | `zenithblue-oss/panvk-kbase-android` (`patches/mesa-27/0001..0039`) | `aaf77dcc926f10330066ac81295b629aa2f79e02` |
+| Upstream PanVK repo | `zenithblue-oss/panvk-kbase-android` (`panvk-kbase-v27.0.0`, `patches/mesa-27/0001..0071`, `git-521d5e60aa`) | `d0de63ca18d462d42944ab7d0cccc6fb4c5551ac` |
 | Upstream PR #66 source | `zenithblue-oss/panvk-kbase-android#66` | `85fdbf10302afc24866c743a1bff5a6f66b10e2d` |
 
 ## `0176-kbase-close-imported-sync-files-mesa27.patch`

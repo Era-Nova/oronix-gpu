@@ -31,7 +31,7 @@ The standalone, **100% non-Nix** GPU driver registry, verification pipeline, and
 | [patches/](patches/) | Scoped Mesa patchsets for `build` recipes (`panvk-kbase-hotfix`, `turnip-mesa-fallback`) |
 | [state/](state/) | Append-only mirrored `releases.json` ledger and failed-tag `quarantine.json` |
 | [catalog/v2/](catalog/v2/) | Generated `index.json` (+ detached `index.json.sig` in CI) and compact offline `rules-seed.json` |
-| [scripts/](scripts/) | Pure Python 3 stdlib tooling (`verify_driver.py`, `repack_driver.py`, `ingest.py`, `build_catalog.py`, `match_device.py`, `register_release.py`, `sign_catalog.py`) |
+| [scripts/](scripts/) | Pure Python 3 stdlib tooling (`verify_driver.py`, `repack_driver.py`, `ingest.py`, `watch_build_recipes.py`, `build_catalog.py`, `match_device.py`, `register_release.py`, `sign_catalog.py`) |
 | [tests/](tests/) | Unit tests, synthetic ELF64 test builder, and 22+ golden device matching fixtures (`tests/device_fixtures.json`) |
 | [keys/README.md](keys/README.md) | ECDSA P-256 signing key provisioning and rotation guide |
 

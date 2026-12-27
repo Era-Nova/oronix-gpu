@@ -16,7 +16,7 @@
     "mesaRepo": "https://gitlab.freedesktop.org/mesa/mesa.git",
     "mesaCommit": "3d8cf514edb55209111fbda3dbc6d6cb48717af0",
     "upstreamRepo": "zenithblue-oss/panvk-kbase-android",
-    "upstreamRef": "aaf77dcc926f10330066ac81295b629aa2f79e02",
+    "upstreamRef": "d0de63ca18d462d42944ab7d0cccc6fb4c5551ac",
     "upstreamPatchDir": "patches/mesa-27",
     "androidApi": 29,
     "localPatches": [
@@ -24,7 +24,7 @@
       "patches/panvk-kbase-hotfix/0177-kbase-import-coherent-local-non-coherent-mesa27.patch"
     ],
     "trackingPr": 66,
-    "defaultReleaseTag": "panvk-kbase-v27.0.0-oronix.2"
+    "defaultReleaseTag": "panvk-kbase-v27.0.0-oronix.3"
   },
   "verify": {
     "maxGlibcVersion": "2.38",
