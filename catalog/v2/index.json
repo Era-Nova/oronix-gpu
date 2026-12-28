@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "catalogSeq": 9,
-  "generatedAt": "2026-12-27T11:00:18Z",
+  "catalogSeq": 10,
+  "generatedAt": "2026-12-28T12:53:33Z",
   "minHostVersionCode": 27,
   "officialReleasePrefix": "https://github.com/Era-Nova/oronix-gpu/releases/download/",
   "families": {
@@ -77,14 +77,14 @@
       ],
       "guestEnv": {},
       "quirks": [],
-      "latestReleaseId": "turnip/standard@v27.0.0-20261227-r2",
+      "latestReleaseId": "turnip/standard@v27.0.0-20261228-r3",
       "releaseIds": [
+        "turnip/standard@v27.0.0-20261228-r3",
+        "turnip/standard@v27.0.0-20261228-r2",
+        "turnip/standard@v27.0.0-20261228",
+        "turnip/standard@v27.0.0-20261227-r3",
         "turnip/standard@v27.0.0-20261227-r2",
-        "turnip/standard@v27.0.0-20261227",
-        "turnip/standard@v27.0.0-20261226-r2",
-        "turnip/standard@v27.0.0-20261226",
-        "turnip/standard@v27.0.0-20261225-r3",
-        "turnip/standard@v27.0.0-20261225-r2"
+        "turnip/standard@v27.0.0-20261227"
       ]
     },
     "turnip/a8xx": {
@@ -111,14 +111,14 @@
       ],
       "guestEnv": {},
       "quirks": [],
-      "latestReleaseId": "turnip/a8xx@v27.0.0-20261227-r2",
+      "latestReleaseId": "turnip/a8xx@v27.0.0-20261228-r3",
       "releaseIds": [
+        "turnip/a8xx@v27.0.0-20261228-r3",
+        "turnip/a8xx@v27.0.0-20261228-r2",
+        "turnip/a8xx@v27.0.0-20261227-r3",
         "turnip/a8xx@v27.0.0-20261227-r2",
         "turnip/a8xx@v27.0.0-20261227",
-        "turnip/a8xx@v27.0.0-20261226-r2",
-        "turnip/a8xx@v27.0.0-20261226",
-        "turnip/a8xx@v27.0.0-20261225-r3",
-        "turnip/a8xx@v27.0.0-20261225-r2"
+        "turnip/a8xx@v27.0.0-20261226-r2"
       ]
     },
     "turnip/banners-aio": {
@@ -145,14 +145,14 @@
       ],
       "guestEnv": {},
       "quirks": [],
-      "latestReleaseId": "turnip/banners-aio@v27.0.0-20261227-r2",
+      "latestReleaseId": "turnip/banners-aio@v27.0.0-20261228-r3",
       "releaseIds": [
+        "turnip/banners-aio@v27.0.0-20261228-r3",
+        "turnip/banners-aio@v27.0.0-20261228-r2",
+        "turnip/banners-aio@v27.0.0-20261227-r3",
         "turnip/banners-aio@v27.0.0-20261227-r2",
         "turnip/banners-aio@v27.0.0-20261227",
-        "turnip/banners-aio@v27.0.0-20261226-r2",
-        "turnip/banners-aio@v27.0.0-20261226",
-        "turnip/banners-aio@v27.0.0-20261225-r3",
-        "turnip/banners-aio@v27.0.0-20261225-r2"
+        "turnip/banners-aio@v27.0.0-20261226-r2"
       ]
     },
     "turnip/8g2-oneui": {
@@ -180,14 +180,14 @@
       ],
       "guestEnv": {},
       "quirks": [],
-      "latestReleaseId": "turnip/8g2-oneui@v27.0.0-20261227-r2",
+      "latestReleaseId": "turnip/8g2-oneui@v27.0.0-20261228-r3",
       "releaseIds": [
+        "turnip/8g2-oneui@v27.0.0-20261228-r3",
+        "turnip/8g2-oneui@v27.0.0-20261228-r2",
+        "turnip/8g2-oneui@v27.0.0-20261228",
+        "turnip/8g2-oneui@v27.0.0-20261227-r3",
         "turnip/8g2-oneui@v27.0.0-20261227-r2",
-        "turnip/8g2-oneui@v27.0.0-20261227",
-        "turnip/8g2-oneui@v27.0.0-20261226-r2",
-        "turnip/8g2-oneui@v27.0.0-20261226",
-        "turnip/8g2-oneui@v27.0.0-20261225-r3",
-        "turnip/8g2-oneui@v27.0.0-20261225-r2"
+        "turnip/8g2-oneui@v27.0.0-20261227"
       ]
     },
     "turnip/710-720-test": {
@@ -214,14 +214,14 @@
       ],
       "guestEnv": {},
       "quirks": [],
-      "latestReleaseId": "turnip/710-720-test@v27.0.0-20261227-r2",
+      "latestReleaseId": "turnip/710-720-test@v27.0.0-20261228-r3",
       "releaseIds": [
+        "turnip/710-720-test@v27.0.0-20261228-r3",
+        "turnip/710-720-test@v27.0.0-20261228-r2",
+        "turnip/710-720-test@v27.0.0-20261228",
+        "turnip/710-720-test@v27.0.0-20261227-r3",
         "turnip/710-720-test@v27.0.0-20261227-r2",
-        "turnip/710-720-test@v27.0.0-20261227",
-        "turnip/710-720-test@v27.0.0-20261226-r2",
-        "turnip/710-720-test@v27.0.0-20261226",
-        "turnip/710-720-test@v27.0.0-20261225-r3",
-        "turnip/710-720-test@v27.0.0-20261225-r2"
+        "turnip/710-720-test@v27.0.0-20261227"
       ]
     },
     "turnip/mrpurple": {
@@ -1246,126 +1246,6 @@
         "minGlibc": "2.38"
       }
     },
-    "turnip/710-720-test@v27.0.0-20261225-r2": {
-      "channel": "turnip/710-720-test",
-      "tag": "v27.0.0-20261225-r2",
-      "date": "2026-12-25",
-      "status": "available",
-      "minHostVersionCode": 27,
-      "vulkanApiVersion": "1.4.370",
-      "provenance": {
-        "recipeId": "turnip-banner",
-        "kind": "ingest",
-        "upstreamRepo": "The412Banner/Banners-Turnip",
-        "upstreamTag": "v27.0.0-20261225-r2",
-        "releaseTag": "turnip-banner-v27.0.0-20261225-r2"
-      },
-      "host": {
-        "name": "turnip-710-720-test-v27.0.0-20261225-r2-host.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261225-r2/turnip-710-720-test-v27.0.0-20261225-r2-host.zip",
-        "sha256": "f11f647106c6fce1c92a5fb4c20655533fe9c71602d3acc0f65a0e768891b84b",
-        "size": 2643748,
-        "minApi": 30,
-        "needsLibHardware": true
-      },
-      "guest": {
-        "name": "turnip-710-720-test-v27.0.0-20261225-r2-guest.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261225-r2/turnip-710-720-test-v27.0.0-20261225-r2-guest.zip",
-        "sha256": "96df44a10d214e026e8b1f3690090bc93c4140ba0b3007dc633dc098f084c989",
-        "size": 3223434,
-        "minGlibc": "2.38"
-      }
-    },
-    "turnip/710-720-test@v27.0.0-20261225-r3": {
-      "channel": "turnip/710-720-test",
-      "tag": "v27.0.0-20261225-r3",
-      "date": "2026-12-25",
-      "status": "available",
-      "minHostVersionCode": 27,
-      "vulkanApiVersion": "1.4.370",
-      "provenance": {
-        "recipeId": "turnip-banner",
-        "kind": "ingest",
-        "upstreamRepo": "The412Banner/Banners-Turnip",
-        "upstreamTag": "v27.0.0-20261225-r3",
-        "releaseTag": "turnip-banner-v27.0.0-20261225-r3"
-      },
-      "host": {
-        "name": "turnip-710-720-test-v27.0.0-20261225-r3-host.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261225-r3/turnip-710-720-test-v27.0.0-20261225-r3-host.zip",
-        "sha256": "36080a3e240c8d7bf069288a03de9e066475954af3a7ad33eb473cdd26042aa5",
-        "size": 2643707,
-        "minApi": 30,
-        "needsLibHardware": true
-      },
-      "guest": {
-        "name": "turnip-710-720-test-v27.0.0-20261225-r3-guest.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261225-r3/turnip-710-720-test-v27.0.0-20261225-r3-guest.zip",
-        "sha256": "e5e403f066eb4152ef30dcd798419af1a4c401781a53a85621198ef2bbf9fcb0",
-        "size": 3223434,
-        "minGlibc": "2.38"
-      }
-    },
-    "turnip/710-720-test@v27.0.0-20261226": {
-      "channel": "turnip/710-720-test",
-      "tag": "v27.0.0-20261226",
-      "date": "2026-12-26",
-      "status": "available",
-      "minHostVersionCode": 27,
-      "vulkanApiVersion": "1.4.370",
-      "provenance": {
-        "recipeId": "turnip-banner",
-        "kind": "ingest",
-        "upstreamRepo": "The412Banner/Banners-Turnip",
-        "upstreamTag": "v27.0.0-20261226",
-        "releaseTag": "turnip-banner-v27.0.0-20261226"
-      },
-      "host": {
-        "name": "turnip-710-720-test-v27.0.0-20261226-host.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261226/turnip-710-720-test-v27.0.0-20261226-host.zip",
-        "sha256": "c960ce6963ba4cd06ce41a36dc4ca8625d2f28b95497a6892441fb8714e284ce",
-        "size": 2643679,
-        "minApi": 30,
-        "needsLibHardware": true
-      },
-      "guest": {
-        "name": "turnip-710-720-test-v27.0.0-20261226-guest.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261226/turnip-710-720-test-v27.0.0-20261226-guest.zip",
-        "sha256": "6016461a3d75d045ea747b35c83a5cbaca5e9ab5374d5da6dbd47b0ec76abbb5",
-        "size": 3223447,
-        "minGlibc": "2.38"
-      }
-    },
-    "turnip/710-720-test@v27.0.0-20261226-r2": {
-      "channel": "turnip/710-720-test",
-      "tag": "v27.0.0-20261226-r2",
-      "date": "2026-12-26",
-      "status": "available",
-      "minHostVersionCode": 27,
-      "vulkanApiVersion": "1.4.370",
-      "provenance": {
-        "recipeId": "turnip-banner",
-        "kind": "ingest",
-        "upstreamRepo": "The412Banner/Banners-Turnip",
-        "upstreamTag": "v27.0.0-20261226-r2",
-        "releaseTag": "turnip-banner-v27.0.0-20261226-r2"
-      },
-      "host": {
-        "name": "turnip-710-720-test-v27.0.0-20261226-r2-host.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261226-r2/turnip-710-720-test-v27.0.0-20261226-r2-host.zip",
-        "sha256": "6a33e58e32e71af9b66d1cba806fac5d21ed49645050752b48d24e4041441810",
-        "size": 2643730,
-        "minApi": 30,
-        "needsLibHardware": true
-      },
-      "guest": {
-        "name": "turnip-710-720-test-v27.0.0-20261226-r2-guest.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261226-r2/turnip-710-720-test-v27.0.0-20261226-r2-guest.zip",
-        "sha256": "2e199dde71d0be624719ba347d3657b9c4d291e330368d92c82ecdb4ffc19201",
-        "size": 3223434,
-        "minGlibc": "2.38"
-      }
-    },
     "turnip/710-720-test@v27.0.0-20261227": {
       "channel": "turnip/710-720-test",
       "tag": "v27.0.0-20261227",
@@ -1426,10 +1306,10 @@
         "minGlibc": "2.38"
       }
     },
-    "turnip/8g2-oneui@v27.0.0-20261225-r2": {
-      "channel": "turnip/8g2-oneui",
-      "tag": "v27.0.0-20261225-r2",
-      "date": "2026-12-25",
+    "turnip/710-720-test@v27.0.0-20261227-r3": {
+      "channel": "turnip/710-720-test",
+      "tag": "v27.0.0-20261227-r3",
+      "date": "2026-12-27",
       "status": "available",
       "minHostVersionCode": 27,
       "vulkanApiVersion": "1.4.370",
@@ -1437,29 +1317,29 @@
         "recipeId": "turnip-banner",
         "kind": "ingest",
         "upstreamRepo": "The412Banner/Banners-Turnip",
-        "upstreamTag": "v27.0.0-20261225-r2",
-        "releaseTag": "turnip-banner-v27.0.0-20261225-r2"
+        "upstreamTag": "v27.0.0-20261227-r3",
+        "releaseTag": "turnip-banner-v27.0.0-20261227-r3"
       },
       "host": {
-        "name": "turnip-8g2-oneui-v27.0.0-20261225-r2-host.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261225-r2/turnip-8g2-oneui-v27.0.0-20261225-r2-host.zip",
-        "sha256": "466cdea99499b881121fd9040fef76d1cc6cb18c13bdc1f50805e36429535c02",
-        "size": 2643876,
+        "name": "turnip-710-720-test-v27.0.0-20261227-r3-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261227-r3/turnip-710-720-test-v27.0.0-20261227-r3-host.zip",
+        "sha256": "356b86f6b018dda2732c08dfe7f99d6ddc5ac6f527bce64517a6fadd1c8816e1",
+        "size": 2643605,
         "minApi": 30,
         "needsLibHardware": true
       },
       "guest": {
-        "name": "turnip-8g2-oneui-v27.0.0-20261225-r2-guest.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261225-r2/turnip-8g2-oneui-v27.0.0-20261225-r2-guest.zip",
-        "sha256": "3184aa9b8a258353caf71040b423aa355306b5c3c2ed1df6390ce70108faadbe",
-        "size": 3223348,
+        "name": "turnip-710-720-test-v27.0.0-20261227-r3-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261227-r3/turnip-710-720-test-v27.0.0-20261227-r3-guest.zip",
+        "sha256": "093c6fedd5db033b38bcb95dec85719d2c982957dc1b74525b7a8ba1c49a3b50",
+        "size": 3223881,
         "minGlibc": "2.38"
       }
     },
-    "turnip/8g2-oneui@v27.0.0-20261225-r3": {
-      "channel": "turnip/8g2-oneui",
-      "tag": "v27.0.0-20261225-r3",
-      "date": "2026-12-25",
+    "turnip/710-720-test@v27.0.0-20261228": {
+      "channel": "turnip/710-720-test",
+      "tag": "v27.0.0-20261228",
+      "date": "2026-12-28",
       "status": "available",
       "minHostVersionCode": 27,
       "vulkanApiVersion": "1.4.370",
@@ -1467,29 +1347,29 @@
         "recipeId": "turnip-banner",
         "kind": "ingest",
         "upstreamRepo": "The412Banner/Banners-Turnip",
-        "upstreamTag": "v27.0.0-20261225-r3",
-        "releaseTag": "turnip-banner-v27.0.0-20261225-r3"
+        "upstreamTag": "v27.0.0-20261228",
+        "releaseTag": "turnip-banner-v27.0.0-20261228"
       },
       "host": {
-        "name": "turnip-8g2-oneui-v27.0.0-20261225-r3-host.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261225-r3/turnip-8g2-oneui-v27.0.0-20261225-r3-host.zip",
-        "sha256": "0f433a4e8be99b4b4b167cab671e1ae87611d18b8a8d939afdcfd642c5bffe66",
-        "size": 2643862,
+        "name": "turnip-710-720-test-v27.0.0-20261228-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228/turnip-710-720-test-v27.0.0-20261228-host.zip",
+        "sha256": "72a14fd5202f5a3bf92e124c536a74cb502a236b8bd1d79779ed9d2161fc7a2c",
+        "size": 2644233,
         "minApi": 30,
         "needsLibHardware": true
       },
       "guest": {
-        "name": "turnip-8g2-oneui-v27.0.0-20261225-r3-guest.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261225-r3/turnip-8g2-oneui-v27.0.0-20261225-r3-guest.zip",
-        "sha256": "90605ae44d102ab5a4b496ed38bb1e3a72e3bda6ece0e18063ef4705c1c2359e",
-        "size": 3223352,
+        "name": "turnip-710-720-test-v27.0.0-20261228-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228/turnip-710-720-test-v27.0.0-20261228-guest.zip",
+        "sha256": "2b0273a49ace279db26ee8b2394f75cbdcc2c9c3570897b96e0f59a9bfe1e282",
+        "size": 3223794,
         "minGlibc": "2.38"
       }
     },
-    "turnip/8g2-oneui@v27.0.0-20261226": {
-      "channel": "turnip/8g2-oneui",
-      "tag": "v27.0.0-20261226",
-      "date": "2026-12-26",
+    "turnip/710-720-test@v27.0.0-20261228-r2": {
+      "channel": "turnip/710-720-test",
+      "tag": "v27.0.0-20261228-r2",
+      "date": "2026-12-28",
       "status": "available",
       "minHostVersionCode": 27,
       "vulkanApiVersion": "1.4.370",
@@ -1497,29 +1377,29 @@
         "recipeId": "turnip-banner",
         "kind": "ingest",
         "upstreamRepo": "The412Banner/Banners-Turnip",
-        "upstreamTag": "v27.0.0-20261226",
-        "releaseTag": "turnip-banner-v27.0.0-20261226"
+        "upstreamTag": "v27.0.0-20261228-r2",
+        "releaseTag": "turnip-banner-v27.0.0-20261228-r2"
       },
       "host": {
-        "name": "turnip-8g2-oneui-v27.0.0-20261226-host.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261226/turnip-8g2-oneui-v27.0.0-20261226-host.zip",
-        "sha256": "bc8a81b4052efd11356126f73bee7d70df4ac8a3e86102f12e5e207d8acc32db",
-        "size": 2643832,
+        "name": "turnip-710-720-test-v27.0.0-20261228-r2-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228-r2/turnip-710-720-test-v27.0.0-20261228-r2-host.zip",
+        "sha256": "aa836692120a2a593689acb3434bdfcc107141fbb0ffbed62629f623f950faac",
+        "size": 2644199,
         "minApi": 30,
         "needsLibHardware": true
       },
       "guest": {
-        "name": "turnip-8g2-oneui-v27.0.0-20261226-guest.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261226/turnip-8g2-oneui-v27.0.0-20261226-guest.zip",
-        "sha256": "28516881dd5d18943e51c4c1c0c3512e3ea3fc09d2a65691cea9554c19a9b2c4",
-        "size": 3223349,
+        "name": "turnip-710-720-test-v27.0.0-20261228-r2-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228-r2/turnip-710-720-test-v27.0.0-20261228-r2-guest.zip",
+        "sha256": "368c0808991fc7c03a7410553f65fb71b137d3ec83efa38356c31521b15da669",
+        "size": 3223796,
         "minGlibc": "2.38"
       }
     },
-    "turnip/8g2-oneui@v27.0.0-20261226-r2": {
-      "channel": "turnip/8g2-oneui",
-      "tag": "v27.0.0-20261226-r2",
-      "date": "2026-12-26",
+    "turnip/710-720-test@v27.0.0-20261228-r3": {
+      "channel": "turnip/710-720-test",
+      "tag": "v27.0.0-20261228-r3",
+      "date": "2026-12-28",
       "status": "available",
       "minHostVersionCode": 27,
       "vulkanApiVersion": "1.4.370",
@@ -1527,22 +1407,22 @@
         "recipeId": "turnip-banner",
         "kind": "ingest",
         "upstreamRepo": "The412Banner/Banners-Turnip",
-        "upstreamTag": "v27.0.0-20261226-r2",
-        "releaseTag": "turnip-banner-v27.0.0-20261226-r2"
+        "upstreamTag": "v27.0.0-20261228-r3",
+        "releaseTag": "turnip-banner-v27.0.0-20261228-r3"
       },
       "host": {
-        "name": "turnip-8g2-oneui-v27.0.0-20261226-r2-host.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261226-r2/turnip-8g2-oneui-v27.0.0-20261226-r2-host.zip",
-        "sha256": "36025967b7031d9ffcc0411a90a1643fb0a17f8f3b31caca7197499f65862f7d",
-        "size": 2643811,
+        "name": "turnip-710-720-test-v27.0.0-20261228-r3-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228-r3/turnip-710-720-test-v27.0.0-20261228-r3-host.zip",
+        "sha256": "5f6292809cbaab5a31443daf65f7d5555de9f86a852c87361741f6643daa3529",
+        "size": 2644199,
         "minApi": 30,
         "needsLibHardware": true
       },
       "guest": {
-        "name": "turnip-8g2-oneui-v27.0.0-20261226-r2-guest.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261226-r2/turnip-8g2-oneui-v27.0.0-20261226-r2-guest.zip",
-        "sha256": "c3e379e7addd5c96304236f4d41979937f876fe98b967fb12e78c786ea53ab19",
-        "size": 3223350,
+        "name": "turnip-710-720-test-v27.0.0-20261228-r3-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228-r3/turnip-710-720-test-v27.0.0-20261228-r3-guest.zip",
+        "sha256": "93588d8e3038d3c94ad4438c460393776733ab05b385dbb6c9a6da75fc70a6d9",
+        "size": 3223793,
         "minGlibc": "2.38"
       }
     },
@@ -1606,10 +1486,10 @@
         "minGlibc": "2.38"
       }
     },
-    "turnip/a8xx@v27.0.0-20261225-r2": {
-      "channel": "turnip/a8xx",
-      "tag": "v27.0.0-20261225-r2",
-      "date": "2026-12-25",
+    "turnip/8g2-oneui@v27.0.0-20261227-r3": {
+      "channel": "turnip/8g2-oneui",
+      "tag": "v27.0.0-20261227-r3",
+      "date": "2026-12-27",
       "status": "available",
       "minHostVersionCode": 27,
       "vulkanApiVersion": "1.4.370",
@@ -1617,29 +1497,29 @@
         "recipeId": "turnip-banner",
         "kind": "ingest",
         "upstreamRepo": "The412Banner/Banners-Turnip",
-        "upstreamTag": "v27.0.0-20261225-r2",
-        "releaseTag": "turnip-banner-v27.0.0-20261225-r2"
+        "upstreamTag": "v27.0.0-20261227-r3",
+        "releaseTag": "turnip-banner-v27.0.0-20261227-r3"
       },
       "host": {
-        "name": "turnip-a8xx-v27.0.0-20261225-r2-host.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261225-r2/turnip-a8xx-v27.0.0-20261225-r2-host.zip",
-        "sha256": "ace76ed6562cdd80daf89e8bcdd1b926b378a1ad92e1122b0816d8fc8071f0bb",
-        "size": 2701897,
+        "name": "turnip-8g2-oneui-v27.0.0-20261227-r3-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261227-r3/turnip-8g2-oneui-v27.0.0-20261227-r3-host.zip",
+        "sha256": "e430f906015dff868cb5a0e23b57444c4f91149a73c5a8de0ae91241340d9370",
+        "size": 2643650,
         "minApi": 30,
         "needsLibHardware": true
       },
       "guest": {
-        "name": "turnip-a8xx-v27.0.0-20261225-r2-guest.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261225-r2/turnip-a8xx-v27.0.0-20261225-r2-guest.zip",
-        "sha256": "6ba9343108da008220d5ffe239c9ac5b3a4d64f5d6a66b384c6562c379059456",
-        "size": 3309044,
+        "name": "turnip-8g2-oneui-v27.0.0-20261227-r3-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261227-r3/turnip-8g2-oneui-v27.0.0-20261227-r3-guest.zip",
+        "sha256": "ca39b2c5d5fb1071c54395309570f64191e4deb5f9514f95eb7bec103f284f01",
+        "size": 3223777,
         "minGlibc": "2.38"
       }
     },
-    "turnip/a8xx@v27.0.0-20261225-r3": {
-      "channel": "turnip/a8xx",
-      "tag": "v27.0.0-20261225-r3",
-      "date": "2026-12-25",
+    "turnip/8g2-oneui@v27.0.0-20261228": {
+      "channel": "turnip/8g2-oneui",
+      "tag": "v27.0.0-20261228",
+      "date": "2026-12-28",
       "status": "available",
       "minHostVersionCode": 27,
       "vulkanApiVersion": "1.4.370",
@@ -1647,29 +1527,29 @@
         "recipeId": "turnip-banner",
         "kind": "ingest",
         "upstreamRepo": "The412Banner/Banners-Turnip",
-        "upstreamTag": "v27.0.0-20261225-r3",
-        "releaseTag": "turnip-banner-v27.0.0-20261225-r3"
+        "upstreamTag": "v27.0.0-20261228",
+        "releaseTag": "turnip-banner-v27.0.0-20261228"
       },
       "host": {
-        "name": "turnip-a8xx-v27.0.0-20261225-r3-host.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261225-r3/turnip-a8xx-v27.0.0-20261225-r3-host.zip",
-        "sha256": "50c56c1c1b7409df8b4148bc5605cfc14284f489aaeef17895a5e256f664722e",
-        "size": 2701889,
+        "name": "turnip-8g2-oneui-v27.0.0-20261228-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228/turnip-8g2-oneui-v27.0.0-20261228-host.zip",
+        "sha256": "3cd3d6fc966cc2b1a7dc53381326932feb14b6df1c73033e0c7d5b8f6b7c9690",
+        "size": 2644486,
         "minApi": 30,
         "needsLibHardware": true
       },
       "guest": {
-        "name": "turnip-a8xx-v27.0.0-20261225-r3-guest.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261225-r3/turnip-a8xx-v27.0.0-20261225-r3-guest.zip",
-        "sha256": "f8815e25a4962d26d8a8b0c053c1282431509ed6d01a613a746caafff607f97a",
-        "size": 3309046,
+        "name": "turnip-8g2-oneui-v27.0.0-20261228-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228/turnip-8g2-oneui-v27.0.0-20261228-guest.zip",
+        "sha256": "a58042bb497bbcc2b93c530a5f9cc878dacc6745b7a8e974c505967212cf2ece",
+        "size": 3223778,
         "minGlibc": "2.38"
       }
     },
-    "turnip/a8xx@v27.0.0-20261226": {
-      "channel": "turnip/a8xx",
-      "tag": "v27.0.0-20261226",
-      "date": "2026-12-26",
+    "turnip/8g2-oneui@v27.0.0-20261228-r2": {
+      "channel": "turnip/8g2-oneui",
+      "tag": "v27.0.0-20261228-r2",
+      "date": "2026-12-28",
       "status": "available",
       "minHostVersionCode": 27,
       "vulkanApiVersion": "1.4.370",
@@ -1677,22 +1557,52 @@
         "recipeId": "turnip-banner",
         "kind": "ingest",
         "upstreamRepo": "The412Banner/Banners-Turnip",
-        "upstreamTag": "v27.0.0-20261226",
-        "releaseTag": "turnip-banner-v27.0.0-20261226"
+        "upstreamTag": "v27.0.0-20261228-r2",
+        "releaseTag": "turnip-banner-v27.0.0-20261228-r2"
       },
       "host": {
-        "name": "turnip-a8xx-v27.0.0-20261226-host.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261226/turnip-a8xx-v27.0.0-20261226-host.zip",
-        "sha256": "5fd490bfe324807f8c72478a4150507d0ccbe0c382f6f61bd3e301daf05a23c4",
-        "size": 2701898,
+        "name": "turnip-8g2-oneui-v27.0.0-20261228-r2-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228-r2/turnip-8g2-oneui-v27.0.0-20261228-r2-host.zip",
+        "sha256": "f418a4c436ac2702b2da6570303fb21842a8aebaf1e1518e8eed44bdc0bfe05a",
+        "size": 2644450,
         "minApi": 30,
         "needsLibHardware": true
       },
       "guest": {
-        "name": "turnip-a8xx-v27.0.0-20261226-guest.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261226/turnip-a8xx-v27.0.0-20261226-guest.zip",
-        "sha256": "4694a291d71fb6f782428898aa693da6c170bf39e0f4747d508eb41a622d3877",
-        "size": 3309040,
+        "name": "turnip-8g2-oneui-v27.0.0-20261228-r2-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228-r2/turnip-8g2-oneui-v27.0.0-20261228-r2-guest.zip",
+        "sha256": "9ac23a0aa8328a61dcd422c58e02049b9758037203dd461634a8f72e36518b30",
+        "size": 3223782,
+        "minGlibc": "2.38"
+      }
+    },
+    "turnip/8g2-oneui@v27.0.0-20261228-r3": {
+      "channel": "turnip/8g2-oneui",
+      "tag": "v27.0.0-20261228-r3",
+      "date": "2026-12-28",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.370",
+      "provenance": {
+        "recipeId": "turnip-banner",
+        "kind": "ingest",
+        "upstreamRepo": "The412Banner/Banners-Turnip",
+        "upstreamTag": "v27.0.0-20261228-r3",
+        "releaseTag": "turnip-banner-v27.0.0-20261228-r3"
+      },
+      "host": {
+        "name": "turnip-8g2-oneui-v27.0.0-20261228-r3-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228-r3/turnip-8g2-oneui-v27.0.0-20261228-r3-host.zip",
+        "sha256": "6f3d68855dd948e2e63470b594e5f5b7ce189fe59c07e8c6d838de68d6f1fff6",
+        "size": 2644451,
+        "minApi": 30,
+        "needsLibHardware": true
+      },
+      "guest": {
+        "name": "turnip-8g2-oneui-v27.0.0-20261228-r3-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228-r3/turnip-8g2-oneui-v27.0.0-20261228-r3-guest.zip",
+        "sha256": "293b4dac20054e7c91849e6b2856211b4daff31961763db022ed42800516afbb",
+        "size": 3223781,
         "minGlibc": "2.38"
       }
     },
@@ -1786,10 +1696,10 @@
         "minGlibc": "2.38"
       }
     },
-    "turnip/banners-aio@v27.0.0-20261225-r2": {
-      "channel": "turnip/banners-aio",
-      "tag": "v27.0.0-20261225-r2",
-      "date": "2026-12-25",
+    "turnip/a8xx@v27.0.0-20261227-r3": {
+      "channel": "turnip/a8xx",
+      "tag": "v27.0.0-20261227-r3",
+      "date": "2026-12-27",
       "status": "available",
       "minHostVersionCode": 27,
       "vulkanApiVersion": "1.4.370",
@@ -1797,29 +1707,29 @@
         "recipeId": "turnip-banner",
         "kind": "ingest",
         "upstreamRepo": "The412Banner/Banners-Turnip",
-        "upstreamTag": "v27.0.0-20261225-r2",
-        "releaseTag": "turnip-banner-v27.0.0-20261225-r2"
+        "upstreamTag": "v27.0.0-20261227-r3",
+        "releaseTag": "turnip-banner-v27.0.0-20261227-r3"
       },
       "host": {
-        "name": "turnip-banners-aio-v27.0.0-20261225-r2-host.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261225-r2/turnip-banners-aio-v27.0.0-20261225-r2-host.zip",
-        "sha256": "291fe9d606ddb897b8d576f62a0d8871b2f70385f339ba10a759399d6b4f333f",
-        "size": 2715346,
+        "name": "turnip-a8xx-v27.0.0-20261227-r3-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261227-r3/turnip-a8xx-v27.0.0-20261227-r3-host.zip",
+        "sha256": "4bab712ae9140787ca4c7d8cd6efcefa0ed31e07203f406add0cfb157ea0fc3d",
+        "size": 2701298,
         "minApi": 30,
         "needsLibHardware": true
       },
       "guest": {
-        "name": "turnip-banners-aio-v27.0.0-20261225-r2-guest.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261225-r2/turnip-banners-aio-v27.0.0-20261225-r2-guest.zip",
-        "sha256": "d10b6f34facc0a73ba14cfc6bf276c1453cd413c5344dd2b65911a1992a61b4f",
-        "size": 3328508,
+        "name": "turnip-a8xx-v27.0.0-20261227-r3-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261227-r3/turnip-a8xx-v27.0.0-20261227-r3-guest.zip",
+        "sha256": "f9db067c98484f5cfa53bea30d495d207049579420ef077bf3b9e779727f1f0d",
+        "size": 3314281,
         "minGlibc": "2.38"
       }
     },
-    "turnip/banners-aio@v27.0.0-20261225-r3": {
-      "channel": "turnip/banners-aio",
-      "tag": "v27.0.0-20261225-r3",
-      "date": "2026-12-25",
+    "turnip/a8xx@v27.0.0-20261228-r2": {
+      "channel": "turnip/a8xx",
+      "tag": "v27.0.0-20261228-r2",
+      "date": "2026-12-28",
       "status": "available",
       "minHostVersionCode": 27,
       "vulkanApiVersion": "1.4.370",
@@ -1827,29 +1737,29 @@
         "recipeId": "turnip-banner",
         "kind": "ingest",
         "upstreamRepo": "The412Banner/Banners-Turnip",
-        "upstreamTag": "v27.0.0-20261225-r3",
-        "releaseTag": "turnip-banner-v27.0.0-20261225-r3"
+        "upstreamTag": "v27.0.0-20261228-r2",
+        "releaseTag": "turnip-banner-v27.0.0-20261228-r2"
       },
       "host": {
-        "name": "turnip-banners-aio-v27.0.0-20261225-r3-host.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261225-r3/turnip-banners-aio-v27.0.0-20261225-r3-host.zip",
-        "sha256": "b52e002686a0ee5e498c8b0421703aadcb4c52fb3991e8e8dc2f2338ad8a38ee",
-        "size": 2715348,
+        "name": "turnip-a8xx-v27.0.0-20261228-r2-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228-r2/turnip-a8xx-v27.0.0-20261228-r2-host.zip",
+        "sha256": "05b97f321346a5692751b9de14e09436871c73e34e5d407e4cf313edb42ee393",
+        "size": 2702445,
         "minApi": 30,
         "needsLibHardware": true
       },
       "guest": {
-        "name": "turnip-banners-aio-v27.0.0-20261225-r3-guest.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261225-r3/turnip-banners-aio-v27.0.0-20261225-r3-guest.zip",
-        "sha256": "79418241b063e180f1fa77b5c3d144cf4d41890ac2d1401101beecb0a5b45be9",
-        "size": 3328507,
+        "name": "turnip-a8xx-v27.0.0-20261228-r2-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228-r2/turnip-a8xx-v27.0.0-20261228-r2-guest.zip",
+        "sha256": "eb299ae82a2f48f4d934a8742267cec7d3c453611a39891cc0694c3b17b1593c",
+        "size": 3314632,
         "minGlibc": "2.38"
       }
     },
-    "turnip/banners-aio@v27.0.0-20261226": {
-      "channel": "turnip/banners-aio",
-      "tag": "v27.0.0-20261226",
-      "date": "2026-12-26",
+    "turnip/a8xx@v27.0.0-20261228-r3": {
+      "channel": "turnip/a8xx",
+      "tag": "v27.0.0-20261228-r3",
+      "date": "2026-12-28",
       "status": "available",
       "minHostVersionCode": 27,
       "vulkanApiVersion": "1.4.370",
@@ -1857,22 +1767,22 @@
         "recipeId": "turnip-banner",
         "kind": "ingest",
         "upstreamRepo": "The412Banner/Banners-Turnip",
-        "upstreamTag": "v27.0.0-20261226",
-        "releaseTag": "turnip-banner-v27.0.0-20261226"
+        "upstreamTag": "v27.0.0-20261228-r3",
+        "releaseTag": "turnip-banner-v27.0.0-20261228-r3"
       },
       "host": {
-        "name": "turnip-banners-aio-v27.0.0-20261226-host.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261226/turnip-banners-aio-v27.0.0-20261226-host.zip",
-        "sha256": "ab1086eb0d0b25eb6e8f560f77f7e905ec3584b82a6b994be07fb25045f88ab6",
-        "size": 2715341,
+        "name": "turnip-a8xx-v27.0.0-20261228-r3-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228-r3/turnip-a8xx-v27.0.0-20261228-r3-host.zip",
+        "sha256": "bb3fcce4aecc83200f0595d1b5ce594ee009b8b8ace37cc1ac62be0ac04bb7e1",
+        "size": 2702445,
         "minApi": 30,
         "needsLibHardware": true
       },
       "guest": {
-        "name": "turnip-banners-aio-v27.0.0-20261226-guest.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261226/turnip-banners-aio-v27.0.0-20261226-guest.zip",
-        "sha256": "ece3e24bd7c9aba494a9211b8c376fa5193188882fe91e2a1bccaef16bf96be1",
-        "size": 3328502,
+        "name": "turnip-a8xx-v27.0.0-20261228-r3-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228-r3/turnip-a8xx-v27.0.0-20261228-r3-guest.zip",
+        "sha256": "81a68f3446303f4c72ca4cb99d1f3d1da78455cd01391148c3e550db198b1f1f",
+        "size": 3314636,
         "minGlibc": "2.38"
       }
     },
@@ -1963,6 +1873,96 @@
         "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261227-r2/turnip-banners-aio-v27.0.0-20261227-r2-guest.zip",
         "sha256": "5b732476fae58c450800b18ca0ed147d629130dbcdafce7d1c01d77b5b66cfcf",
         "size": 3328414,
+        "minGlibc": "2.38"
+      }
+    },
+    "turnip/banners-aio@v27.0.0-20261227-r3": {
+      "channel": "turnip/banners-aio",
+      "tag": "v27.0.0-20261227-r3",
+      "date": "2026-12-27",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.370",
+      "provenance": {
+        "recipeId": "turnip-banner",
+        "kind": "ingest",
+        "upstreamRepo": "The412Banner/Banners-Turnip",
+        "upstreamTag": "v27.0.0-20261227-r3",
+        "releaseTag": "turnip-banner-v27.0.0-20261227-r3"
+      },
+      "host": {
+        "name": "turnip-banners-aio-v27.0.0-20261227-r3-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261227-r3/turnip-banners-aio-v27.0.0-20261227-r3-host.zip",
+        "sha256": "1bdef590eb67200b20c37c86527b6b3d34e0d7eb9c491dac687eea5382a4d2ce",
+        "size": 2715208,
+        "minApi": 30,
+        "needsLibHardware": true
+      },
+      "guest": {
+        "name": "turnip-banners-aio-v27.0.0-20261227-r3-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261227-r3/turnip-banners-aio-v27.0.0-20261227-r3-guest.zip",
+        "sha256": "827c3d81641de0e27adb5f1545aa66c049b56bdea62687a569805ad0acf7f35f",
+        "size": 3326531,
+        "minGlibc": "2.38"
+      }
+    },
+    "turnip/banners-aio@v27.0.0-20261228-r2": {
+      "channel": "turnip/banners-aio",
+      "tag": "v27.0.0-20261228-r2",
+      "date": "2026-12-28",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.370",
+      "provenance": {
+        "recipeId": "turnip-banner",
+        "kind": "ingest",
+        "upstreamRepo": "The412Banner/Banners-Turnip",
+        "upstreamTag": "v27.0.0-20261228-r2",
+        "releaseTag": "turnip-banner-v27.0.0-20261228-r2"
+      },
+      "host": {
+        "name": "turnip-banners-aio-v27.0.0-20261228-r2-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228-r2/turnip-banners-aio-v27.0.0-20261228-r2-host.zip",
+        "sha256": "f42fb5cde1133b412e042cd7710e501d48958f4e31315d04afd705f491bcd600",
+        "size": 2716095,
+        "minApi": 30,
+        "needsLibHardware": true
+      },
+      "guest": {
+        "name": "turnip-banners-aio-v27.0.0-20261228-r2-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228-r2/turnip-banners-aio-v27.0.0-20261228-r2-guest.zip",
+        "sha256": "4cdbb77ccbba2a109509ea88bc43f026286f2d59436380397869ab11e71c03a2",
+        "size": 3327961,
+        "minGlibc": "2.38"
+      }
+    },
+    "turnip/banners-aio@v27.0.0-20261228-r3": {
+      "channel": "turnip/banners-aio",
+      "tag": "v27.0.0-20261228-r3",
+      "date": "2026-12-28",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.370",
+      "provenance": {
+        "recipeId": "turnip-banner",
+        "kind": "ingest",
+        "upstreamRepo": "The412Banner/Banners-Turnip",
+        "upstreamTag": "v27.0.0-20261228-r3",
+        "releaseTag": "turnip-banner-v27.0.0-20261228-r3"
+      },
+      "host": {
+        "name": "turnip-banners-aio-v27.0.0-20261228-r3-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228-r3/turnip-banners-aio-v27.0.0-20261228-r3-host.zip",
+        "sha256": "29c147b16f16576f733986796e9679580491d263b38b0e91d351b01a728aa1e0",
+        "size": 2716096,
+        "minApi": 30,
+        "needsLibHardware": true
+      },
+      "guest": {
+        "name": "turnip-banners-aio-v27.0.0-20261228-r3-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228-r3/turnip-banners-aio-v27.0.0-20261228-r3-guest.zip",
+        "sha256": "8da3b7f904244b976db570f50aaf4af2d34ade4bc9922d58ce9ff09198e070d6",
+        "size": 3327954,
         "minGlibc": "2.38"
       }
     },
@@ -2146,126 +2146,6 @@
         "needsLibHardware": true
       }
     },
-    "turnip/standard@v27.0.0-20261225-r2": {
-      "channel": "turnip/standard",
-      "tag": "v27.0.0-20261225-r2",
-      "date": "2026-12-25",
-      "status": "available",
-      "minHostVersionCode": 27,
-      "vulkanApiVersion": "1.4.370",
-      "provenance": {
-        "recipeId": "turnip-banner",
-        "kind": "ingest",
-        "upstreamRepo": "The412Banner/Banners-Turnip",
-        "upstreamTag": "v27.0.0-20261225-r2",
-        "releaseTag": "turnip-banner-v27.0.0-20261225-r2"
-      },
-      "host": {
-        "name": "turnip-standard-v27.0.0-20261225-r2-host.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261225-r2/turnip-standard-v27.0.0-20261225-r2-host.zip",
-        "sha256": "e2118b45f31c1069e8323f5f78c1796fc5869328bb2553ff45c7baa255b5d070",
-        "size": 2643747,
-        "minApi": 30,
-        "needsLibHardware": true
-      },
-      "guest": {
-        "name": "turnip-standard-v27.0.0-20261225-r2-guest.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261225-r2/turnip-standard-v27.0.0-20261225-r2-guest.zip",
-        "sha256": "c6063f3461d577a003f48b5ce251cfe9495ed8fa7c0622e593143b18c0fdb663",
-        "size": 3223352,
-        "minGlibc": "2.38"
-      }
-    },
-    "turnip/standard@v27.0.0-20261225-r3": {
-      "channel": "turnip/standard",
-      "tag": "v27.0.0-20261225-r3",
-      "date": "2026-12-25",
-      "status": "available",
-      "minHostVersionCode": 27,
-      "vulkanApiVersion": "1.4.370",
-      "provenance": {
-        "recipeId": "turnip-banner",
-        "kind": "ingest",
-        "upstreamRepo": "The412Banner/Banners-Turnip",
-        "upstreamTag": "v27.0.0-20261225-r3",
-        "releaseTag": "turnip-banner-v27.0.0-20261225-r3"
-      },
-      "host": {
-        "name": "turnip-standard-v27.0.0-20261225-r3-host.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261225-r3/turnip-standard-v27.0.0-20261225-r3-host.zip",
-        "sha256": "73848a734d2b14f710bcae0da3e2372f8a91fc2f965f426907b0952ef0948c11",
-        "size": 2643735,
-        "minApi": 30,
-        "needsLibHardware": true
-      },
-      "guest": {
-        "name": "turnip-standard-v27.0.0-20261225-r3-guest.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261225-r3/turnip-standard-v27.0.0-20261225-r3-guest.zip",
-        "sha256": "a2af5b4b25fa9d0092cd21d8652d663c63c56a7a2f341e6df8806c9dede3ce36",
-        "size": 3223347,
-        "minGlibc": "2.38"
-      }
-    },
-    "turnip/standard@v27.0.0-20261226": {
-      "channel": "turnip/standard",
-      "tag": "v27.0.0-20261226",
-      "date": "2026-12-26",
-      "status": "available",
-      "minHostVersionCode": 27,
-      "vulkanApiVersion": "1.4.370",
-      "provenance": {
-        "recipeId": "turnip-banner",
-        "kind": "ingest",
-        "upstreamRepo": "The412Banner/Banners-Turnip",
-        "upstreamTag": "v27.0.0-20261226",
-        "releaseTag": "turnip-banner-v27.0.0-20261226"
-      },
-      "host": {
-        "name": "turnip-standard-v27.0.0-20261226-host.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261226/turnip-standard-v27.0.0-20261226-host.zip",
-        "sha256": "1c6ba5a2061f342ee5b88dc23f8783fae8e7225ea13889e2c4c7d461ed87a5ac",
-        "size": 2643695,
-        "minApi": 30,
-        "needsLibHardware": true
-      },
-      "guest": {
-        "name": "turnip-standard-v27.0.0-20261226-guest.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261226/turnip-standard-v27.0.0-20261226-guest.zip",
-        "sha256": "7ae390096d9b2396873b7fe6c3783bc26108a75b24ea9b390060497099363589",
-        "size": 3223349,
-        "minGlibc": "2.38"
-      }
-    },
-    "turnip/standard@v27.0.0-20261226-r2": {
-      "channel": "turnip/standard",
-      "tag": "v27.0.0-20261226-r2",
-      "date": "2026-12-26",
-      "status": "available",
-      "minHostVersionCode": 27,
-      "vulkanApiVersion": "1.4.370",
-      "provenance": {
-        "recipeId": "turnip-banner",
-        "kind": "ingest",
-        "upstreamRepo": "The412Banner/Banners-Turnip",
-        "upstreamTag": "v27.0.0-20261226-r2",
-        "releaseTag": "turnip-banner-v27.0.0-20261226-r2"
-      },
-      "host": {
-        "name": "turnip-standard-v27.0.0-20261226-r2-host.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261226-r2/turnip-standard-v27.0.0-20261226-r2-host.zip",
-        "sha256": "da4180427c5fd9f3c50550e07632a87fbc3ba25535a82d01365afbb47bb326c8",
-        "size": 2643675,
-        "minApi": 30,
-        "needsLibHardware": true
-      },
-      "guest": {
-        "name": "turnip-standard-v27.0.0-20261226-r2-guest.zip",
-        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261226-r2/turnip-standard-v27.0.0-20261226-r2-guest.zip",
-        "sha256": "03be33d833090e43f8e836ee84996cb009fa5216c41473f67d6b19415dbfe2e9",
-        "size": 3223349,
-        "minGlibc": "2.38"
-      }
-    },
     "turnip/standard@v27.0.0-20261227": {
       "channel": "turnip/standard",
       "tag": "v27.0.0-20261227",
@@ -2323,6 +2203,126 @@
         "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261227-r2/turnip-standard-v27.0.0-20261227-r2-guest.zip",
         "sha256": "78bdb3a5d9543260a6f897772312bf1215d32a7c86c925b0da416c3c2df41425",
         "size": 3223738,
+        "minGlibc": "2.38"
+      }
+    },
+    "turnip/standard@v27.0.0-20261227-r3": {
+      "channel": "turnip/standard",
+      "tag": "v27.0.0-20261227-r3",
+      "date": "2026-12-27",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.370",
+      "provenance": {
+        "recipeId": "turnip-banner",
+        "kind": "ingest",
+        "upstreamRepo": "The412Banner/Banners-Turnip",
+        "upstreamTag": "v27.0.0-20261227-r3",
+        "releaseTag": "turnip-banner-v27.0.0-20261227-r3"
+      },
+      "host": {
+        "name": "turnip-standard-v27.0.0-20261227-r3-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261227-r3/turnip-standard-v27.0.0-20261227-r3-host.zip",
+        "sha256": "03ddfef550f5b81407e70081064079076fda2a9675240cd297e568dac05df3e6",
+        "size": 2643517,
+        "minApi": 30,
+        "needsLibHardware": true
+      },
+      "guest": {
+        "name": "turnip-standard-v27.0.0-20261227-r3-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261227-r3/turnip-standard-v27.0.0-20261227-r3-guest.zip",
+        "sha256": "eb2926ce359cb5312a5963f087629d7124bd78fbaa6288ec947803f7e319053f",
+        "size": 3223778,
+        "minGlibc": "2.38"
+      }
+    },
+    "turnip/standard@v27.0.0-20261228": {
+      "channel": "turnip/standard",
+      "tag": "v27.0.0-20261228",
+      "date": "2026-12-28",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.370",
+      "provenance": {
+        "recipeId": "turnip-banner",
+        "kind": "ingest",
+        "upstreamRepo": "The412Banner/Banners-Turnip",
+        "upstreamTag": "v27.0.0-20261228",
+        "releaseTag": "turnip-banner-v27.0.0-20261228"
+      },
+      "host": {
+        "name": "turnip-standard-v27.0.0-20261228-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228/turnip-standard-v27.0.0-20261228-host.zip",
+        "sha256": "5c02784772a1ec3bd5573208301ecb50d06a681fcd0b2a7114b5800c6d9a23a6",
+        "size": 2644360,
+        "minApi": 30,
+        "needsLibHardware": true
+      },
+      "guest": {
+        "name": "turnip-standard-v27.0.0-20261228-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228/turnip-standard-v27.0.0-20261228-guest.zip",
+        "sha256": "95fd6b7c8f493137236118a7d355232fef303605191f35504c5df7c4e5426ca9",
+        "size": 3223778,
+        "minGlibc": "2.38"
+      }
+    },
+    "turnip/standard@v27.0.0-20261228-r2": {
+      "channel": "turnip/standard",
+      "tag": "v27.0.0-20261228-r2",
+      "date": "2026-12-28",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.370",
+      "provenance": {
+        "recipeId": "turnip-banner",
+        "kind": "ingest",
+        "upstreamRepo": "The412Banner/Banners-Turnip",
+        "upstreamTag": "v27.0.0-20261228-r2",
+        "releaseTag": "turnip-banner-v27.0.0-20261228-r2"
+      },
+      "host": {
+        "name": "turnip-standard-v27.0.0-20261228-r2-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228-r2/turnip-standard-v27.0.0-20261228-r2-host.zip",
+        "sha256": "2bfaf7e5b32431c5a7d4ad508c68cd8b088794207ad938094b45971a811a99ab",
+        "size": 2644319,
+        "minApi": 30,
+        "needsLibHardware": true
+      },
+      "guest": {
+        "name": "turnip-standard-v27.0.0-20261228-r2-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228-r2/turnip-standard-v27.0.0-20261228-r2-guest.zip",
+        "sha256": "db376a26fa07f401fbf7ad2f99bc39fc183bd720d983e9a72a30a7e6014360a1",
+        "size": 3223780,
+        "minGlibc": "2.38"
+      }
+    },
+    "turnip/standard@v27.0.0-20261228-r3": {
+      "channel": "turnip/standard",
+      "tag": "v27.0.0-20261228-r3",
+      "date": "2026-12-28",
+      "status": "available",
+      "minHostVersionCode": 27,
+      "vulkanApiVersion": "1.4.370",
+      "provenance": {
+        "recipeId": "turnip-banner",
+        "kind": "ingest",
+        "upstreamRepo": "The412Banner/Banners-Turnip",
+        "upstreamTag": "v27.0.0-20261228-r3",
+        "releaseTag": "turnip-banner-v27.0.0-20261228-r3"
+      },
+      "host": {
+        "name": "turnip-standard-v27.0.0-20261228-r3-host.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228-r3/turnip-standard-v27.0.0-20261228-r3-host.zip",
+        "sha256": "41792de7d04d5a71b18074034712b3f3d7457b02f511fbd1f99d638212d0fbfb",
+        "size": 2644319,
+        "minApi": 30,
+        "needsLibHardware": true
+      },
+      "guest": {
+        "name": "turnip-standard-v27.0.0-20261228-r3-guest.zip",
+        "url": "https://github.com/Era-Nova/oronix-gpu/releases/download/turnip-banner-v27.0.0-20261228-r3/turnip-standard-v27.0.0-20261228-r3-guest.zip",
+        "sha256": "a45c1cc66692dad61506083e41813b0a05092f3cbef62be326619fbaf5f24b32",
+        "size": 3223778,
         "minGlibc": "2.38"
       }
     },
